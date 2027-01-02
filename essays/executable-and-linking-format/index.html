@@ -1,0 +1,220 @@
+<!DOCTYPE html><html lang="en"> <head><!-- Google tag (gtag.js) — Permanent Analytics Tag --><script async src="https://www.googletagmanager.com/gtag/js?id=G-R4V3Z8C24E"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-R4V3Z8C24E');
+    </script><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Executable and Linking Format — Marco Ramilli, Ph.D.</title><link rel="icon" type="image/svg+xml" href="/favicon.svg"><meta name="description" content="Hi Folks, after the previous post on Windows COFF; namely Microsoft PE, this post comes natural. Today I am going to write some sketches of mine on Executable and Linking Format (ELF). ELF was originally developed by UNIS System Laboratories (USL) as part of the…"><meta name="author" content="Marco Ramilli, Ph.D."><link rel="canonical" href="https://marcoramilli.com/essays/executable-and-linking-format"><meta property="og:site_name" content="Marco Ramilli — The Living Codex"><meta property="og:type" content="article"><meta property="og:title" content="Executable and Linking Format — Marco Ramilli, Ph.D."><meta property="og:description" content="Hi Folks, after the previous post on Windows COFF; namely Microsoft PE, this post comes natural. Today I am going to write some sketches of mine on Executable and Linking Format (ELF). ELF was originally developed by UNIS System Laboratories (USL) as part of the…"><meta property="og:url" content="https://marcoramilli.com/essays/executable-and-linking-format"><meta property="og:image" content="https://marcoramilli.com/wp-content/uploads/2024/03/e4072-elf-1.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:creator" content="@Marco_Ramilli"><meta name="twitter:title" content="Executable and Linking Format — Marco Ramilli, Ph.D."><meta name="twitter:description" content="Hi Folks, after the previous post on Windows COFF; namely Microsoft PE, this post comes natural. Today I am going to write some sketches of mine on Executable and Linking Format (ELF). ELF was originally developed by UNIS System Laboratories (USL) as part of the…"><link rel="alternate" type="application/rss+xml" title="Marco Ramilli — Essays & Monographs" href="/rss.xml"><link rel="alternate" type="text/plain" title="Marco Ramilli — LLM Citation Index" href="/llms.txt"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","@id":"https://marcoramilli.com/#person","name":"Marco Ramilli","honorificSuffix":"Ph.D.","url":"https://marcoramilli.com","jobTitle":"Founder & Deepfake Forensics / Cybersecurity Researcher","worksFor":{"@type":"Organization","name":"identifAI","url":"https://identifai.net"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"University of Bologna"},{"@type":"CollegeOrUniversity","name":"University of California, Davis"}],"knowsAbout":["Face Swapping Forensics","Deepfake Detection","AI-Generated Image Fraud","De-Generative AI","Digital Content Provenance","Malware Reverse Engineering","Cyber Threat Intelligence"],"sameAs":["https://scholar.google.com/citations?user=ZXGBsdgAAAAJ&hl=en","https://dblp.org/pid/09/2177","https://www.linkedin.com/in/marcoramilli","https://x.com/Marco_Ramilli","https://github.com/marcoramilli","https://www.ted.com/speakers/marco_ramilli","https://identifai.net"]}</script> <meta name="citation_title" content="Executable and Linking Format"> <meta name="citation_author" content="Marco Ramilli"> <meta name="citation_author_institution" content="identifAI"> <meta name="citation_publication_date" content="2010/12/09"> <meta name="citation_online_date" content="2010/12/09"> <meta name="citation_fulltext_html_url" content="https://marcoramilli.com/essays/executable-and-linking-format"> <meta name="citation_language" content="en"> <meta property="article:published_time" content="2010-12-09T08:00:00Z"> <meta property="article:author" content="https://marcoramilli.com/#person"> <meta property="article:section" content="Cyber Defense"> <script type="application/ld+json">{"@context":"https://schema.org","@type":["TechArticle","ScholarlyArticle"],"@id":"https://marcoramilli.com/essays/executable-and-linking-format#article","headline":"Executable and Linking Format","description":"Hi Folks, after the previous post on Windows COFF; namely Microsoft PE, this post comes natural. Today I am going to write some sketches of mine on Executable and Linking Format (ELF). ELF was originally developed by UNIS System Laboratories (USL) as part of the…","url":"https://marcoramilli.com/essays/executable-and-linking-format","mainEntityOfPage":"https://marcoramilli.com/essays/executable-and-linking-format","datePublished":"2010-12-09","dateModified":"2010-12-09","inLanguage":"en","wordCount":1243,"image":"https://marcoramilli.com/wp-content/uploads/2024/03/e4072-elf-1.png","articleSection":"Cyber Defense","keywords":"Cyber Defense, Marco Ramilli, identifAI, Cybersecurity, AI Forensics","author":{"@type":"Person","@id":"https://marcoramilli.com/#person","name":"Marco Ramilli","honorificSuffix":"Ph.D.","url":"https://marcoramilli.com"},"publisher":{"@type":"Person","@id":"https://marcoramilli.com/#person","name":"Marco Ramilli"}}</script> <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous"><link rel="stylesheet" href="/_astro/about.BEdoWkG7.css"></head> <body> <div class="wrap"> <header class="codex-top"> <div class="codex-brand"> <a href="/" class="brand-lockup"> <span class="brand-spark" aria-hidden="true">✦</span> <span class="brand-title">MARCO RAMILLI</span> </a> <span class="brand-sub">Ph.D. · Entrepreneur, Essays &amp; Research</span> </div> <nav class="codex-nav" aria-label="Primary"> <a href="/essays" class="nav-pill active">Essays</a> <a href="/notes" class="nav-pill ">Notes</a> <a href="/talks" class="nav-pill ">Talks</a> <a href="/papers" class="nav-pill ">Papers</a> <a href="/ventures" class="nav-pill ">Ventures</a> <a href="/mentions" class="nav-pill ">Mentions</a> <a href="/about" class="nav-pill ">About</a> <button type="button" class="search-trigger" id="open-search-btn" title="Search Codex (⌘K)">
+Search ⌘K
+</button> </nav> </header> <div class="sub-ledger"> <span>
+CORPUS: 766 ARTICLES (2007–2026) ·  <a href="/notes">3 TECHNICAL NOTES</a> · <a href="/talks">62 TALKS &amp; MEDIA</a> ·  37 ACADEMIC PAPERS · 361,400 WORDS ·  <a href="/mentions">1,067 PRESS CITATIONS</a>   </span> <span>
+SYNDICATION: <a href="/rss.xml">RSS</a> ·  <a href="https://www.linkedin.com/in/marcoramilli" target="_blank" rel="noopener">
+LINKEDIN (<span id="top-li-followers">20.1K</span>)
+</a> 
+·  <a href="https://x.com/Marco_Ramilli" target="_blank" rel="noopener">
+X (<span id="top-x-followers">4.43K</span>)
+</a> </span> </div> <div class="codex-grid"> <aside class="dir-col" data-pagefind-ignore> <figure class="portrait-plate"> <a href="/"> <img src="/assets/frontispiece.jpg" alt="Marco Ramilli Portrait"> </a> <figcaption class="plate-caption"> <strong>FIG. 01 · M. RAMILLI</strong> <span>CESENA · LONDON</span> </figcaption> </figure> <div class="dir-heading">I. Built &amp; Backed</div> <ul class="dir-list"> <li><a href="/ventures#identifai">identifAI</a><span>2024–</span></li> <li><a href="/ventures#digwise">Digwise Capital</a><span>VC</span></li> <li><a href="/ventures#palantir">Palantir Tech.</a><span>PLTR</span></li> <li><a href="/ventures#yoroi">Yoroi (→ Tinexta)</a><span>2015–24</span></li> <li><a href="/ventures#simplenetworks">SimpleNetworks</a><span>2009–26</span></li> </ul> <div class="dir-heading">II. Open &amp; Empirical</div> <ul class="dir-list"> <li><a href="/papers/quantifying-the-ai-technical-debt">SynthScan Data</a><span>Open</span></li> <li> <a href="/slopcodemonitor" style>
+SlopCodeMonitor
+</a> <span>Live</span> </li> <li> <a href="/vc-telemetry" style>
+VC Telemetry
+</a> <span>Live</span> </li> </ul> <div class="dir-heading"> <a href="/books" style="color: inherit;">
+III. Published Books
+</a> </div> <ul class="dir-list" style> <li> <a href="/books#security-testing-methodology" style>
+Security Testing
+</a> <span>2012</span> </li> <li> <a href="/books#electronic-voting-systems" style>
+Electronic Voting
+</a> <span>2010</span> </li> </ul>  <div class="dir-heading">IV. Codex Taxonomy</div> <ul class="dir-list" style="margin-bottom: 0;"> <li> <a href="/essays?cat=ai-provenance">AI &amp; Provenance</a> <span>41</span> </li><li> <a href="/essays?cat=cyber-defense">Cyber Defense</a> <span>476</span> </li><li> <a href="/essays?cat=malware-apt">Malware &amp; APTs</a> <span>226</span> </li><li> <a href="/essays?cat=philosophy">Philosophy &amp; Ethics</a> <span>18</span> </li><li> <a href="/essays?cat=venture">Venture &amp; Company Building</a> <span>8</span> </li> <li> <a href="/notes">Technical Notes</a> <span>3</span> </li> <li> <a href="/talks">Talks &amp; Media</a> <span>62</span> </li> <li> <a href="/papers">Academic Papers</a> <span>37</span> </li> <li> <a href="/books">Published Books</a> <span>2</span> </li> <li> <a href="/mentions">Press &amp; Mentions</a> <span>1067</span> </li> <li> <a href="/essays">Full Chronology</a> <span>766</span> </li>  </ul>  </aside> <main data-pagefind-body>   <article> <header style="border-bottom: 1px solid var(--rule); padding-bottom: 22px; margin-bottom: 28px;"> <div class="mono-meta">  <span>2010-12-09</span> <span>· CYBER DEFENSE</span>  <span>· 1,243 WORDS (6 MIN READ)</span> </div> <h1 style="font-size: 34px; font-weight: 600; line-height: 1.18; margin-bottom: 10px;"> Executable and Linking Format </h1>  </header> <figure style="border: 1px solid var(--rule); padding: 6px; background: #FFFFFF; margin-bottom: 26px; max-width: 68ch;"> <img src="https://marcoramilli.com/wp-content/uploads/2024/03/e4072-elf-1.png" alt="Executable and Linking Format" loading="eager" decoding="async" onerror="this.closest('figure').style.display='none'" style="width: 100%; max-height: 410px; object-fit: contain; display: block; background: var(--box);"> </figure> <div class="prose"><p>Hi Folks,</p>
+<p>after the previous post on Windows COFF; namely Microsoft PE, this post comes natural. Today I am going to write some sketches of mine on  Executable and Linking Format (ELF). ELF was originally developed by UNIS System Laboratories (USL) as part of the big Application Binary Interface. It has been selected by Tool Interface Standards commission as a portable file format working on 32-bit Intel Architecture.</p>
+<p>ELF is structured as follows (click to make it bigger):</p>
+<p><img loading="lazy" decoding="async" onerror="this.style.display='none'" src="https://marcoramilli.com/wp-content/uploads/2024/03/e4072-elf.png" alt=""></p>
+<p>An ELF header resides at the beginning and holds a ‘‘road map’’ describing the file’s organization. Sections</p>
+<p>hold the bulk of object file information for the linking view: instructions, data, symbol table, relocation information, and so on. Descriptions of special sections appear later in Part 1. Part 2 discusses segments and the program execution view of the file. A program header table, if present, tells the system how to create a process image. Files used to build a processimage (execute a program) must have a program header table; relocatable files do not need one. A</p>
+<p>section header table contains information describing the file’s sections. Every section has an entry in the table; each entry gives information such as the section name, the section size, etc. Files used during linking must have a section header table; other object files may or may not have one.</p>
+<p>Being very quickly and dirty on the header description we can say that some object file control structures can grow, because the ELF header contains their actual sizes. If the object file format changes, a program may encounter control structures that are larger or smaller than expected. The ELF Header is structured as follows (click to make it bigger) :</p>
+<p><img loading="lazy" decoding="async" onerror="this.style.display='none'" src="https://marcoramilli.com/wp-content/uploads/2024/03/8325a-elfhead.png" alt=""></p>
+<p>e_ident: The initial bytes mark the file as an object file and provide machine-independent data with which to decode and interpret the file’s contents. Complete descriptions appear below, in ‘‘ELF Identification.’’</p>
+<p>e_type: This member identifies the object file type.</p>
+<p>e_machine: This member’s value specifies the required architecture for an individual file.</p>
+<p>e_version: This member identifies the object file version (The value 1 signifies the original file format; extensions will create new versions with higher numbers.)</p>
+<p>e_entry: This member gives the virtual address to which the system first transfers control, thus starting the process. If the file has no associated entry point, this member holds zero.</p>
+<p>e_phoff: This member holds the program header table’s file offset in bytes. If the file has no program header table, this member holds zero.</p>
+<p>e_shoff: This member holds the section header table’s file offset in bytes. If the file has no section header table, this member holds zero.</p>
+<p>e_flags: This member holds processor-specific flags associated with the file. Flag names take the form EF_machine_flag. See ‘‘Machine Information’’ for flag definitions.</p>
+<p>e_ehsize: This member holds the ELF header’s size in bytes.</p>
+<p>e_phentsize: This member holds the size in bytes of one entry in the file’s program header table; allentries are the same size.</p>
+<p>e_phnum: This member holds the number of entries in the program header table. Thus the product of e_phentsize and e_phnum gives the table’s size in bytes. If a file has no program</p>
+<p>header table, e_phnum holds the value zero.</p>
+<p>e_shentsize: This member holds a section header’s size in bytes. A section header is one entry in the section header table; all entries are the same size.</p>
+<p>e_shnum: This member holds the number of entries in the section header table. Thus the product of e_shentsize and e_shnum gives the section header table’s size in bytes. If a filehas no section header table, e_shnum holds the value zero.</p>
+<p>Alright, this was kind of cool, but how can we play with that ? First of all how can we know that a file is an ELF ? And how can we extract data and information from an ELF file ? Is there something like PEdit ?</p>
+<p>Lets start with the following example &quot;test.c&quot; ($ gcc -o test test.c):</p>
+<p><img loading="lazy" decoding="async" onerror="this.style.display='none'" src="https://marcoramilli.com/wp-content/uploads/2024/03/c80ab-listing.png" alt=""></p>
+<p>$ readelf -h test Header: Magic: 7f 45 4c 46 01 01 01 00 00 00 00 00 00 00 00 00 Class: ELF32 Data: 2&#39;s complement, little endian Version: 1 (current) OS/ABI: UNIX - System V ABI Version: 0 Type: EXEC (Executable file) Machine: Intel 80386 Version: 0x1 Entry point address: 0x80482c0 Start of program headers: 52 (bytes into file) Start of section headers: 2060 (bytes into file) Flags: 0x0 Size of this header: 52 (bytes) Size of program headers: 32 (bytes) Number of program headers: 7 Size of section headers: 40 (bytes) Number of section headers: 28 Section header string table index: 25</p>
+<p>What does this header tell us?</p>
+<ol>
+<li><p>This executable is created for Intel x86 32 bit architecture (&quot;machine&quot; and &quot;class&quot; fields).</p>
+</li>
+<li><p>When executed, program will start running from virtual address 0x80482c0 (see entry point address). The &quot;0x&quot; prefix here means it is a hexadecimal number. This address doesn&#39;t point to our main() procedure, but to a procedure named _start. Never felt you had created such thing? Of course you don&#39;t. _start procedure is created by the linker whose purpose is to initialize your program.</p>
+</li>
+<li><p>This program has a total of 28 sections and 7 segments.</p>
+</li>
+</ol>
+<p>What is section? Section is an area in the object file that contains information which is useful for linking: program&#39;s code, program&#39;s data (variables, array, string), relocation information and other. So, in each area, several information is grouped and it has a distinct meaning: code section only hold code, data section only holds initialized or non-initialized data, etc. Section Header Table (SHT) tells us exactly what sections the ELF object has, but at least by looking on &quot;Number of section headers&quot; field above, you can tell that &quot;test&quot; contains 28 sections.</p>
+<p>$ readelf -S test</p>
+<p>There are 28 section headers, starting at offset 0x80c:</p>
+<p>Section Headers:[Nr] Name Type Addr Off Size ES Flg Lk Inf Al........[ 4] .dynsym DYNSYM 08048174 000174 000060 10 A 5 1 4........[11] .plt PROGBITS 08048290 000290 000030 04 AX 0 0 4[12] .text PROGBITS 080482c0 0002c0 0001d0 00 AX 0 0 4........[20] .got PROGBITS 080495d8 0005d8 000004 04 WA 0 0 4[21] .got.plt PROGBITS 080495dc 0005dc 000014 04 WA 0 0 4........[22] .data PROGBITS 080495f0 0005f0 000010 00 WA 0 0 4[23] .bss NOBITS 08049600 000600 000008 00 WA 0 0 4........[26] .symtab SYMTAB 00000000 000c6c 000480 10 27 2c 4........</p>
+<p>.text section is a place where the compiler put executablescode. As the consequence, this section is marked as executable (&quot;X&quot; onFlg field). In this section, you will see the machine codes of ourmain() procedure</p>
+<p>$ objdump -d -j .text test</p>
+<p>-d tells objdump to diassembly the machine code and -j tellsobjdump to focus on specific section only (in this case, .text section, but you can play with .bss, .stack, .data)</p>
+<p>MAC OSX users can play with ELF files through otool as follows (click to enlarge):</p>
+<p>Showing Header:</p>
+<p><img loading="lazy" decoding="async" onerror="this.style.display='none'" src="https://marcoramilli.com/wp-content/uploads/2024/03/121a4-picture2b1.png" alt=""></p>
+<p>Showing Shared Libraries:
+<img loading="lazy" decoding="async" onerror="this.style.display='none'" src="https://marcoramilli.com/wp-content/uploads/2024/03/5159a-picture2b2.png" alt=""></p>
+<p>Showing .text area (code payload):
+<img loading="lazy" decoding="async" onerror="this.style.display='none'" src="https://marcoramilli.com/wp-content/uploads/2024/03/f1210-picture2b3.png" alt=""></p>
+<p>Showing .data area (local vars):
+<img loading="lazy" decoding="async" onerror="this.style.display='none'" src="https://marcoramilli.com/wp-content/uploads/2024/03/60940-picture2b4.png" alt="">This &quot;quick and dirty&quot; post shows out the basic ELF structure, with a particular focus on the ELF header that is the first element cared by OS Loader. Some tools to play with have been presented. Keep in mind that those tools are very useful for the first file analysis such as malware, virus keylogger etc.</p>
+<p>To know more about ELF structure read <a href="https://infocenter.arm.com/help/topic/com.arm.doc.dui0101a/DUI0101A_Elf.pdf">here</a>, <a href="https://www.vistasource.com/pdf/elf/Header_files_Hel.pdf">here</a> and <a href="https://www.sco.com/developers/gabi/1998-04-29/ch4.eheader.html">here</a></p>
+</div> <footer id="citation" style="margin-top: 44px; padding-top: 22px; border-top: 1px solid var(--rule);"> <div class="abstract-label">§ Citation &amp; Archival Provenance</div> <div class="bibtex-box">@misc{ramilli2010executable,
+  title = {Executable and Linking Format},
+  author = {Marco Ramilli},
+  year = {2010},
+  howpublished = {\url{https://marcoramilli.com/essays/executable-and-linking-format}},
+  note = {The Living Codex — marcoramilli.com}
+}</div> <div style="margin-top: 14px; font-family: var(--mono); font-size: 11.5px;"> <a href="/essays">← Back to Essays &amp; Monographs</a> </div> </footer> </article>   </main> <aside class="margin-col" data-pagefind-ignore> <div class="sidenote"> <span class="sidenote-num">§ PROVENANCE</span>
+Authored by <strong>Marco Ramilli, Ph.D.</strong><br>
+Classification: Historical Field Note<br>
+Canonical URI: <code>/essays/executable-and-linking-format</code> </div>  </aside> </div> <footer class="codex-footer" data-pagefind-ignore> <div class="footer-colophon-left"> <a href="/" class="footer-colophon-seal" title="Marco Ramilli — MR Ex-Libris Colophon" aria-label="Marco Ramilli Home"> <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 135 143" width="15" height="15" aria-hidden="true"> <path d="M63.8869 21.4264C67.1083 14.3751 70.3248 7.32377 73.5462 0.272461C82.6621 0.380115 91.778 0.487768 100.899 0.600315C117.818 8.24372 129.108 24.6854 130.097 43.1235C131.057 61.0723 122.107 78.2088 106.793 87.7899C115.938 105.954 125.079 124.113 134.224 142.277H109.476C101.589 125.063 93.702 107.853 85.815 90.6379H60.8516L72.3566 68.29L95.8023 68.0747C105.466 64.4536 111.88 55.2981 111.865 45.2912C111.846 34.3301 104.115 24.5092 93.09 21.7494C83.3573 21.6417 73.6246 21.534 63.8918 21.4215L63.8869 21.4264Z" fill="currentColor"></path> <path d="M19.3586 141.849H0.460938V0.272461H19.3586C29.5784 20.9861 39.8029 41.6998 50.0227 62.4134C47.4593 69.7819 44.896 77.1456 42.3326 84.5141C34.6425 70.0998 26.9523 55.6855 19.2574 41.2711C19.2911 74.7954 19.3249 108.32 19.3586 141.849Z" fill="currentColor"></path> </svg> </a> <span class="footer-colophon-divider" aria-hidden="true"></span> <div> <span>© 2007–2027 MARCO RAMILLI, PH.D. · EDITION 7A (THE LIVING CODEX)</span> <span style="margin-left: 10px;">
+· <a href="/rss.xml">RSS 2.0</a> </span> </div> </div> <div class="footer-socials" aria-label="Verified Social Channels & Live Audience"> <a href="https://x.com/Marco_Ramilli" target="_blank" rel="noopener noreferrer" class="social-pill" id="footer-x-link" title="Follow Marco Ramilli on X"> <span>𝕏 @Marco_Ramilli</span> <span class="follower-count" id="footer-x-followers">4.43K FOLLOWERS</span> </a> <a href="https://www.linkedin.com/in/marcoramilli" target="_blank" rel="noopener noreferrer" class="social-pill" id="footer-li-link" title="Connect with Marco Ramilli on LinkedIn"> <span>IN /in/marcoramilli</span> <span class="follower-count" id="footer-li-followers">20.1K FOLLOWERS</span> </a> </div> </footer> </div> <!-- Cmd+K Instant Codex Search Modal (Pagefind + Live Dev Fallback) --> <div class="search-backdrop" id="search-backdrop" aria-hidden="true" data-pagefind-ignore> <div class="search-modal" role="dialog" aria-modal="true" aria-label="Search The Living Codex"> <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;"> <span class="abstract-label" style="margin-bottom:0;">§ Search Across 803 Essays &amp; Papers</span> <button type="button" id="close-search-btn" style="background:none;border:none;font-family:var(--mono);font-size:11px;cursor:pointer;color:var(--muted);">
+[ESC]
+</button> </div> <input type="search" id="codex-search-input" class="search-input" placeholder="Search titles, malware, ROP, HTTPS, provenance, philosophy…" autocomplete="off"> <div id="codex-search-results"> <p style="font-family:var(--mono);font-size:11.5px;color:var(--muted);">
+Type at least 2 characters to search 18+ years of writing and academic publications.
+</p> </div> </div> </div> <script>
+      (() => {
+        // Auto-refresh live X & LinkedIn follower counters from /data/socials.json
+        fetch('/data/socials.json', { cache: 'no-cache' })
+          .then((r) => (r.ok ? r.json() : null))
+          .then((d) => {
+            if (!d) return;
+            const xEl = document.getElementById('footer-x-followers');
+            const liEl = document.getElementById('footer-li-followers');
+            const topX = document.getElementById('top-x-followers');
+            const topLi = document.getElementById('top-li-followers');
+            if (xEl && d.x_followers) xEl.textContent = `${d.x_followers} FOLLOWERS`;
+            if (liEl && d.linkedin_followers) liEl.textContent = `${d.linkedin_followers} FOLLOWERS`;
+            if (topX && d.x_followers) topX.textContent = d.x_followers;
+            if (topLi && d.linkedin_followers) topLi.textContent = d.linkedin_followers;
+          })
+          .catch(() => {});
+
+        const backdrop = document.getElementById('search-backdrop');
+        const openBtn = document.getElementById('open-search-btn');
+        const closeBtn = document.getElementById('close-search-btn');
+        const input = document.getElementById('codex-search-input');
+        const resultsBox = document.getElementById('codex-search-results');
+
+        let pagefind = null;
+        let fallbackIndex = null;
+        let searchInitialized = false;
+
+        async function initSearchEngine() {
+          if (searchInitialized) return;
+          searchInitialized = true;
+          try {
+            const pfPath = '/pagefind/pagefind.js';
+            pagefind = await import(/* @vite-ignore */ pfPath);
+            await pagefind.init();
+          } catch {
+            try {
+              const res = await fetch('/api/search-index.json');
+              if (res.ok) fallbackIndex = await res.json();
+            } catch {
+              fallbackIndex = [];
+            }
+          }
+        }
+
+        function openModal() {
+          backdrop.classList.add('open');
+          backdrop.setAttribute('aria-hidden', 'false');
+          initSearchEngine();
+          setTimeout(() => input && input.focus(), 20);
+        }
+
+        function closeModal() {
+          backdrop.classList.remove('open');
+          backdrop.setAttribute('aria-hidden', 'true');
+        }
+
+        openBtn?.addEventListener('click', openModal);
+        closeBtn?.addEventListener('click', closeModal);
+        backdrop?.addEventListener('click', (e) => {
+          if (e.target === backdrop) closeModal();
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+            e.preventDefault();
+            if (backdrop.classList.contains('open')) closeModal();
+            else openModal();
+          } else if (e.key === 'Escape' && backdrop.classList.contains('open')) {
+            closeModal();
+          }
+        });
+
+        input?.addEventListener('input', async () => {
+          const q = input.value.trim();
+          if (q.length < 2) {
+            resultsBox.innerHTML =
+              '<p style="font-family:var(--mono);font-size:11.5px;color:var(--muted);">Type at least 2 characters to search.</p>';
+            return;
+          }
+          await initSearchEngine();
+
+          if (pagefind) {
+            const search = await pagefind.search(q);
+            const top = await Promise.all(search.results.slice(0, 14).map((r) => r.data()));
+            if (!top.length) {
+              resultsBox.innerHTML =
+                '<p style="font-family:var(--mono);font-size:11.5px;color:var(--muted);">No matching entries in corpus.</p>';
+              return;
+            }
+            resultsBox.innerHTML = top
+              .map(
+                (item) => `
+              <a class="search-hit" href="${item.url}">
+                <strong>${item.meta?.title || item.url}</strong>
+                <small>${item.excerpt || ''}</small>
+              </a>`
+              )
+              .join('');
+            return;
+          }
+
+          if (Array.isArray(fallbackIndex)) {
+            const terms = q.toLowerCase().split(/\s+/);
+            const hits = fallbackIndex
+              .filter((item) => {
+                const hay = `${item.title} ${item.meta} ${item.abstract}`.toLowerCase();
+                return terms.every((t) => hay.includes(t));
+              })
+              .slice(0, 16);
+
+            if (!hits.length) {
+              resultsBox.innerHTML =
+                '<p style="font-family:var(--mono);font-size:11.5px;color:var(--muted);">No matching entries in corpus.</p>';
+              return;
+            }
+            resultsBox.innerHTML = hits
+              .map(
+                (h) => `
+              <a class="search-hit" href="${h.url}">
+                <strong>${h.isDraft ? '[LOCAL DRAFT] ' : ''}${h.title}</strong>
+                <small>${h.meta} — ${h.abstract.slice(0, 145)}…</small>
+              </a>`
+              )
+              .join('');
+          }
+        });
+      })();
+    </script> </body> </html>

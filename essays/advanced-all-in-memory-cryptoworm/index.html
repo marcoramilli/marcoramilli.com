@@ -1,0 +1,229 @@
+<!DOCTYPE html><html lang="en"> <head><!-- Google tag (gtag.js) — Permanent Analytics Tag --><script async src="https://www.googletagmanager.com/gtag/js?id=G-R4V3Z8C24E"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-R4V3Z8C24E');
+    </script><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Advanced &#39;all in memory&#39; CryptoWorm — Marco Ramilli, Ph.D.</title><link rel="icon" type="image/svg+xml" href="/favicon.svg"><meta name="description" content="Introduction. Today I want to share a nice Malware analysis having an interesting flow. The &#34;interesting&#34; adjective comes from the abilities the given sample owns. Capabilities of exploiting, hard obfuscations and usage of advanced techniques to steal credentials…"><meta name="author" content="Marco Ramilli, Ph.D."><link rel="canonical" href="https://marcoramilli.com/essays/advanced-all-in-memory-cryptoworm"><meta property="og:site_name" content="Marco Ramilli — The Living Codex"><meta property="og:type" content="article"><meta property="og:title" content="Advanced 'all in memory' CryptoWorm — Marco Ramilli, Ph.D."><meta property="og:description" content="Introduction. Today I want to share a nice Malware analysis having an interesting flow. The &#34;interesting&#34; adjective comes from the abilities the given sample owns. Capabilities of exploiting, hard obfuscations and usage of advanced techniques to steal credentials…"><meta property="og:url" content="https://marcoramilli.com/essays/advanced-all-in-memory-cryptoworm"><meta property="og:image" content="https://marcoramilli.com/wp-content/uploads/2024/03/6cbdf-malwareanalysisseptember2017-1.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:creator" content="@Marco_Ramilli"><meta name="twitter:title" content="Advanced 'all in memory' CryptoWorm — Marco Ramilli, Ph.D."><meta name="twitter:description" content="Introduction. Today I want to share a nice Malware analysis having an interesting flow. The &#34;interesting&#34; adjective comes from the abilities the given sample owns. Capabilities of exploiting, hard obfuscations and usage of advanced techniques to steal credentials…"><link rel="alternate" type="application/rss+xml" title="Marco Ramilli — Essays & Monographs" href="/rss.xml"><link rel="alternate" type="text/plain" title="Marco Ramilli — LLM Citation Index" href="/llms.txt"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","@id":"https://marcoramilli.com/#person","name":"Marco Ramilli","honorificSuffix":"Ph.D.","url":"https://marcoramilli.com","jobTitle":"Founder & Deepfake Forensics / Cybersecurity Researcher","worksFor":{"@type":"Organization","name":"identifAI","url":"https://identifai.net"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"University of Bologna"},{"@type":"CollegeOrUniversity","name":"University of California, Davis"}],"knowsAbout":["Face Swapping Forensics","Deepfake Detection","AI-Generated Image Fraud","De-Generative AI","Digital Content Provenance","Malware Reverse Engineering","Cyber Threat Intelligence"],"sameAs":["https://scholar.google.com/citations?user=ZXGBsdgAAAAJ&hl=en","https://dblp.org/pid/09/2177","https://www.linkedin.com/in/marcoramilli","https://x.com/Marco_Ramilli","https://github.com/marcoramilli","https://www.ted.com/speakers/marco_ramilli","https://identifai.net"]}</script> <meta name="citation_title" content="Advanced 'all in memory' CryptoWorm"> <meta name="citation_author" content="Marco Ramilli"> <meta name="citation_author_institution" content="identifAI"> <meta name="citation_publication_date" content="2017/09/27"> <meta name="citation_online_date" content="2017/09/27"> <meta name="citation_fulltext_html_url" content="https://marcoramilli.com/essays/advanced-all-in-memory-cryptoworm"> <meta name="citation_language" content="en"> <meta property="article:published_time" content="2017-09-27T08:00:00Z"> <meta property="article:author" content="https://marcoramilli.com/#person"> <meta property="article:section" content="Malware &#38; APTs"> <script type="application/ld+json">{"@context":"https://schema.org","@type":["TechArticle","ScholarlyArticle"],"@id":"https://marcoramilli.com/essays/advanced-all-in-memory-cryptoworm#article","headline":"Advanced 'all in memory' CryptoWorm","description":"Introduction. Today I want to share a nice Malware analysis having an interesting flow. The \"interesting\" adjective comes from the abilities the given sample owns. Capabilities of exploiting, hard obfuscations and usage of advanced techniques to steal credentials…","url":"https://marcoramilli.com/essays/advanced-all-in-memory-cryptoworm","mainEntityOfPage":"https://marcoramilli.com/essays/advanced-all-in-memory-cryptoworm","datePublished":"2017-09-27","dateModified":"2017-09-27","inLanguage":"en","wordCount":1264,"image":"https://marcoramilli.com/wp-content/uploads/2024/03/6cbdf-malwareanalysisseptember2017-1.png","articleSection":"Malware & APTs","keywords":"Malware & APTs, Marco Ramilli, identifAI, Cybersecurity, AI Forensics","author":{"@type":"Person","@id":"https://marcoramilli.com/#person","name":"Marco Ramilli","honorificSuffix":"Ph.D.","url":"https://marcoramilli.com"},"publisher":{"@type":"Person","@id":"https://marcoramilli.com/#person","name":"Marco Ramilli"}}</script> <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous"><link rel="stylesheet" href="/_astro/about.BEdoWkG7.css"></head> <body> <div class="wrap"> <header class="codex-top"> <div class="codex-brand"> <a href="/" class="brand-lockup"> <span class="brand-spark" aria-hidden="true">✦</span> <span class="brand-title">MARCO RAMILLI</span> </a> <span class="brand-sub">Ph.D. · Entrepreneur, Essays &amp; Research</span> </div> <nav class="codex-nav" aria-label="Primary"> <a href="/essays" class="nav-pill active">Essays</a> <a href="/notes" class="nav-pill ">Notes</a> <a href="/talks" class="nav-pill ">Talks</a> <a href="/papers" class="nav-pill ">Papers</a> <a href="/ventures" class="nav-pill ">Ventures</a> <a href="/mentions" class="nav-pill ">Mentions</a> <a href="/about" class="nav-pill ">About</a> <button type="button" class="search-trigger" id="open-search-btn" title="Search Codex (⌘K)">
+Search ⌘K
+</button> </nav> </header> <div class="sub-ledger"> <span>
+CORPUS: 766 ARTICLES (2007–2026) ·  <a href="/notes">3 TECHNICAL NOTES</a> · <a href="/talks">62 TALKS &amp; MEDIA</a> ·  37 ACADEMIC PAPERS · 361,400 WORDS ·  <a href="/mentions">1,067 PRESS CITATIONS</a>   </span> <span>
+SYNDICATION: <a href="/rss.xml">RSS</a> ·  <a href="https://www.linkedin.com/in/marcoramilli" target="_blank" rel="noopener">
+LINKEDIN (<span id="top-li-followers">20.1K</span>)
+</a> 
+·  <a href="https://x.com/Marco_Ramilli" target="_blank" rel="noopener">
+X (<span id="top-x-followers">4.43K</span>)
+</a> </span> </div> <div class="codex-grid"> <aside class="dir-col" data-pagefind-ignore> <figure class="portrait-plate"> <a href="/"> <img src="/assets/frontispiece.jpg" alt="Marco Ramilli Portrait"> </a> <figcaption class="plate-caption"> <strong>FIG. 01 · M. RAMILLI</strong> <span>CESENA · LONDON</span> </figcaption> </figure> <div class="dir-heading">I. Built &amp; Backed</div> <ul class="dir-list"> <li><a href="/ventures#identifai">identifAI</a><span>2024–</span></li> <li><a href="/ventures#digwise">Digwise Capital</a><span>VC</span></li> <li><a href="/ventures#palantir">Palantir Tech.</a><span>PLTR</span></li> <li><a href="/ventures#yoroi">Yoroi (→ Tinexta)</a><span>2015–24</span></li> <li><a href="/ventures#simplenetworks">SimpleNetworks</a><span>2009–26</span></li> </ul> <div class="dir-heading">II. Open &amp; Empirical</div> <ul class="dir-list"> <li><a href="/papers/quantifying-the-ai-technical-debt">SynthScan Data</a><span>Open</span></li> <li> <a href="/slopcodemonitor" style>
+SlopCodeMonitor
+</a> <span>Live</span> </li> <li> <a href="/vc-telemetry" style>
+VC Telemetry
+</a> <span>Live</span> </li> </ul> <div class="dir-heading"> <a href="/books" style="color: inherit;">
+III. Published Books
+</a> </div> <ul class="dir-list" style> <li> <a href="/books#security-testing-methodology" style>
+Security Testing
+</a> <span>2012</span> </li> <li> <a href="/books#electronic-voting-systems" style>
+Electronic Voting
+</a> <span>2010</span> </li> </ul>  <div class="dir-heading">IV. Codex Taxonomy</div> <ul class="dir-list" style="margin-bottom: 0;"> <li> <a href="/essays?cat=ai-provenance">AI &amp; Provenance</a> <span>41</span> </li><li> <a href="/essays?cat=cyber-defense">Cyber Defense</a> <span>476</span> </li><li> <a href="/essays?cat=malware-apt">Malware &amp; APTs</a> <span>226</span> </li><li> <a href="/essays?cat=philosophy">Philosophy &amp; Ethics</a> <span>18</span> </li><li> <a href="/essays?cat=venture">Venture &amp; Company Building</a> <span>8</span> </li> <li> <a href="/notes">Technical Notes</a> <span>3</span> </li> <li> <a href="/talks">Talks &amp; Media</a> <span>62</span> </li> <li> <a href="/papers">Academic Papers</a> <span>37</span> </li> <li> <a href="/books">Published Books</a> <span>2</span> </li> <li> <a href="/mentions">Press &amp; Mentions</a> <span>1067</span> </li> <li> <a href="/essays">Full Chronology</a> <span>766</span> </li>  </ul>  </aside> <main data-pagefind-body>   <article> <header style="border-bottom: 1px solid var(--rule); padding-bottom: 22px; margin-bottom: 28px;"> <div class="mono-meta">  <span>2017-09-27</span> <span>· MALWARE &amp; APTS</span>  <span>· 1,264 WORDS (6 MIN READ)</span> </div> <h1 style="font-size: 34px; font-weight: 600; line-height: 1.18; margin-bottom: 10px;"> Advanced &#39;all in memory&#39; CryptoWorm </h1>  </header> <figure style="border: 1px solid var(--rule); padding: 6px; background: #FFFFFF; margin-bottom: 26px; max-width: 68ch;"> <img src="https://marcoramilli.com/wp-content/uploads/2024/03/6cbdf-malwareanalysisseptember2017-1.png" alt="Advanced 'all in memory' CryptoWorm" loading="eager" decoding="async" onerror="this.closest('figure').style.display='none'" style="width: 100%; max-height: 410px; object-fit: contain; display: block; background: var(--box);"> </figure> <div class="prose"><h3 id="introduction">Introduction.</h3>
+<p>Today I want to share a nice Malware analysis having an interesting flow. The &quot;interesting&quot; adjective comes from the abilities the given sample owns. Capabilities of exploiting, hard obfuscations and usage of advanced techniques to steal credentials and run commands.</p>
+<p>The analyzed sample has been provided by a colleague of mine (<strong>Alessandro</strong>) who received the first stage by eMail. A special thanks to <strong>Luca</strong> and <strong>Edoardo</strong> for having recognized XMRig during the last infection stage.</p>
+<h3 id="general-view">General View.</h3>
+<p>The following image shows the general view of the entire attack path. As you might appreciate from the picture, that flow could be considered a complex flow since many specific artifacts were included in the attack phases.  The initial stage starts by abusing the user inexperience taking him/her to click on a first stage file called  (in my case) <strong>y1.bat</strong>. Nowadays eMail vector is one of the most favorite vectors used by attackers and easily implemented to deliver malicious contents. Once the first stage is run, it downloads and executes a second stage file called <strong>info6.ps1</strong>: a heavy obfuscated PowerShell script which drops (by de-obfuscate it directly on body) three internal resources:</p>
+<ol>
+<li><strong>Mimikatz.dll</strong>. This module is used to steal user administrative credentials.</li>
+<li><strong>Utilities</strong>. This module is used to scan internal networks in order to propagate the infection, it is used to run several internal utilities such as (but not limited to): de-obfuscation routines, ordering arrays and running exploits. This module is also used to drop and execute an additional file (from the same server) named <strong>info.vbs</strong>.</li>
+<li><strong>Exploits</strong>. This module is a set of known exploits such as <a href="https://gist.github.com/worawit/bd04bad3cd231474763b873df081c09a">eternalblue7_exploit</a> and <a href="https://github.com/tevora-threat/eternal_blue_powershell/blob/master/EternalBlue.ps1">eternal_blue_powershell</a> used from the initial stage of attack to infect internal machines .</li>
+</ol>
+<p><img loading="lazy" decoding="async" onerror="this.style.display='none'" src="https://marcoramilli.com/wp-content/uploads/2024/03/6cbdf-malwareanalysisseptember2017.png" alt=""></p>
+<p>Full Stage Attack Path</p>
+<p>The last stage (info.vbs) drops and runs an executable file which has been recognized to be <a href="https://github.com/tevora-threat/eternal_blue_powershell/blob/master/EternalBlue.ps1">XMRig</a>. XMRig is an open sourced Monero CPU Miner, freely available on github. The infection tries to propagate itself by scanning and attacking internal resources through the Exploit module, while the XMRig module mines Monero cryptocurrency giving to the attacker fresh &quot;crypto money&quot; by stealing victims resources.</p>
+<h3 id="analysis">Analysis.</h3>
+<p>A romantic but still &quot;working&quot; .bat file is propagated to the victim by email or message. Once the user clicks on it, the .bat file would run the following command spawning a powershell able to download and run a script called <strong>info6.ps1</strong> from <strong><a href="https://118.184.48.95:8000/">https://118.184.48.95:8000/</a></strong></p>
+<p><img loading="lazy" decoding="async" onerror="this.style.display='none'" src="https://marcoramilli.com/wp-content/uploads/2024/03/2e413-stage1.png" alt=""></p>
+<p>Stage1: Downloads and Run</p>
+<p>The downloaded powershell file is clearly divided into two macro blocks both of them obfuscated. The following image shows the two visual sections which I am going to call them: &quot;half up&quot; (section before the &quot;new line&quot;) and &quot;half down&quot; (section after the &quot;new line&quot;).</p>
+<p><img loading="lazy" decoding="async" onerror="this.style.display='none'" src="https://marcoramilli.com/wp-content/uploads/2024/03/5e9db-stage2_encodingchange.png" alt=""></p>
+<p>Stage2: Two Visual Sections to be explored</p>
+<p>While the &quot;half up&quot; section fairly appears to be a Base64 encoded text file, the &quot;half down&quot; section looks like encoded through a crafted function which, fortunately (and certain), appears in clear text at the end of such a file. By editing that function it is possible to modify the decoding process making it saving the decoded text file directly to a desired folder. The following image shows the decoded second stage &quot;half dow&quot; section.</p>
+<p><img loading="lazy" decoding="async" onerror="this.style.display='none'" src="https://marcoramilli.com/wp-content/uploads/2024/03/ae259-stage2_b_decoded.png" alt=""></p>
+<p>Decoded Second Stage &quot;Half Down&quot;</p>
+<p>Analyzing the section code it would be easy to agree that the main used functions are dynamically extracted from the file itself, by performing a substring operations on the current content.</p>
+<p><span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mi>u</mi><mi>n</mi><mi>s</mi><mo>=</mo></mrow><annotation encoding="application/x-tex">funs=</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mord mathnormal">u</span><span class="mord mathnormal">n</span><span class="mord mathnormal">s</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span></span></span></span></span>fa.SubsTrIng(0,406492)</p>
+<p><span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mi>i</mi><mi>m</mi><mi>i</mi><mo>=</mo></mrow><annotation encoding="application/x-tex">mimi=</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6595em;"></span><span class="mord mathnormal">mimi</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span></span></span></span></span>fa.sUBStrInG(406494,1131864)</p>
+<p><span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mi>o</mi><mi>n</mi><mo>=</mo></mrow><annotation encoding="application/x-tex">mon=</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">m</span><span class="mord mathnormal">o</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span></span></span></span></span>fa.suBstrING(1538360,356352)</p>
+<p><span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mi>c</mi><mi>p</mi><mo>=</mo></mrow><annotation encoding="application/x-tex">vcp=</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="mord mathnormal">c</span><span class="mord mathnormal">p</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span></span></span></span></span>fa.sUBStRiNG(1894714,880172)</p>
+<p><span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mi>c</mi><mi>r</mi><mo>=</mo></mrow><annotation encoding="application/x-tex">vcr=</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="mord mathnormal" style="margin-right:0.0278em;">cr</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span></span></span></span></span>fa.sUBstrINg(2774888,1284312)</p>
+<p><span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mi>c</mi><mo>=</mo></mrow><annotation encoding="application/x-tex">sc=</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">sc</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span></span></span></span></span>fa.sUBsTrinG(4059202)</p>
+<p>The content of $fa variable and every function related to it is placed in the &quot;half up&quot; section which after being decoded looks like the following image.</p>
+<p><img loading="lazy" decoding="async" onerror="this.style.display='none'" src="https://marcoramilli.com/wp-content/uploads/2024/03/17242-stage2_a_decoded2mimikatzorpe.png" alt=""></p>
+<p>Decoded Second Stage &quot;Half Up&quot;</p>
+<p>The second stage &quot;half up&quot; code is borrowed from Kevin Robertson (<a href="https://github.com/Kevin-Robertson/Irken/blob/master/Irken.ps1">Irken</a>), the attacker reused many useful functionalities from Irken including the Invoke-TheHas routine which could be used through SMB to execute commands or to executes direct code having special rights.</p>
+<p>A surprisingly interesting line of code is found on the same stage (Second stage &quot;half down&quot;): <strong>NTLM= Get-creds mimi mimi</strong>  where the Get-creds function (coming from the Based64 decoded &quot;half up&quot;) runs, by using the reflectoin techique, a DLL function. So by definition the <strong>mimi</strong> parameter has to be a DLL file included somewhere in the code. Let&#39;s grab it by running the following code: <em>$fa.sUBStrInG(406494,1131864)</em> Where 406494 is the start character and the 1131864 is the last character to be interpreted as a dynamic loaded library. Fortunately the dropped DLL is a well known library, widely used in penetration testing named <a href="https://www.virustotal.com/it/file/19e15a4288e109405f0181d921d3645e4622c87c4050004357355b7a9bf862cc/analysis/1506008530/">Mimikatz</a>. It would be clear that the attacker uses the Mimikatz library to grab user (and eventually administrators) passwords. Once the passwords stealing activity is done the Malware starts to scan internal networks for known vulnerabilities such as MS17/10. The identified exploits have been borrowed from <a href="https://github.com/tevora-threat/eternal_blue_powershell/blob/master/EternalBlue.ps1">tevora-thrat</a> and <a href="https://gist.github.com/worawit/bd04bad3cd231474763b873df081c09a">woravit</a> since same peace of codes, same comments and same variable names have been found. If the Malware finds vulnerability on local area networks it tries to infect the machine by injecting itself (info6.ps1) through EthernalBlue and then it begins its execution from the second Stage.</p>
+<p>On the same thread the Malware drops and runs a .vbs file (Third Stage) and it gets persistence through WMIClass on service.</p>
+<p><img loading="lazy" decoding="async" onerror="this.style.display='none'" src="https://marcoramilli.com/wp-content/uploads/2024/03/8a7a4-stage2_a1decoded.png" alt=""></p>
+<p>Introducing the Third Stage</p>
+<p>The <strong>info.vbs</strong> drops and executes from itself a compiled version of XMRIG renamed with the &quot;mimetic&quot; string: <strong>taskservice.exe</strong>.  Once the compiled PE file (XMRig) is placed in memory the new stage starts it by running the following commands.</p>
+<p><img loading="lazy" decoding="async" onerror="this.style.display='none'" src="https://marcoramilli.com/wp-content/uploads/2024/03/c474f-schermata2b2017-09-232balle2b22-34-51.png" alt=""></p>
+<p>Third Stage Execution of Monero Miner</p>
+<p>The clear text Monero address is visible on the code. Unfortunately the Monero address is not trackable so far.</p>
+<p>Monero address: <strong>46CJt5F7qiJiNhAFnSPN1G7BMTftxtpikUjt8QXRFwFH2c3e1h6QdJA5dFYpTXK27dEL9RN3H2vLc6eG2wGahxpBK5zmCuE</strong></p>
+<p>and the used server is: stratum+tcp://pool.supportxmr.com:80</p>
+<blockquote>
+<p>w.run &quot;%temp%taskservice.exe  -B -o stratum+tcp://pool.supportxmr.com:80 -u  46CJt5F7qiJiNhAFnSPN1G7BMTftxtpikUjt8QXRFwFH2c3e1h6QdJA5dFYpTXK27dEL9RN3H2vLc6eG2wGahxpBK5zmCuE  -o stratum+tcp://mine.xmrpool.net:80  -u  46CJt5F7qiJiNhAFnSPN1G7BMTftxtpikUjt8QXRFwFH2c3e1h6QdJA5dFYpTXK27dEL9RN3H2vLc6eG2wGahxpBK5zmCuE -o stratum+tcp://pool.minemonero.pro:80   -u  46CJt5F7qiJiNhAFnSPN1G7BMTftxtpikUjt8QXRFwFH2c3e1h6QdJA5dFYpTXK27dEL9RN3H2vLc6eG2wGahxpBK5zmCuE -p x&quot; ,0</p>
+</blockquote>
+<p>Many interesting other sections should be analyzed but for now lets stop here.</p>
+<h3 id="ioc">IOC.</h3>
+<p>Please find some of the most interesting IoC for you convenience.</p>
+<ul>
+<li>URL: <a href="https://118.184.48.95:8000/">https://118.184.48.95:8000/</a></li>
+<li>Monero Address:  46CJt5F7qiJiNhAFnSPN1G7BMTftxtpikUjt8QXRFwFH2c3e1h6QdJA5dFYpTXK27dEL9RN3H2vLc6eG2wGahxpBK5zmCuE</li>
+<li>Sha256: 19e15a4288e109405f0181d921d3645e4622c87c4050004357355b7a9bf862cc</li>
+<li>Sha256: 038d4ef30a0bfebe3bfd48a5b6fed1b47d1e9b2ed737e8ca0447d6b1848ce309</li>
+</ul>
+<h3 id="conclusion">Conclusion.</h3>
+<p>We are facing one of the first complex delivery of cryptocoin mining Malware. Everybody knows about CryptoMine, BitCoinMiner and Adylkuzz Malware which basically dropped on the target machine a BitCoin Miner, so if you are wondering: Why Marco do you write: &quot;one of the first Malware&quot; ? Well actually I wrote one of the &quot;first complex&quot; delivery. Usual coins Malware are delivered with no propagation modules, with no exploiting module and with not file-less techniques. In fact, the way this Monero CPU Miner has been delivered, includes advanced methodologies of memory inflation, where the unpacked Malware is not saved on Hard Drive (a technique to bypass some Anti Virus) but it is inflated directly on memory and called directly from memory itself.</p>
+<p>We can consider this Malware as a last generation of -all in memory- CryptoWorm.</p>
+<p>Another interesting observation, at least on my personal point of view, comes from the first stage. Why the attacker included this useless stage ? It appears to be not useful at all, it&#39;s a mere dropper wth no controls nor evasions. The attacker could have delivered just the second stage within the first stage in it, assuring a more stealth network fingerprint. So why the attacker decided to deliver the CryptoWorm through the first stage ? Maybe the first stage is part of a bigger framework ? Are we facing a new generation of Malware Generator Kits ?</p>
+<p>I wont really answering to such a questions right now, but contrary I&#39;d like to take my readers thinking about it.</p>
+<p>Have fun</p>
+</div> <footer id="citation" style="margin-top: 44px; padding-top: 22px; border-top: 1px solid var(--rule);"> <div class="abstract-label">§ Citation &amp; Archival Provenance</div> <div class="bibtex-box">@misc{ramilli2017advanced,
+  title = {Advanced &#39;all in memory&#39; CryptoWorm},
+  author = {Marco Ramilli},
+  year = {2017},
+  howpublished = {\url{https://marcoramilli.com/essays/advanced-all-in-memory-cryptoworm}},
+  note = {The Living Codex — marcoramilli.com}
+}</div> <div style="margin-top: 14px; font-family: var(--mono); font-size: 11.5px;"> <a href="/essays">← Back to Essays &amp; Monographs</a> </div> </footer> </article>   </main> <aside class="margin-col" data-pagefind-ignore> <div class="preview-card subtle"> <span class="sidenote-num">§ CONTENTS</span> <ul style="list-style:none;font-size:13.5px;line-height:1.5;"> <li style="padding:3px 0;padding-left:12px;color:var(--muted);"> <a href="#introduction">Introduction.</a> </li><li style="padding:3px 0;padding-left:12px;color:var(--muted);"> <a href="#general-view">General View.</a> </li><li style="padding:3px 0;padding-left:12px;color:var(--muted);"> <a href="#analysis">Analysis.</a> </li><li style="padding:3px 0;padding-left:12px;color:var(--muted);"> <a href="#ioc">IOC.</a> </li><li style="padding:3px 0;padding-left:12px;color:var(--muted);"> <a href="#conclusion">Conclusion.</a> </li> </ul> </div><div class="sidenote"> <span class="sidenote-num">§ PROVENANCE</span>
+Authored by <strong>Marco Ramilli, Ph.D.</strong><br>
+Classification: Historical Field Note<br>
+Canonical URI: <code>/essays/advanced-all-in-memory-cryptoworm</code> </div>  </aside> </div> <footer class="codex-footer" data-pagefind-ignore> <div class="footer-colophon-left"> <a href="/" class="footer-colophon-seal" title="Marco Ramilli — MR Ex-Libris Colophon" aria-label="Marco Ramilli Home"> <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 135 143" width="15" height="15" aria-hidden="true"> <path d="M63.8869 21.4264C67.1083 14.3751 70.3248 7.32377 73.5462 0.272461C82.6621 0.380115 91.778 0.487768 100.899 0.600315C117.818 8.24372 129.108 24.6854 130.097 43.1235C131.057 61.0723 122.107 78.2088 106.793 87.7899C115.938 105.954 125.079 124.113 134.224 142.277H109.476C101.589 125.063 93.702 107.853 85.815 90.6379H60.8516L72.3566 68.29L95.8023 68.0747C105.466 64.4536 111.88 55.2981 111.865 45.2912C111.846 34.3301 104.115 24.5092 93.09 21.7494C83.3573 21.6417 73.6246 21.534 63.8918 21.4215L63.8869 21.4264Z" fill="currentColor"></path> <path d="M19.3586 141.849H0.460938V0.272461H19.3586C29.5784 20.9861 39.8029 41.6998 50.0227 62.4134C47.4593 69.7819 44.896 77.1456 42.3326 84.5141C34.6425 70.0998 26.9523 55.6855 19.2574 41.2711C19.2911 74.7954 19.3249 108.32 19.3586 141.849Z" fill="currentColor"></path> </svg> </a> <span class="footer-colophon-divider" aria-hidden="true"></span> <div> <span>© 2007–2027 MARCO RAMILLI, PH.D. · EDITION 7A (THE LIVING CODEX)</span> <span style="margin-left: 10px;">
+· <a href="/rss.xml">RSS 2.0</a> </span> </div> </div> <div class="footer-socials" aria-label="Verified Social Channels & Live Audience"> <a href="https://x.com/Marco_Ramilli" target="_blank" rel="noopener noreferrer" class="social-pill" id="footer-x-link" title="Follow Marco Ramilli on X"> <span>𝕏 @Marco_Ramilli</span> <span class="follower-count" id="footer-x-followers">4.43K FOLLOWERS</span> </a> <a href="https://www.linkedin.com/in/marcoramilli" target="_blank" rel="noopener noreferrer" class="social-pill" id="footer-li-link" title="Connect with Marco Ramilli on LinkedIn"> <span>IN /in/marcoramilli</span> <span class="follower-count" id="footer-li-followers">20.1K FOLLOWERS</span> </a> </div> </footer> </div> <!-- Cmd+K Instant Codex Search Modal (Pagefind + Live Dev Fallback) --> <div class="search-backdrop" id="search-backdrop" aria-hidden="true" data-pagefind-ignore> <div class="search-modal" role="dialog" aria-modal="true" aria-label="Search The Living Codex"> <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;"> <span class="abstract-label" style="margin-bottom:0;">§ Search Across 803 Essays &amp; Papers</span> <button type="button" id="close-search-btn" style="background:none;border:none;font-family:var(--mono);font-size:11px;cursor:pointer;color:var(--muted);">
+[ESC]
+</button> </div> <input type="search" id="codex-search-input" class="search-input" placeholder="Search titles, malware, ROP, HTTPS, provenance, philosophy…" autocomplete="off"> <div id="codex-search-results"> <p style="font-family:var(--mono);font-size:11.5px;color:var(--muted);">
+Type at least 2 characters to search 18+ years of writing and academic publications.
+</p> </div> </div> </div> <script>
+      (() => {
+        // Auto-refresh live X & LinkedIn follower counters from /data/socials.json
+        fetch('/data/socials.json', { cache: 'no-cache' })
+          .then((r) => (r.ok ? r.json() : null))
+          .then((d) => {
+            if (!d) return;
+            const xEl = document.getElementById('footer-x-followers');
+            const liEl = document.getElementById('footer-li-followers');
+            const topX = document.getElementById('top-x-followers');
+            const topLi = document.getElementById('top-li-followers');
+            if (xEl && d.x_followers) xEl.textContent = `${d.x_followers} FOLLOWERS`;
+            if (liEl && d.linkedin_followers) liEl.textContent = `${d.linkedin_followers} FOLLOWERS`;
+            if (topX && d.x_followers) topX.textContent = d.x_followers;
+            if (topLi && d.linkedin_followers) topLi.textContent = d.linkedin_followers;
+          })
+          .catch(() => {});
+
+        const backdrop = document.getElementById('search-backdrop');
+        const openBtn = document.getElementById('open-search-btn');
+        const closeBtn = document.getElementById('close-search-btn');
+        const input = document.getElementById('codex-search-input');
+        const resultsBox = document.getElementById('codex-search-results');
+
+        let pagefind = null;
+        let fallbackIndex = null;
+        let searchInitialized = false;
+
+        async function initSearchEngine() {
+          if (searchInitialized) return;
+          searchInitialized = true;
+          try {
+            const pfPath = '/pagefind/pagefind.js';
+            pagefind = await import(/* @vite-ignore */ pfPath);
+            await pagefind.init();
+          } catch {
+            try {
+              const res = await fetch('/api/search-index.json');
+              if (res.ok) fallbackIndex = await res.json();
+            } catch {
+              fallbackIndex = [];
+            }
+          }
+        }
+
+        function openModal() {
+          backdrop.classList.add('open');
+          backdrop.setAttribute('aria-hidden', 'false');
+          initSearchEngine();
+          setTimeout(() => input && input.focus(), 20);
+        }
+
+        function closeModal() {
+          backdrop.classList.remove('open');
+          backdrop.setAttribute('aria-hidden', 'true');
+        }
+
+        openBtn?.addEventListener('click', openModal);
+        closeBtn?.addEventListener('click', closeModal);
+        backdrop?.addEventListener('click', (e) => {
+          if (e.target === backdrop) closeModal();
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+            e.preventDefault();
+            if (backdrop.classList.contains('open')) closeModal();
+            else openModal();
+          } else if (e.key === 'Escape' && backdrop.classList.contains('open')) {
+            closeModal();
+          }
+        });
+
+        input?.addEventListener('input', async () => {
+          const q = input.value.trim();
+          if (q.length < 2) {
+            resultsBox.innerHTML =
+              '<p style="font-family:var(--mono);font-size:11.5px;color:var(--muted);">Type at least 2 characters to search.</p>';
+            return;
+          }
+          await initSearchEngine();
+
+          if (pagefind) {
+            const search = await pagefind.search(q);
+            const top = await Promise.all(search.results.slice(0, 14).map((r) => r.data()));
+            if (!top.length) {
+              resultsBox.innerHTML =
+                '<p style="font-family:var(--mono);font-size:11.5px;color:var(--muted);">No matching entries in corpus.</p>';
+              return;
+            }
+            resultsBox.innerHTML = top
+              .map(
+                (item) => `
+              <a class="search-hit" href="${item.url}">
+                <strong>${item.meta?.title || item.url}</strong>
+                <small>${item.excerpt || ''}</small>
+              </a>`
+              )
+              .join('');
+            return;
+          }
+
+          if (Array.isArray(fallbackIndex)) {
+            const terms = q.toLowerCase().split(/\s+/);
+            const hits = fallbackIndex
+              .filter((item) => {
+                const hay = `${item.title} ${item.meta} ${item.abstract}`.toLowerCase();
+                return terms.every((t) => hay.includes(t));
+              })
+              .slice(0, 16);
+
+            if (!hits.length) {
+              resultsBox.innerHTML =
+                '<p style="font-family:var(--mono);font-size:11.5px;color:var(--muted);">No matching entries in corpus.</p>';
+              return;
+            }
+            resultsBox.innerHTML = hits
+              .map(
+                (h) => `
+              <a class="search-hit" href="${h.url}">
+                <strong>${h.isDraft ? '[LOCAL DRAFT] ' : ''}${h.title}</strong>
+                <small>${h.meta} — ${h.abstract.slice(0, 145)}…</small>
+              </a>`
+              )
+              .join('');
+          }
+        });
+      })();
+    </script> </body> </html>

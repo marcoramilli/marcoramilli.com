@@ -1,0 +1,642 @@
+<!DOCTYPE html><html lang="en"> <head><!-- Google tag (gtag.js) — Permanent Analytics Tag --><script async src="https://www.googletagmanager.com/gtag/js?id=G-R4V3Z8C24E"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-R4V3Z8C24E');
+    </script><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Inside Qilin and the OMS Group Intrusion: 300-Driver BYOVD Kernel Blinding, Cross-OS WSL Evasion, and Italian Precision-Manufacturing OT Risk — Technical &amp; CTI Notes · Marco Ramilli</title><link rel="icon" type="image/svg+xml" href="/favicon.svg"><meta name="description" content="Comprehensive cyber threat intelligence and malware reverse-engineering reconstruction of the December 23, 2026 Qilin RaaS extortion listing targeting OMS Group (Officina Meccanica Sestese S.p.A., Paruzzaro, Novara — €76M global end-of-line packaging machinery OEM). Exposes how automated international feed parsers misclassified oms-group.com under Germany (DE) and Professional Services, correlates zero-touch passive OSINT exposing OMS Group's adjacent IPsec/SSL-VPN appliance (jpm.omsgroup.it -> 2.33.93.18) and stealer-indexed CGI file gateway (drive.omsgroup.it -> 2.33.93.19), dissects Qilin's 4-stage msimg32.dll (Shanya) BYOVD EDR killer (rwdrv.sys / hlpdrv.sys disabling 300+ security drivers), Trend Micro's WSL Linux ELF evasion, Sophos's GPO Chrome credential stealer, and Halcyon/Talos's Rust Qilin.B AES-256-CTR/RSA-4096-OAEP engine, and delivers YARA, Sigma, KQL, and Python triage tooling."><meta name="author" content="Marco Ramilli, Ph.D."><link rel="canonical" href="https://marcoramilli.com/notes/qilin-ransomware-and-the-oms-group-industrial-intrusion/"><meta property="og:site_name" content="Marco Ramilli — The Living Codex"><meta property="og:type" content="website"><meta property="og:title" content="Inside Qilin and the OMS Group Intrusion: 300-Driver BYOVD Kernel Blinding, Cross-OS WSL Evasion, and Italian Precision-Manufacturing OT Risk — Technical &#38; CTI Notes · Marco Ramilli"><meta property="og:description" content="Comprehensive cyber threat intelligence and malware reverse-engineering reconstruction of the December 23, 2026 Qilin RaaS extortion listing targeting OMS Group (Officina Meccanica Sestese S.p.A., Paruzzaro, Novara — €76M global end-of-line packaging machinery OEM). Exposes how automated international feed parsers misclassified oms-group.com under Germany (DE) and Professional Services, correlates zero-touch passive OSINT exposing OMS Group's adjacent IPsec/SSL-VPN appliance (jpm.omsgroup.it -> 2.33.93.18) and stealer-indexed CGI file gateway (drive.omsgroup.it -> 2.33.93.19), dissects Qilin's 4-stage msimg32.dll (Shanya) BYOVD EDR killer (rwdrv.sys / hlpdrv.sys disabling 300+ security drivers), Trend Micro's WSL Linux ELF evasion, Sophos's GPO Chrome credential stealer, and Halcyon/Talos's Rust Qilin.B AES-256-CTR/RSA-4096-OAEP engine, and delivers YARA, Sigma, KQL, and Python triage tooling."><meta property="og:url" content="https://marcoramilli.com/notes/qilin-ransomware-and-the-oms-group-industrial-intrusion/"><meta property="og:image" content="https://marcoramilli.com/assets/frontispiece.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:creator" content="@Marco_Ramilli"><meta name="twitter:title" content="Inside Qilin and the OMS Group Intrusion: 300-Driver BYOVD Kernel Blinding, Cross-OS WSL Evasion, and Italian Precision-Manufacturing OT Risk — Technical &#38; CTI Notes · Marco Ramilli"><meta name="twitter:description" content="Comprehensive cyber threat intelligence and malware reverse-engineering reconstruction of the December 23, 2026 Qilin RaaS extortion listing targeting OMS Group (Officina Meccanica Sestese S.p.A., Paruzzaro, Novara — €76M global end-of-line packaging machinery OEM). Exposes how automated international feed parsers misclassified oms-group.com under Germany (DE) and Professional Services, correlates zero-touch passive OSINT exposing OMS Group's adjacent IPsec/SSL-VPN appliance (jpm.omsgroup.it -> 2.33.93.18) and stealer-indexed CGI file gateway (drive.omsgroup.it -> 2.33.93.19), dissects Qilin's 4-stage msimg32.dll (Shanya) BYOVD EDR killer (rwdrv.sys / hlpdrv.sys disabling 300+ security drivers), Trend Micro's WSL Linux ELF evasion, Sophos's GPO Chrome credential stealer, and Halcyon/Talos's Rust Qilin.B AES-256-CTR/RSA-4096-OAEP engine, and delivers YARA, Sigma, KQL, and Python triage tooling."><link rel="alternate" type="application/rss+xml" title="Marco Ramilli — Essays & Monographs" href="/rss.xml"><link rel="alternate" type="text/plain" title="Marco Ramilli — LLM Citation Index" href="/llms.txt"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","@id":"https://marcoramilli.com/#person","name":"Marco Ramilli","honorificSuffix":"Ph.D.","url":"https://marcoramilli.com","jobTitle":"Founder & Deepfake Forensics / Cybersecurity Researcher","worksFor":{"@type":"Organization","name":"identifAI","url":"https://identifai.net"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"University of Bologna"},{"@type":"CollegeOrUniversity","name":"University of California, Davis"}],"knowsAbout":["Face Swapping Forensics","Deepfake Detection","AI-Generated Image Fraud","De-Generative AI","Digital Content Provenance","Malware Reverse Engineering","Cyber Threat Intelligence"],"sameAs":["https://scholar.google.com/citations?user=ZXGBsdgAAAAJ&hl=en","https://dblp.org/pid/09/2177","https://www.linkedin.com/in/marcoramilli","https://x.com/Marco_Ramilli","https://github.com/marcoramilli","https://www.ted.com/speakers/marco_ramilli","https://identifai.net"]}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous"><link rel="stylesheet" href="/_astro/about.BEdoWkG7.css"></head> <body> <div class="wrap"> <header class="codex-top"> <div class="codex-brand"> <a href="/" class="brand-lockup"> <span class="brand-spark" aria-hidden="true">✦</span> <span class="brand-title">MARCO RAMILLI</span> </a> <span class="brand-sub">Ph.D. · Entrepreneur, Essays &amp; Research</span> </div> <nav class="codex-nav" aria-label="Primary"> <a href="/essays" class="nav-pill ">Essays</a> <a href="/notes" class="nav-pill active">Notes</a> <a href="/talks" class="nav-pill ">Talks</a> <a href="/papers" class="nav-pill ">Papers</a> <a href="/ventures" class="nav-pill ">Ventures</a> <a href="/mentions" class="nav-pill ">Mentions</a> <a href="/about" class="nav-pill ">About</a> <button type="button" class="search-trigger" id="open-search-btn" title="Search Codex (⌘K)">
+Search ⌘K
+</button> </nav> </header> <div class="sub-ledger"> <span>
+CORPUS: 766 ARTICLES (2007–2026) ·  <a href="/notes">3 TECHNICAL NOTES</a> · <a href="/talks">62 TALKS &amp; MEDIA</a> ·  37 ACADEMIC PAPERS · 361,400 WORDS ·  <a href="/mentions">1,067 PRESS CITATIONS</a>   </span> <span>
+SYNDICATION: <a href="/rss.xml">RSS</a> ·  <a href="https://www.linkedin.com/in/marcoramilli" target="_blank" rel="noopener">
+LINKEDIN (<span id="top-li-followers">20.1K</span>)
+</a> 
+·  <a href="https://x.com/Marco_Ramilli" target="_blank" rel="noopener">
+X (<span id="top-x-followers">4.43K</span>)
+</a> </span> </div> <div class="codex-grid"> <aside class="dir-col" data-pagefind-ignore> <figure class="portrait-plate"> <a href="/"> <img src="/assets/frontispiece.jpg" alt="Marco Ramilli Portrait"> </a> <figcaption class="plate-caption"> <strong>FIG. 01 · M. RAMILLI</strong> <span>CESENA · LONDON</span> </figcaption> </figure> <div class="dir-heading">I. Built &amp; Backed</div> <ul class="dir-list"> <li><a href="/ventures#identifai">identifAI</a><span>2024–</span></li> <li><a href="/ventures#digwise">Digwise Capital</a><span>VC</span></li> <li><a href="/ventures#palantir">Palantir Tech.</a><span>PLTR</span></li> <li><a href="/ventures#yoroi">Yoroi (→ Tinexta)</a><span>2015–24</span></li> <li><a href="/ventures#simplenetworks">SimpleNetworks</a><span>2009–26</span></li> </ul> <div class="dir-heading">II. Open &amp; Empirical</div> <ul class="dir-list"> <li><a href="/papers/quantifying-the-ai-technical-debt">SynthScan Data</a><span>Open</span></li> <li> <a href="/slopcodemonitor" style>
+SlopCodeMonitor
+</a> <span>Live</span> </li> <li> <a href="/vc-telemetry" style>
+VC Telemetry
+</a> <span>Live</span> </li> </ul> <div class="dir-heading"> <a href="/books" style="color: inherit;">
+III. Published Books
+</a> </div> <ul class="dir-list" style> <li> <a href="/books#security-testing-methodology" style>
+Security Testing
+</a> <span>2012</span> </li> <li> <a href="/books#electronic-voting-systems" style>
+Electronic Voting
+</a> <span>2010</span> </li> </ul>  <div class="dir-heading">IV. Codex Taxonomy</div> <ul class="dir-list" style="margin-bottom: 0;"> <li> <a href="/essays?cat=ai-provenance">AI &amp; Provenance</a> <span>41</span> </li><li> <a href="/essays?cat=cyber-defense">Cyber Defense</a> <span>476</span> </li><li> <a href="/essays?cat=malware-apt">Malware &amp; APTs</a> <span>226</span> </li><li> <a href="/essays?cat=philosophy">Philosophy &amp; Ethics</a> <span>18</span> </li><li> <a href="/essays?cat=venture">Venture &amp; Company Building</a> <span>8</span> </li> <li> <a href="/notes">Technical Notes</a> <span>3</span> </li> <li> <a href="/talks">Talks &amp; Media</a> <span>62</span> </li> <li> <a href="/papers">Academic Papers</a> <span>37</span> </li> <li> <a href="/books">Published Books</a> <span>2</span> </li> <li> <a href="/mentions">Press &amp; Mentions</a> <span>1067</span> </li> <li> <a href="/essays">Full Chronology</a> <span>766</span> </li>  </ul>  </aside> <main data-pagefind-body> <article>  <header style="border-bottom: 1px solid var(--rule); padding-bottom: 22px; margin-bottom: 28px;"> <div class="mono-meta"> <span class="coral-pill">CTI &amp; Malware Note · TLP:CLEAR</span> <span>2026-12-24</span> <span>· Malware &amp; APTs</span> <span>· Certainty: HIGH</span> <span>· 4,377 words (20 min read)</span> </div> <h1 style="font-family: var(--display); font-size: 33px; font-weight: 400; letter-spacing: -0.02em; line-height: 1.18; margin-bottom: 10px;"> Inside Qilin and the OMS Group Intrusion: 300-Driver BYOVD Kernel Blinding, Cross-OS WSL Evasion, and Italian Precision-Manufacturing OT Risk </h1> <p style="font-family: var(--serif); font-size: 18px; color: var(--muted); line-height: 1.48; margin-bottom: 10px;"> Malware Reverse Engineering &amp; CTI Reconstruction of the December 23, 2026 Attack Against Officina Meccanica Sestese S.p.A. — Exposing Tracker Geo-Attribution Blind Spots, Dissecting msimg32.dll (Shanya) &amp; Rust Qilin.B, and Mapping Downstream Remote-Assistance PLC Exposure </p> </header>  <div class="prose"><h2 id="1-executive-assessment-the-geo-attribution-blind-spot">1. Executive Assessment &amp; The Geo-Attribution Blind Spot</h2>
+<p>On <strong>Wednesday, December 23, 2026 (<code>11:58:47 UTC</code>)</strong>, the Tor v3 extortion blog operated by the <strong>Qilin</strong> (formerly <em>Agenda</em>) Ransomware-as-a-Service syndicate (<code>ijzn3sicrcy7guixkzjkib4ukbiilwc3xhnmby4mcbccnsd7j2rekvqd[.]onion/site/blog?uuid=2d107dec-28d7-43e2-a112-80722ed9503e</code>) published an active countdown claim against <strong><code>OMS GROUP</code></strong> (<code>oms-group.com</code>)<sup class="sn-ref"><a href="#sn-1" id="snref-1">[1]</a></sup>.</p>
+<h3 id="1-1-why-automated-italian-soc-feeds-missed-oms-group">1.1 Why Automated Italian SOC Feeds Missed <code>OMS Group</code></h3>
+<p>A critical methodological failure surfaced immediately during collection: major international dark-web trackers (<code>Ransomware.live</code> and downstream commercial feeds) automatically ingested <code>OMS GROUP</code> with country code <strong><code>DE</code> (Germany)</strong> and sector <strong><code>Professional Services</code></strong>. Any national CERT, CSIRT, or Italian corporate SOC filtering threat feeds strictly on <code>country == &quot;IT&quot;</code> or <code>.it</code> top-level domains <strong>silently dropped this incident</strong>.</p>
+<p>Forensic triangulation across four independent primary sources resolves the attribution unequivocally to Italy&#39;s flagship packaging-machinery OEM:</p>
+<ol>
+<li><strong>Tor DLS Visual Verification:</strong> Qilin&#39;s own leak card explicitly displays the blue-and-white <strong><code>OMS GROUP</code></strong> corporate emblem and categorizes the victim as <strong><code>Manufacturing</code></strong> (not <em>Professional Services</em>), accompanied by an active red <code>Time left publication</code> countdown box.</li>
+<li><strong>Italian Authoritative DNS &amp; SPF Telemetry:</strong> Querying <code>oms-group.com</code> resolves authoritative nameservers at <strong><code>adns1–3.intercom.it</code></strong> (Piedmont/Lombardy ISP <em>InterCom S.r.l.</em>) and SPF record <code>v=spf1 ip4:80.16.165.196 include:spf.protection.outlook.com include:intercom.it -all</code>, pointing straight to Italian Telecom/business infrastructure and Microsoft 365 Exchange Online (<code>MS=ms36980919</code>).</li>
+<li><strong>Chamber of Commerce (<em>Registro Imprese</em>) Profile:</strong> <strong>Officina Meccanica Sestese S.p.A.</strong> (P.IVA <code>00120380035</code>, REA <code>NO-73164</code>, share capital <code>€2,500,000</code>), founded in Arona in 1949 and headquartered in <strong>Paruzzaro (Novara, Piedmont)</strong>, is a <strong>€76M consolidated-revenue</strong> global leader in end-of-line industrial packaging lines (<code>350</code> employees, <code>22,000 sqm</code> HQ and Italian factories, <code>4</code> manufacturing plants across <strong>Italy ×2, USA, and Brazil</strong>, <code>12</code> international subsidiaries—including Germany, explaining the automated scraper misfire—and <code>16</code> logistics hubs producing <strong><code>1,500+</code> automated packaging machines per year</strong>).</li>
+</ol>
+<figure class="codex-figure"><img loading="lazy" decoding="async" onerror="this.style.display='none'" src="/note-assets/fig01-qilin-omsgroup-dls-forensics.png" alt="Figure 1 — Annotated forensic capture of Qilin's Tor v3 listing for OMS GROUP (2026-12-23 11:58:47 UTC), exposing the automated DE/Professional Services tracker misclassification, OMS Group's global manufacturing footprint, and the +12h 47m packaging-machinery OEM peer listing of SUN Automation Group."><figcaption>Figure 1 — Annotated forensic capture of Qilin's Tor v3 listing for OMS GROUP (2026-12-23 11:58:47 UTC), exposing the automated DE/Professional Services tracker misclassification, OMS Group's global manufacturing footprint, and the +12h 47m packaging-machinery OEM peer listing of SUN Automation Group.</figcaption></figure>
+<h3 id="1-2-back-to-back-global-packaging-oem-targeting-t-12h-47m">1.2 Back-to-Back Global Packaging OEM Targeting (<code>Δt = 12h 47m</code>)</h3>
+<p>Underscoring the sectoral focus of Qilin&#39;s affiliates during year-end plant maintenance shutdowns, exactly <strong>12 hours and 47 minutes</strong> after listing <code>OMS GROUP</code> (<code>2026-12-23 11:58:47 UTC</code>), Qilin listed <strong><code>SUN Automation Group</code></strong> (<code>www.sunautomation.com</code>, US — <code>2026-12-24 00:46:09 UTC</code>), a prominent American manufacturer of corrugated-box and industrial packaging machinery. Hitting two global packaging-line OEMs within a single half-day window over Christmas Eve reflects Qilin&#39;s calculated preference for <strong>high-downtime industrial manufacturers</strong> where production halts and spare-parts paralysis exert immediate board-level leverage.</p>
+<hr>
+<h2 id="2-qilin-raas-empirical-telemetry-2022-2026-the-80-victim-italian-campaign">2. Qilin RaaS Empirical Telemetry (2022–2026) &amp; The 80-Victim Italian Campaign</h2>
+<p>Launched in July 2022 under the brand <strong>Agenda</strong> (originally compiled in Go before its landmark December 2022 rewrite in <strong>Rust</strong>, documented in Risky Biz News, Dec 22, 2022), <strong>Qilin</strong> spent 2023–2024 executing high-impact supply-chain disruptions—first halting Stellantis North American assembly plants via its November 2023 breach of <strong>Yanfeng Automotive Interiors</strong> (<code>57,000</code> staff, Risky Biz, Nov 30, 2023) and then triggering an unprecedented London hospital emergency via its June 2024 attack on UK NHS blood-testing provider <strong>Synnovis</strong> (linked to long-term patient harm and a patient death; suspect <em>Vladimir K.</em>, 28, was arrested in Japan in May 2026 and extradited to Germany in October 2026, Risky Bulletin, Oct 19, 2026)<sup class="sn-ref"><a href="#sn-2" id="snref-2">[2]</a></sup>.</p>
+<p>Programmatic analysis of the complete <strong><code>N = 2,701</code> verified Qilin DLS corpus</strong> through December 24, 2026 confirms Qilin&#39;s position as the <strong>single most prolific ransomware ecosystem worldwide</strong>:</p>
+<ul>
+<li><strong>Exponential Industrialization:</strong> Annual verified victims surged from <code>1</code> (2022) → <code>49</code> (2023) → <code>179</code> (2024) → <strong><code>1,139</code> in 2025</strong> (<code>+536% YoY</code>, peaking at <strong>215 victims in October 2025</strong> and capturing <code>#1</code> global share per <em>NCC Group</em>) → <strong><code>1,333</code> in 2026</strong> (averaging <strong><code>111+</code> victims per month</strong> even after the October 2025 <em>BearHost</em> Russian bulletproof-hosting exit scam and the August 2025 backend panel leak).</li>
+<li><strong>Manufacturing Is Unambiguously #1:</strong> Across all <code>2,701</code> claims, <strong>Manufacturing leads every sector at <code>554</code> victims (<code>20.5%</code>)</strong>—more than one in every five Qilin attacks globally—ahead of Professional Services (<code>443</code>, <code>16.4%</code>), Technology (<code>294</code>, <code>10.9%</code>), and Healthcare (<code>214</code>, <code>7.9%</code>).</li>
+<li><strong>Italy Ranks #7 Globally / #5 in Europe (<code>80</code> Verified Victims):</strong> Correcting the <code>OMS GROUP</code> misclassification brings Qilin&#39;s verified Italian toll to <strong><code>80</code> domestic organizations (<code>3.0%</code>)</strong>, behind only the US (<code>1,129</code>), UK (<code>133</code>), Canada (<code>119</code>), Germany (<code>117</code>), France (<code>113</code>), and Spain (<code>90</code>).</li>
+</ul>
+<figure class="codex-figure"><img loading="lazy" decoding="async" onerror="this.style.display='none'" src="/note-assets/fig02-qilin-global-italian-telemetry-2022-2026.png" alt="Figure 2 — Empirical telemetry across all 2,701 verified Qilin RaaS claims (2022–2026), detailing the 24-month surge to 1,333 victims in 2026, Manufacturing's #1 sectoral share (20.5%), and Qilin's H2 2026 escalation across Italian telecom, publishing, retail, and precision manufacturing."><figcaption>Figure 2 — Empirical telemetry across all 2,701 verified Qilin RaaS claims (2022–2026), detailing the 24-month surge to 1,333 victims in 2026, Manufacturing's #1 sectoral share (20.5%), and Qilin's H2 2026 escalation across Italian telecom, publishing, retail, and precision manufacturing.</figcaption></figure>
+<p>Look at the velocity and stature of Qilin&#39;s <strong>H2 2026 Italian campaign</strong> culminating in <code>OMS Group</code>:</p>
+<figure class="codex-figure"><img loading="lazy" decoding="async" onerror="this.style.display='none'" src="/note-assets/fig06-qilin-dec2026-packaging-and-italian-wave.png" alt="Figure 6 — 2x2 forensic correlation of OMS Group (Dec 23, 2026), packaging-machinery OEM peer SUN Automation Group (+12h 47m later), and Q4 2026 Italian industrial/retail victims Arrigoni S.p.A. and Supermercati Tosano."><figcaption>Figure 6 — 2x2 forensic correlation of OMS Group (Dec 23, 2026), packaging-machinery OEM peer SUN Automation Group (+12h 47m later), and Q4 2026 Italian industrial/retail victims Arrigoni S.p.A. and Supermercati Tosano.</figcaption></figure>
+<table>
+<thead>
+<tr>
+<th align="left">Discovery Timestamp (UTC)</th>
+<th align="left">Italian / Peer Victim</th>
+<th align="left">Domain &amp; Jurisdiction</th>
+<th align="left">Sector &amp; Strategic Significance</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>2026-07-11 13:34:33</code></td>
+<td align="left"><strong>Retelit S.p.A.</strong></td>
+<td align="left"><code>retelit.it</code> (Milan, IT)</td>
+<td align="left">Tier-1 Italian B2B fiber backbone, cloud, and data-center infrastructure operator.</td>
+</tr>
+<tr>
+<td align="left"><code>2026-08-16 11:29–18:57</code></td>
+<td align="left"><strong>Zanichelli, Loescher &amp; Coface Italia</strong></td>
+<td align="left"><code>zanichelli.it</code> / <code>loescher.it</code> / <code>coface.it</code> (IT)</td>
+<td align="left">Single-day Italian burst hitting historic Bologna/Turin publishers and credit insurer Coface.</td>
+</tr>
+<tr>
+<td align="left"><code>2026-10-09 / 10-18</code></td>
+<td align="left"><strong>Melchioni S.p.A. &amp; Mastelli S.r.l.</strong></td>
+<td align="left"><code>melchioni.com</code> / <code>mastelli.com</code> (IT)</td>
+<td align="left">Italian industrial electronics distribution and Sanremo pharmaceutical/biotech manufacturing.</td>
+</tr>
+<tr>
+<td align="left"><code>2026-10-23 07:20:02</code></td>
+<td align="left"><strong>Coop Italia</strong></td>
+<td align="left"><code>coop.it</code> (Casalecchio di Reno, IT)</td>
+<td align="left">Italy&#39;s largest retail cooperative supply-chain consortium.</td>
+</tr>
+<tr>
+<td align="left"><code>2026-11-16 17:00:53</code></td>
+<td align="left"><strong>Arrigoni S.p.A.</strong></td>
+<td align="left"><code>arrigoni.it</code> (Uggiate-Trevano, IT)</td>
+<td align="left">Italian technical agro-textile industrial manufacturer (<code>Manufacturing</code>).</td>
+</tr>
+<tr>
+<td align="left"><code>2026-12-09 11:46–12:45</code></td>
+<td align="left"><strong>Zonin 1821 &amp; Supermercati Tosano</strong></td>
+<td align="left"><code>zonin.com</code> / <code>supertosano.com</code> (Veneto, IT)</td>
+<td align="left">Two flagship Veneto agrifood &amp; large-scale retail enterprises listed <strong>59 minutes apart</strong>.</td>
+</tr>
+<tr>
+<td align="left"><strong><code>2026-12-23 11:58:47</code></strong></td>
+<td align="left"><strong><code>OMS GROUP</code> (Officina Meccanica Sestese S.p.A.)</strong></td>
+<td align="left"><strong><code>oms-group.com</code> / <code>omsgroup.it</code> (Paruzzaro, NO)</strong></td>
+<td align="left"><strong>€76M global end-of-line packaging machinery OEM (mislabeled <code>DE</code> by automated feeds).</strong></td>
+</tr>
+<tr>
+<td align="left"><code>2026-12-24 00:46:09</code></td>
+<td align="left"><strong>SUN Automation Group</strong> <em>(US Sector Peer)</em></td>
+<td align="left"><code>sunautomation.com</code> (Glen Arm, MD, US)</td>
+<td align="left">Global corrugated/packaging machinery OEM listed <strong>+12h 47m</strong> after OMS Group.</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="3-passive-attack-surface-reconstruction-industrial-it-to-ot-pivot-risk">3. Passive Attack-Surface Reconstruction &amp; Industrial IT-to-OT Pivot Risk</h2>
+<p>Seven years ago, when analyzing SWEED&#39;s targeted spear-phishing campaign against Italian precision-engineering companies (October 2019), I noted that Northern Italy&#39;s mechanical-engineering districts (<em>Lombardy, Piedmont, Emilia-Romagna, Veneto</em>) represent one of Europe&#39;s highest-value repositories of proprietary CAD blueprints, spare-parts pricing tables, and industrial automation software. In 2026, those same factories carry an additional structural hazard explored in my notes on IT/OT Convergence in Long-Lifecycle Machinery: <strong>always-on remote maintenance tunnels connecting manufacturer engineering desks directly to customer production lines</strong>.</p>
+<p>Zero-touch passive OSINT conducted on December 24, 2026 across both <strong><code>oms-group.com</code></strong> and OMS Group&#39;s operational Italian domain <strong><code>omsgroup.it</code></strong> (strictly via Google DNS-over-HTTPS, Shodan InternetDB, and HudsonRock Cavalier stealer indexes—sending zero packets to target hosts) exposes an exceptionally clear initial-access corridor:</p>
+<figure class="codex-figure"><img loading="lazy" decoding="async" onerror="this.style.display='none'" src="/note-assets/fig03-omsgroup-attack-surface-and-it-ot-pivot.png" alt="Figure 3 — Zero-touch passive OSINT on oms-group.com and omsgroup.it exposing Vodafone Italia adjacent IPv4 endpoints 2.33.93.18 (IPsec/SSL-VPN) and 2.33.93.19 (drive.omsgroup.it/cgi-bin with 15 HudsonRock stealer captures), mapped to OMS Group's IT/OT industrial blast radius."><figcaption>Figure 3 — Zero-touch passive OSINT on oms-group.com and omsgroup.it exposing Vodafone Italia adjacent IPv4 endpoints 2.33.93.18 (IPsec/SSL-VPN) and 2.33.93.19 (drive.omsgroup.it/cgi-bin with 15 HudsonRock stealer captures), mapped to OMS Group's IT/OT industrial blast radius.</figcaption></figure>
+<ol>
+<li><strong>Exposed Corporate IPsec &amp; SSL-VPN Appliance (<code>jpm.omsgroup.it</code> → <code>2.33.93.18</code>):</strong> Passive DNS resolves <code>jpm.omsgroup.it</code> to static Vodafone Italia business IPv4 <strong><code>2.33.93.18</code></strong> (<code>net-2-33-93-18.cust.vodafonedsl.it</code>). Shodan InternetDB flags <code>2.33.93.18</code> with tag <strong><code>vpn</code></strong> and four active perimeter ports: <strong><code>UDP/500</code></strong> and <strong><code>UDP/4500</code></strong> (IPsec IKEv1/IKEv2) plus <strong><code>TCP/8443</code></strong> and <strong><code>TCP/9443</code></strong> (SSL-VPN / enterprise file-sharing portal). Crucially, across 2025–2026 Qilin affiliates systematically weaponized both <strong>stolen VPN credentials on MFA-deficient gateways</strong> (<em>Cisco Talos</em>, Oct 2025) and <strong>IPsec IKEv1 / SSL-VPN authentication bypasses</strong> (including <em>Check Point IKEv1</em> in June 2026, <em>Fortinet FortiGate <code>CVE-2024-21762</code> / <code>CVE-2024-55591</code></em>, and <em>PAN-OS <code>CVE-2026-0257</code></em> in July–Oct 2026)<sup class="sn-ref"><a href="#sn-3" id="snref-3">[3]</a></sup>.</li>
+<li><strong>Adjacent Stealer-Exposed CGI File/NAS Portal (<code>drive.omsgroup.it</code> → <code>2.33.93.19</code>):</strong> On the immediately adjacent static IP <strong><code>2.33.93.19</code></strong> (<code>TCP/443</code>), <code>drive.omsgroup.it</code> exposes a web file gateway whose <code>/cgi-bin</code> path structure is characteristic of enterprise NAS appliances (e.g., QNAP QTS / Synology). Querying <strong>HudsonRock Cavalier</strong> surfaces <strong><code>3</code> compromised endpoints generating <code>15</code> stealer URL captures</strong> directly targeting <strong><code>https://drive.omsgroup.it/cgi-bin</code></strong> (<code>5×</code>), <strong><code>https://drive.omsgroup.it</code></strong> (<code>5×</code>), and <strong><code>https://jpm.omsgroup.it/jpm-share</code></strong> (<code>5×</code>)—providing ready-made credential/cookie footholds into engineering file shares and the adjacent VPN concentrator.</li>
+<li><strong>Industrial IT-to-OT Blast Radius Model:</strong> OMS Group&#39;s corporate site explicitly advertises 24/7 <strong><code>Remote Assistance</code></strong> for its global installed base of automated strapping, hooding, wrapping, and thermoshrinking lines (<code>TR14</code>, <code>Sonic</code>, <code>HS1300</code>, <code>Vybro Plus</code>, and full-electric <code>FT55e</code>). Let <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="script">P</mi><mtext>OMS</mtext></msub><mo>=</mo><mo stretchy="false">{</mo><msub><mi>p</mi><mn>1</mn></msub><mo separator="true">,</mo><mo>…</mo><mo separator="true">,</mo><msub><mi>p</mi><mn>4</mn></msub><mo stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">\mathcal{P}_{\text{OMS}} = \{p_1,\dots,p_4\}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathcal" style="margin-right:0.0822em;">P</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.0822em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">OMS</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">{</span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner">…</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">4</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">}</span></span></span></span></span> denote OMS&#39;s four manufacturing plants (Paruzzaro ×2, USA, Brazil) and <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="script">C</mi><mtext>lines</mtext></msub></mrow><annotation encoding="application/x-tex">\mathcal{C}_{\text{lines}}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathcal" style="margin-right:0.0583em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0583em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">lines</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span> denote downstream industrial plants (brick, ceramic, hollow-glass, food/beverage, white-goods, and logistics sites) connected via remote-maintenance VPNs or RMM jump boxes. Total incident blast radius <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="script">R</mi><mtext>OEM</mtext></msub></mrow><annotation encoding="application/x-tex">\mathcal{R}_{\text{OEM}}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathcal">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">OEM</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span> spans three coupled domains:</li>
+</ol>
+<div class="math-display"><span class="katex-error" title="ParseError: KaTeX parse error: Expected &#x27;EOF&#x27;, got &#x27;&amp;&#x27; at position 173: …ary Mechanical &amp;̲ PLC IP}} \;\op…" style="color:#cc0000">\mathcal{R}_{\text{OEM}} = \underbrace{\mathcal{I}_{\text{CAD/BOM}}\!\left(\texttt{TR14},\, \texttt{Vybro+},\, \texttt{FT55e}\right)}_{\text{75-Year Proprietary Mechanical &amp; PLC IP}} \;\oplus\; \underbrace{\mathcal{O}_{\text{ERP/CSV}}\!\left(\mathcal{P}_{\text{OMS}},\, \mathcal{B}_{12}\right)}_{\text{4-Plant &amp; 12-Subsidiary Production/Spare-Parts Halt}} \;\oplus\; \underbrace{\sum_{c \in \mathcal{C}_{\text{lines}}} \mathbb{P}\!\left[\text{VPN/RMM Pivot} \mid \mathcal{K}_{\text{Chrome/Veeam}}\right] \cdot \text{Impact}_{\text{OT}}(c)}_{\text{Downstream Customer PLC / End-of-Line Remote-Assistance Exposure}}</span></div>
+<p>Because Qilin affiliates routinely deploy <strong>GPO-wide Chrome credential stealers (<code>IPScanner.ps1</code>)</strong> and <strong><code>SharpDecryptPwd</code></strong> (targeting <code>TeamViewer</code>, <code>WinSCP</code>, <code>FileZilla</code>, and <code>RDCMan</code> vaults), <strong>saved Remote Assistance credentials stored on field-service engineers&#39; laptops represent a live lateral bridge into customer factory networks</strong>. Downstream plants running OMS packaging lines should proactively sever outbound remote-maintenance tunnels until Paruzzaro confirms full credential rotation.</p>
+<hr>
+<h2 id="4-reconstructed-6-stage-qilin-intrusion-kill-chain">4. Reconstructed 6-Stage Qilin Intrusion Kill-Chain</h2>
+<p>Correlating multi-case incident response telemetry from <strong>Cisco Talos</strong> (<em>Oct 2025</em> &amp; <em>Apr 2026</em>), <strong>Trend Micro Research</strong> (<em>Water Galura</em>, <em>Oct 2025</em>), <strong>Sophos X-Ops</strong> (<em>Aug 2024</em>), and <strong>Halcyon RISE</strong> (<em>Oct 2024</em>) exposes an exceptionally modular, defense-evasive six-stage enterprise intrusion playbook:</p>
+<figure class="codex-figure"><img loading="lazy" decoding="async" onerror="this.style.display='none'" src="/note-assets/fig04-qilin-raas-killchain-and-crossplatform-evasion.png" alt="Figure 4 — Qilin RaaS ecosystem evolution (2022–2026) and reconstructed 6-stage cross-platform intrusion architecture spanning VPN/fake-CAPTCHA access, COROXY SOCKS meshes, GPO Chrome/Veeam credential harvesting, Cyberduck Backblaze exfiltration, 300+ driver BYOVD/WSL evasion, and dual Rust Qilin.B + ESXi/Nutanix encryption."><figcaption>Figure 4 — Qilin RaaS ecosystem evolution (2022–2026) and reconstructed 6-stage cross-platform intrusion architecture spanning VPN/fake-CAPTCHA access, COROXY SOCKS meshes, GPO Chrome/Veeam credential harvesting, Cyberduck Backblaze exfiltration, 300+ driver BYOVD/WSL evasion, and dual Rust Qilin.B + ESXi/Nutanix encryption.</figcaption></figure>
+<h3 id="4-1-stages-1-2-stealer-fake-captcha-access-redundant-rmms-and-distributed-coroxy-socks-meshes">4.1 Stages 1–2: Stealer/Fake-CAPTCHA Access, Redundant RMMs, and Distributed <code>COROXY</code> SOCKS Meshes</h3>
+<p>Qilin affiliates enter via three converging paths: (a) replaying infostealer credentials (<code>T1078</code>) against non-MFA SSL-VPNs/IPsec gateways (<code>2.33.93.18</code> profile); (b) luring staff onto <strong>fake Google CAPTCHA pages hosted on Cloudflare R2</strong> (<code>pub-959ff112...r2[.]dev</code>, delivering infostealers that capture MFA-authenticated session cookies, <em>Trend Micro</em>); or (c) exploiting exposed Fortinet, Check Point, or PAN-OS edge appliances (<code>T1190</code>).</p>
+<p>Once inside, operators establish <strong>multi-layered C2 redundancy</strong> that survives partial containment:</p>
+<ul>
+<li><strong>Dual/Triple Commercial RMM Persistence (<code>T1219</code>):</strong> Installing unauthorized <strong>ScreenConnect</strong> (beaconing on <code>TCP/8880</code>), <strong>AnyDesk v9.0.5</strong> deployed via <strong>Atera</strong>, and <strong>Splashtop Remote (<code>SRManager.exe</code>)</strong> alongside Chrome Remote Desktop or QuickAssist.</li>
+<li><strong>Distributed <code>COROXY</code> SOCKS Proxy Mesh:</strong> Loading <code>socks64.dll</code> in memory via <code>rundll32.exe socks64.dll,rundll</code> while replicating identical binaries inside trusted vendor trees (<code>C:\ProgramData\Veeam\socks64.dll</code>, <code>C:\ProgramData\VMware\logs\socks64.dll</code>, <code>C:\ProgramData\Adobe\socks64.dll</code>, <code>C:\ProgramData\USOShared\socks64.dll</code>).</li>
+<li><strong>Custom <code>.bss</code> RC4 Cobalt Strike Loader (<code>T1055</code>):</strong> Decrypting a Cobalt Strike 4.x beacon stored in the PE <code>.bss</code> section using a <strong>modified RC4 stream</strong> (decrypting the first <code>2,048</code> bytes fully, then <code>24</code> of every <code>32</code> bytes), gating execution via an anti-sandbox <code>MessageBoxA</code> + <code>CreateThreadpoolWait</code> / <code>SetThreadpoolWait</code> callback, and masquerading Malleable C2 traffic over <code>TCP/443</code> with spoofed header <code>Host: ocsp.verisign.com</code>.</li>
+</ul>
+<h3 id="4-2-stages-3-4-light-bat-gpo-chrome-harvesting-veeam-sql-extraction-and-cyberduck-exfiltration">4.2 Stages 3–4: <code>!light.bat</code>, GPO Chrome Harvesting, Veeam SQL Extraction, and <code>Cyberduck</code> Exfiltration</h3>
+<p>Credential escalation combines four specialized harvesting routines documented across Talos, Trend Micro, and Sophos IR engagements:</p>
+<ol>
+<li><strong><code>!light.bat</code> &amp; Cyrillic <code>pars.vbs</code> Automation:</strong> Downgrades <code>WDigest</code> (<code>reg add HKLM\SYSTEM\CurrentControlSet\Control\SecurityProviders\WDigest /v UseLogonCredential /t REG_DWORD /f /d 1</code>), sequentially executes <code>netpass.exe</code>, <code>WebBrowserPassView.exe</code>, <code>BypassCredGuard.exe</code>, <strong><code>SharpDecryptPwd</code></strong> (scraping stored passwords from <em>WinSCP, Navicat, Xmanager, TeamViewer, FileZilla, Foxmail, TortoiseSVN, Chrome, RDCMan</em>), and <strong><code>Mimikatz</code></strong>, then consolidates dumps via <strong><code>pars.vbs</code></strong> encoded in <strong><code>windows-1251</code> (Cyrillic)</strong> for SMTP exfiltration.</li>
+<li><strong>Domain-Wide GPO Chrome Credential Stealer (<em>Sophos X-Ops</em>):</strong> Upon compromising a Domain Controller (often after ~18 days of quiet dwell time), affiliates edit the <strong>Default Domain Policy</strong> (<code>T1484.001</code>) to deploy <strong><code>logon.bat</code></strong> + a 19-line PowerShell script <strong><code>IPScanner.ps1</code></strong> in <code>SYSVOL</code>, harvesting saved Google Chrome SQLite credentials on every domain workstation logon into <code>LD</code> and <code>temp.log</code> before wiping logs—turning one victim&#39;s engineering staff into fuel for future third-party intrusions.</li>
+<li><strong>Direct Veeam Backup SQL Credential Decryption (<em>Trend Micro</em>):</strong> Executes base64-encoded PowerShell querying <code>SELECT [user_name], [password] FROM [VeeamBackup].[dbo].[Credentials]</code> (plus <code>BackupRepositories</code> and <code>WinServers</code>), recovering Domain Admin, Exchange, SQL, and ESXi service accounts directly from the victim&#39;s own disaster-recovery database, while creating a stealth local admin <strong><code>Supportt</code></strong> (<code>net user Supportt ... /add</code>) and resetting the built-in <code>Administrator</code> password.</li>
+<li><strong>Interactive Triage &amp; <code>Cyberduck</code> Multipart Exfiltration:</strong> Affiliates inspect high-value CAD/financial directories interactively (<code>notepad.exe</code>, <code>mspaint.exe</code>), package non-recursive archives via <code>WinRAR.exe a -ep1 -scul -r0 -iext -imon1</code>, and stream multi-gigabyte splits out through open-source <strong><code>Cyberduck</code></strong> configured for <strong>multipart uploads directly to Backblaze B2</strong> cloud buckets (<code>T1567</code>)—blending mass exfiltration into trusted TLS cloud egress.</li>
+</ol>
+<hr>
+<h2 id="5-deep-malware-reverse-engineering-msimg32-dll-300-edr-killer-wsl-evasion-rust-qilin-b">5. Deep Malware Reverse Engineering: <code>msimg32.dll</code> (300+ EDR Killer), WSL Evasion &amp; Rust <code>Qilin.B</code></h2>
+<p>What separates Qilin in 2025–2026 from commodity ransomware families is its simultaneous investment in <strong>kernel-level EDR neutralization</strong>, <strong>cross-OS Windows Subsystem for Linux (WSL) evasion</strong>, and <strong>hypervisor-aware Rust cryptography</strong>—Directly mirroring the multi-stage architectural separation we formalized in <a href="/papers/multi-stage-delivery-of-malware">Multi-Stage Delivery of Malware</a>, <a href="/papers/multiprocess-malware">Multiprocess Malware</a>, and <a href="/papers/malwarestats-improving-static-analysis-of-modern-malware">MalwareStats</a>.</p>
+<figure class="codex-figure"><img loading="lazy" decoding="async" onerror="this.style.display='none'" src="/note-assets/fig05-qilin-edr-killer-and-rust-qilinb-internals.png" alt="Figure 5 — Deep malware reverse-engineering plate comparing Cisco Talos's 4-stage msimg32.dll (Shanya) BYOVD EDR killer (rwdrv.sys + hlpdrv.sys disabling 300+ drivers) against Halcyon/Talos/Trend Micro's Rust Qilin.B encryptor, ClusterStorage CSV targeting, and vCenter/ESXi/Nutanix takeover."><figcaption>Figure 5 — Deep malware reverse-engineering plate comparing Cisco Talos's 4-stage msimg32.dll (Shanya) BYOVD EDR killer (rwdrv.sys + hlpdrv.sys disabling 300+ drivers) against Halcyon/Talos/Trend Micro's Rust Qilin.B encryptor, ClusterStorage CSV targeting, and vCenter/ESXi/Nutanix takeover.</figcaption></figure>
+<h3 id="5-1-dissecting-the-4-stage-msimg32-dll-shanya-byovd-edr-killer-cisco-talos-april-2-2026">5.1 Dissecting the 4-Stage <code>msimg32.dll</code> (<code>Shanya</code>) BYOVD EDR Killer (<em>Cisco Talos</em>, April 2, 2026)</h3>
+<p>Side-loaded by a legitimate Windows executable importing <code>msimg32.dll</code> (such as <code>FoxitPDFReader.exe</code>, while forwarding benign exports to <code>C:\Windows\System32\msimg32.dll</code>), Qilin&#39;s <strong><code>msimg32.dll</code></strong> (<code>SHA-256: 7787da25451f5538766240f4a8a2846d0a589c59391e15f188aa077e8b888497</code>, tracked by Sophos as <em>Shanya</em>) executes one of the most sophisticated four-stage kernel-blinding chains currently deployed in cybercrime:</p>
+<ul>
+<li><strong>Stage 1 — Syscall Slot-Policy Table, <code>.mrdata</code> Hijack &amp; Halo&#39;s Gate:</strong>
+During <code>DllMain</code>, the loader allocates a heap <strong>slot-policy table</strong> sized to <code>ntdll.dll</code>&#39;s <code>OptionalHeader.SizeOfCode &gt;&gt; 4</code> (1 byte per 16-byte syscall stub). Iterating <code>ntdll.dll</code>&#39;s export table for every <code>Nt*</code> routine, it indexes each stub via:</li>
+</ul>
+<div class="math-display"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext mathvariant="monospace">slot_idx</mtext><mo stretchy="false">(</mo><mi>f</mi><mo stretchy="false">)</mo><mo>=</mo><mrow><mo fence="true">⌊</mo><mfrac><mrow><mtext>VA</mtext><mo stretchy="false">(</mo><mi>f</mi><mo stretchy="false">)</mo><mo>−</mo><msub><mtext>BaseOfCode</mtext><mtext mathvariant="monospace">ntdll</mtext></msub></mrow><mn>16</mn></mfrac><mo fence="true">⌋</mo></mrow></mrow><annotation encoding="application/x-tex">\texttt{slot\_idx}(f) = \left\lfloor \frac{\text{VA}(f) - \text{BaseOfCode}_{\texttt{ntdll}}}{16} \right\rfloor</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord texttt">slot_idx</span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.4em;vertical-align:-0.95em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size3">⌊</span></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.427em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">16</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord text"><span class="mord">VA</span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord text"><span class="mord">BaseOfCode</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2778em;"><span style="top:-2.55em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord texttt mtight">ntdll</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size3">⌋</span></span></span></span></span></span></span></div>
+<p>  flagging <strong><code>NtTraceEvent</code></strong>, <strong><code>NtTraceControl</code></strong>, and <strong><code>NtAlpcSendWaitReceivePort</code></strong> for runtime ETW suppression without ever patching <code>ntdll.dll</code>&#39;s <code>.text</code> bytes. It stealthily resolves <code>ntdll!LdrProtectMrdata</code> by scanning forward from <code>RtlDeleteFunctionTable</code> for a <code>CALL rel32</code> (<code>0xE8</code>) instruction, marks <code>.mrdata</code> writable, overwrites the exception dispatcher pointer with <code>hook_function_ExceptionCallback</code>, checks <code>KiUserExceptionDispatcher</code> for debugger breakpoints, enforces CIS post-Soviet geo-fencing, and resolves hooked syscalls dynamically via <strong>Halo&#39;s Gate</strong> (scanning neighboring clean stubs and executing <code>syscall</code> directly with the recovered SSN in <code>eax</code>). To mask RWX payload unpacking, it creates a single pagefile-backed section (<code>CreateFileMappingA</code>) mapped into <strong>two separate views</strong>: <code>FILE_MAP_WRITE</code> (<code>0x2</code>) and <code>FILE_MAP_READ | FILE_MAP_EXECUTE</code> (<code>0x24</code>).</p>
+<ul>
+<li><strong>Stage 2 — Delayed <code>ExitProcess</code> IAT Hooking:</strong>
+Rather than spawning noisy threads inside <code>DllMain</code>, Stage 2 overwrites the host application&#39;s IAT pointer for <strong><code>ExitProcess</code></strong> and returns cleanly from <code>DllMain</code>. Execution seamlessly transfers to Stage 3 only when the legitimate host program shuts down.</li>
+<li><strong>Stage 3 — <code>shell32.dll</code> Module Stomping &amp; Hardware-Breakpoint VEH Trampoline:</strong>
+Stage 3 decompresses the embedded Stage 4 PE, maps <code>shell32.dll</code> (<code>NtCreateFile</code> → <code>NtCreateSection</code> → <code>MapViewOfFile</code>), stomps its image with the payload, and registers a <strong>Vectored Exception Handler (VEH)</strong>. Setting a CPU <strong>hardware breakpoint on <code>ntdll!NtOpenSection</code></strong>, it calls <code>LdrLoadDll</code> with a provocative decoy DLL name referencing security researcher <em>hasherezade</em> (<code>hasherezade_[redacted].dll</code>)<sup class="sn-ref"><a href="#sn-4" id="snref-4">[4]</a></sup>. When the breakpoint fires, the VEH rewrites <code>RIP = ntdll!NtOpenSection+0x14</code> (<code>ret</code>, <code>0xC3</code>) and <code>RSP = ntdll!LdrpMinimalMapModule+offset</code>, chains a second hardware breakpoint on <code>NtMapViewOfSection</code> (<code>ctx-&gt;rsp -&gt; LdrpMinimalMapModule+0x23b</code>), clears all debug registers, and transfers execution cleanly into Stage 4 (<code>EDRKiller.exe</code>, <code>SHA-256: 12fcde06ddadf1b48a61b12596e6286316fd33e850687fe4153dfd9383f0a4a0</code>, <code>TimeDateStamp: 0x684d33f0</code>).</li>
+<li><strong>Stage 4 — Dual BYOVD Kernel Assault (<code>rwdrv.sys</code> + <code>hlpdrv.sys</code>, 300+ EDR Drivers):</strong><ol>
+<li>Drops <strong><code>%TEMP%\rwdrv.sys</code></strong> (<code>SHA-256: 16f83f056177c4ec24c7e99d01ca9d9d6713bd0497eeedb777a3ffefa99c97f0</code>)—a renamed, legitimately signed TechPowerUp <strong><code>ThrottleStop.sys</code></strong> driver exposing raw physical-memory R/W (<code>MmMapIoSpace</code> / <code>MmMapLockedPagesSpecifyCache</code>). Using <code>NtQuerySystemInformation</code> (<em>Superfetch</em>), the binary constructs a physical Page Frame Number table (<code>g_PfnVector</code>), walks an embedded catalog of <strong>over 300 commercial EDR driver names</strong>, and <strong>directly zeroes their kernel notification callbacks</strong> (<code>cng!CngCreateProcessNotifyRoutine</code>, thread/image load, and minifilter callbacks) inside <strong>physical RAM</strong>! Simultaneously, it bypasses Windows Code Integrity by overwriting <code>CiValidateImageHeader</code> with <code>ArbPreprocessEntry</code> (a kernel stub that unconditionally returns <code>true</code>).</li>
+<li>Drops <strong><code>%TEMP%\hlpdrv.sys</code></strong> (<code>SHA-256: bd1f381e5a3db22e88776b7873d4d2835e9a1ec620571d2b1da0c58f81c84a56</code>) and dispatches <strong><code>IOCTL 0x2222008</code></strong> to strip Protected Process Light (PPL) shields and forcibly kill surviving EDR/Defender daemons, then restores <code>CiValidateImageHeader</code> to avoid Kernel Patch Protection (<em>PatchGuard</em>) bugchecks.</li>
+</ol>
+</li>
+</ul>
+<h3 id="5-2-cross-platform-blind-spot-executing-linux-elf-ransomware-inside-windows-subsystem-for-linux-">5.2 Cross-Platform Blind Spot: Executing Linux ELF Ransomware Inside Windows Subsystem for Linux (WSL)</h3>
+<p>Where kernel BYOVD is blocked by HVCI/WDAC driver blocklists, <em>Trend Micro</em> (Oct 23, 2025) documented Qilin affiliates sidestepping Windows-centric EDRs altogether: operators enable <strong>WSL</strong>, transfer their Linux x86-64 ELF encryptor (<strong><code>mmh_linux_x86-64</code></strong>, <code>SHA-256: 7a9072dc379ce82fc254b831822eaff37cd243d76ee130386afb385a2437313b</code>) onto Windows hosts via <code>WinSCP</code>, and execute it natively through <strong>Splashtop Remote (<code>SRManager.exe</code>)</strong>. Because WSL executes ELF binaries inside a separate Linux kernel/subsystem boundary, Windows file-system minifilter and process-tree heuristics frequently fail to correlate the encryption burst back to Windows user-mode telemetry. Newer Linux ELF builds (<code>-d</code>, <code>-l</code>, <code>-p</code>, <code>-t</code> delay timer, <code>-y</code> auto-confirm) detect <strong>VMware ESXi (<code>VMkernel</code> / <code>/vmfs/</code>)</strong>, <strong>FreeBSD</strong>, standard Linux, and <strong>Nutanix AHV</strong> hyperconverged clusters.</p>
+<h3 id="5-3-rust-qilin-b-cryptographic-engine-dual-deployment-failover-cluster-vcenter-takeover">5.3 Rust <code>Qilin.B</code> Cryptographic Engine, Dual Deployment &amp; Failover-Cluster / vCenter Takeover</h3>
+<p>Modern Windows intrusions rely on <strong><code>Qilin.B</code></strong> (compiled in <strong>Rust</strong>, analyzed by <em>Halcyon RISE</em> and <em>Cisco Talos</em>). Before encryption, affiliates suppress PowerShell AMSI (<code>amsiInitFailed = <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mi>r</mi><mi>u</mi><mi>e</mi><mi mathvariant="normal">‘</mi><mo stretchy="false">)</mo><mo separator="true">,</mo><mi>w</mi><mi>i</mi><mi>p</mi><mi>e</mi><mi>a</mi><mi>l</mi><mi>l</mi><mi>p</mi><mi>o</mi><mi>p</mi><mi>u</mi><mi>l</mi><mi>a</mi><mi>t</mi><mi>e</mi><mi>d</mi><mi>W</mi><mi>i</mi><mi>n</mi><mi>d</mi><mi>o</mi><mi>w</mi><mi>s</mi><mi>E</mi><mi>v</mi><mi>e</mi><mi>n</mi><mi>t</mi><mi>L</mi><mi>o</mi><mi>g</mi><mi>s</mi><mi>v</mi><mi>i</mi><mi>a</mi><mi mathvariant="normal">‘</mi><mi mathvariant="normal">.</mi><mi>N</mi><mi>E</mi><mi>T</mi><mi mathvariant="normal">‘</mi><mo stretchy="false">(</mo><mi mathvariant="normal">‘</mi><mo stretchy="false">[</mo><mi>S</mi><mi>y</mi><mi>s</mi><mi>t</mi><mi>e</mi><mi>m</mi><mi mathvariant="normal">.</mi><mi>D</mi><mi>i</mi><mi>a</mi><mi>g</mi><mi>n</mi><mi>o</mi><mi>s</mi><mi>t</mi><mi>i</mi><mi>c</mi><mi>s</mi><mi mathvariant="normal">.</mi><mi>E</mi><mi>v</mi><mi>e</mi><mi>n</mi><mi>t</mi><mi>i</mi><mi>n</mi><mi>g</mi><mi mathvariant="normal">.</mi><mi>R</mi><mi>e</mi><mi>a</mi><mi>d</mi><mi>e</mi><mi>r</mi><mi mathvariant="normal">.</mi><mi>E</mi><mi>v</mi><mi>e</mi><mi>n</mi><mi>t</mi><mi>L</mi><mi>o</mi><mi>g</mi><mi>S</mi><mi>e</mi><mi>s</mi><mi>s</mi><mi>i</mi><mi>o</mi><mi>n</mi><mo stretchy="false">]</mo><mo>:</mo><mo>:</mo><mi>G</mi><mi>l</mi><mi>o</mi><mi>b</mi><mi>a</mi><mi>l</mi><mi>S</mi><mi>e</mi><mi>s</mi><mi>s</mi><mi>i</mi><mi>o</mi><mi>n</mi><mi mathvariant="normal">.</mi><mi>C</mi><mi>l</mi><mi>e</mi><mi>a</mi><mi>r</mi><mi>L</mi><mi>o</mi><mi>g</mi><mo stretchy="false">(</mo></mrow><annotation encoding="application/x-tex">true`), wipe all populated Windows Event Logs via `.NET` (`[System.Diagnostics.Eventing.Reader.EventLogSession]::GlobalSession.ClearLog(</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">t</span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mord mathnormal">u</span><span class="mord mathnormal">e</span><span class="mord">‘</span><span class="mclose">)</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0269em;">w</span><span class="mord mathnormal">i</span><span class="mord mathnormal">p</span><span class="mord mathnormal">e</span><span class="mord mathnormal">a</span><span class="mord mathnormal" style="margin-right:0.0197em;">l</span><span class="mord mathnormal" style="margin-right:0.0197em;">l</span><span class="mord mathnormal">p</span><span class="mord mathnormal">o</span><span class="mord mathnormal">p</span><span class="mord mathnormal">u</span><span class="mord mathnormal" style="margin-right:0.0197em;">l</span><span class="mord mathnormal">a</span><span class="mord mathnormal">t</span><span class="mord mathnormal">e</span><span class="mord mathnormal">d</span><span class="mord mathnormal" style="margin-right:0.1389em;">W</span><span class="mord mathnormal">in</span><span class="mord mathnormal">d</span><span class="mord mathnormal">o</span><span class="mord mathnormal" style="margin-right:0.0269em;">w</span><span class="mord mathnormal">s</span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="mord mathnormal">e</span><span class="mord mathnormal">n</span><span class="mord mathnormal">t</span><span class="mord mathnormal">L</span><span class="mord mathnormal">o</span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span><span class="mord mathnormal">s</span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="mord mathnormal">ia</span><span class="mord">‘.</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mord">‘</span><span class="mopen">(</span><span class="mord">‘</span><span class="mopen">[</span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mord mathnormal">s</span><span class="mord mathnormal">t</span><span class="mord mathnormal">e</span><span class="mord mathnormal">m</span><span class="mord">.</span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="mord mathnormal">ia</span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span><span class="mord mathnormal">n</span><span class="mord mathnormal">os</span><span class="mord mathnormal">t</span><span class="mord mathnormal">i</span><span class="mord mathnormal">cs</span><span class="mord">.</span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="mord mathnormal">e</span><span class="mord mathnormal">n</span><span class="mord mathnormal">t</span><span class="mord mathnormal">in</span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span><span class="mord">.</span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mord mathnormal">e</span><span class="mord mathnormal">a</span><span class="mord mathnormal">d</span><span class="mord mathnormal" style="margin-right:0.0278em;">er</span><span class="mord">.</span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="mord mathnormal">e</span><span class="mord mathnormal">n</span><span class="mord mathnormal">t</span><span class="mord mathnormal">L</span><span class="mord mathnormal">o</span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mord mathnormal">ess</span><span class="mord mathnormal">i</span><span class="mord mathnormal">o</span><span class="mord mathnormal">n</span><span class="mclose">]</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">::</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0197em;">Gl</span><span class="mord mathnormal">o</span><span class="mord mathnormal">ba</span><span class="mord mathnormal" style="margin-right:0.0197em;">l</span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mord mathnormal">ess</span><span class="mord mathnormal">i</span><span class="mord mathnormal">o</span><span class="mord mathnormal">n</span><span class="mord">.</span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mord mathnormal" style="margin-right:0.0197em;">l</span><span class="mord mathnormal">e</span><span class="mord mathnormal">a</span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mord mathnormal">L</span><span class="mord mathnormal">o</span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span><span class="mopen">(</span></span></span></span></span>l)</code>), delete Volume Shadow Copies (<code>vssadmin Delete Shadows /all /quiet</code>), enable cross-privilege mapped drives (<code>EnableLinkedConnections = 1</code>), and unlock remote symlinks (<code>fsutil behavior set SymlinkEvaluation R2R:1</code> &amp; <code>R2L:1</code>).</p>
+<ul>
+<li><strong>Hardware-Branched Cryptography (<code>AES-256-CTR</code> / <code>ChaCha20</code> + <code>RSA-4096-OAEP</code>):</strong> For each file <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi></mrow><annotation encoding="application/x-tex">M</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">M</span></span></span></span></span> matching <code>extension_white_list</code> (<code>.mdf</code>, <code>.ldf</code>, <code>.bak</code>, <code>.vib</code>, <code>.vbk</code>, <code>.vmdk</code>, <code>.tibx</code>, <code>.pvhd</code>, <code>.gho</code>, etc.) or non-excluded paths—including Windows Failover Cluster Shared Volumes explicitly whitelisted via <strong><code>white_symlink_subdirs: [&quot;ClusterStorage&quot;]</code></strong>—<code>Qilin.B</code> checks <code>CPUID</code> for Intel/AMD <strong>AES-NI</strong> (<code>aesenc</code>) and encapsulates the per-file symmetric key <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>K</mi><mi>f</mi></msub></mrow><annotation encoding="application/x-tex">K_f</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">K</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.1076em;">f</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span></span> and nonce/IV <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>N</mi><mi>f</mi></msub></mrow><annotation encoding="application/x-tex">N_f</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.1076em;">f</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span></span> under an embedded <strong>RSA-4096</strong> master public key using <strong>OAEP</strong> padding:</li>
+</ul>
+<div class="math-display"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>E</mi><mtext>Qilin.B</mtext></msub><mo stretchy="false">(</mo><mi>M</mi><mo stretchy="false">)</mo><mo>=</mo><mo fence="true" stretchy="true" minsize="1.8em" maxsize="1.8em">(</mo><mtext> </mtext><msub><mtext>RSA-4096-OAEP</mtext><mrow><mi>P</mi><msub><mi>K</mi><mtext>actor</mtext></msub></mrow></msub><mo stretchy="false">(</mo><msub><mi>K</mi><mi>f</mi></msub><mtext> </mtext><mi mathvariant="normal">∥</mi><mtext> </mtext><msub><mi>N</mi><mi>f</mi></msub><mo stretchy="false">)</mo><mo separator="true">,</mo><mtext>  </mtext><mtext>  </mtext><mrow><mo fence="true">{</mo><mtable rowspacing="0.36em" columnalign="left left" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><msub><mtext>AES-256-CTR</mtext><mrow><msub><mi>K</mi><mi>f</mi></msub><mo separator="true">,</mo><mtext>  </mtext><msub><mi>N</mi><mi>f</mi></msub></mrow></msub><mo stretchy="false">(</mo><mi>M</mi><mo stretchy="false">)</mo><mo separator="true">,</mo></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mtext mathvariant="monospace">CPUID.AES_NI</mtext><mo>=</mo><mn>1</mn></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><msub><mtext>ChaCha20</mtext><mrow><msub><mi>K</mi><mi>f</mi></msub><mo separator="true">,</mo><mtext>  </mtext><msub><mi>N</mi><mi>f</mi></msub></mrow></msub><mo stretchy="false">(</mo><mi>M</mi><mo stretchy="false">)</mo><mo separator="true">,</mo></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mtext mathvariant="monospace">CPUID.AES_NI</mtext><mo>=</mo><mn>0</mn></mrow></mstyle></mtd></mtr></mtable></mrow><mo fence="true" stretchy="true" minsize="1.8em" maxsize="1.8em">)</mo></mrow><annotation encoding="application/x-tex">E_{\text{Qilin.B}}(M) = \Bigl(\,\text{RSA-4096-OAEP}_{PK_{\text{actor}}}(K_f \,\|\, N_f),\;\; \begin{cases} \text{AES-256-CTR}_{K_f,\; N_f}(M), &amp; \texttt{CPUID.AES\_NI} = 1 \\ \text{ChaCha20}_{K_f,\; N_f}(M), &amp; \texttt{CPUID.AES\_NI} = 0 \end{cases}\Bigr)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0361em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">Qilin.B</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:3em;vertical-align:-1.25em;"></span><span class="mopen"><span class="delimsizing size2">(</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord text"><span class="mord">RSA-4096-OAEP</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.1389em;">P</span><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0715em;">K</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2963em;"><span style="top:-2.357em;margin-left:-0.0715em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">actor</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.143em;"><span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2501em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">K</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.1076em;">f</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">∥</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.1076em;">f</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size4">{</span></span><span class="mord"><span class="mtable"><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.69em;"><span style="top:-3.69em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord"><span class="mord text"><span class="mord">AES-256-CTR</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0715em;">K</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3448em;"><span style="top:-2.3488em;margin-left:-0.0715em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mathnormal mtight" style="margin-right:0.1076em;">f</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2901em;"><span></span></span></span></span></span></span><span class="mpunct mtight">,</span><span class="mspace mtight" style="margin-right:0.3253em;"></span><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.109em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3448em;"><span style="top:-2.3488em;margin-left:-0.109em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mathnormal mtight" style="margin-right:0.1076em;">f</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2901em;"><span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.3531em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="mclose">)</span><span class="mpunct">,</span></span></span><span style="top:-2.25em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord"><span class="mord text"><span class="mord">ChaCha20</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0715em;">K</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3448em;"><span style="top:-2.3488em;margin-left:-0.0715em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mathnormal mtight" style="margin-right:0.1076em;">f</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2901em;"><span></span></span></span></span></span></span><span class="mpunct mtight">,</span><span class="mspace mtight" style="margin-right:0.3253em;"></span><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.109em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3448em;"><span style="top:-2.3488em;margin-left:-0.109em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mathnormal mtight" style="margin-right:0.1076em;">f</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2901em;"><span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.3531em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="mclose">)</span><span class="mpunct">,</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.19em;"><span></span></span></span></span></span><span class="arraycolsep" style="width:1em;"></span><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.69em;"><span style="top:-3.69em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord text"><span class="mord texttt">CPUID.AES_NI</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">1</span></span></span><span style="top:-2.25em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord text"><span class="mord texttt">CPUID.AES_NI</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.19em;"><span></span></span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mclose"><span class="delimsizing size2">)</span></span></span></span></span></span></div>
+<ul>
+<li><strong>Dual-Binary Execution &amp; Pathognomonic CLI Switches:</strong> Affiliates frequently push <strong><code>encryptor_1.exe</code></strong> across hosts via <code>PsExec -accepteula \\IP -c -f -h -d -i</code> with <strong><code>--password &lt;PW&gt; --spread --spread-process</code></strong> while running <strong><code>encryptor_2.exe --password &lt;PW&gt; --no-admin</code></strong> centrally against SMB shares—embedding <strong>victim-specific domain credentials directly inside the binary configuration</strong>, logging thread progress to <strong><code>%TEMP%\QLOG\ThreadId(&lt;N&gt;).LOG</code></strong>, establishing persistence via scheduled task <strong><code>TVInstallRestore</code></strong> (<code>C:\-INSTALLERS\TeamViewer_Host_Setup - &lt;encryptor_2&gt;.exe /RESTORE</code>) and <code>HKLM\...\Run\&lt;rand6&gt;</code>, appending <code>.[company_id]</code>, and dropping <strong><code>README-RECOVER-[company_id].txt</code></strong>.</li>
+<li><strong>Automated vCenter &amp; ESXi Hypervisor Wipe:</strong> Embedded PowerShell routines connect directly to <strong>VMware vCenter</strong>, disable <strong>High Availability (HA)</strong> and <strong>DRS</strong> (<code>Disable-ClusterServices</code>), reset <code>root</code> passwords across every ESXi host, enable SSH, disable unsigned-binary enforcement (<code>/User/execInstalledOnly = 0</code>), upload the ELF encryptor into <code>/tmp/</code>, and execute across the entire virtualization fabric (<code>Process-ESXis</code>).</li>
+</ul>
+<hr>
+<h2 id="6-mitre-att-ck-matrix-verified-indicators-of-compromise-iocs">6. MITRE ATT&amp;CK Matrix &amp; Verified Indicators of Compromise (IOCs)</h2>
+<h3 id="6-1-consolidated-mitre-att-ck-mapping-qilin-talos-trend-micro-halcyon-sophos">6.1 Consolidated MITRE ATT&amp;CK Mapping (<code>Qilin</code> — <em>Talos / Trend Micro / Halcyon / Sophos</em>)</h3>
+<table>
+<thead>
+<tr>
+<th align="left">Tactic</th>
+<th align="left">Technique ID</th>
+<th align="left">Technique Name</th>
+<th align="left">Qilin Operational Implementation</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>Initial Access</strong></td>
+<td align="left"><code>T1133</code> / <code>T1078</code></td>
+<td align="left">External Remote Services / Valid Accounts</td>
+<td align="left">Replay of dark-web/stealer creds against non-MFA SSL-VPN/IPsec gateways (e.g., <code>2.33.93.18</code> / <code>drive.omsgroup.it/cgi-bin</code>); Cloudflare R2 fake Google CAPTCHA (<code>T1204.002</code>).</td>
+</tr>
+<tr>
+<td align="left"><strong>Initial Access</strong></td>
+<td align="left"><code>T1190</code></td>
+<td align="left">Exploit Public-Facing Application</td>
+<td align="left">Exploitation of Fortinet (<code>CVE-2024-21762</code>, <code>CVE-2024-55591</code>), Check Point IKEv1 auth bypass, and PAN-OS (<code>CVE-2026-0257</code>).</td>
+</tr>
+<tr>
+<td align="left"><strong>Execution</strong></td>
+<td align="left"><code>T1059.001</code> / <code>T1569.002</code></td>
+<td align="left">PowerShell / Service Execution (<code>PsExec</code>)</td>
+<td align="left">Numeric-encoded AMSI-bypass PowerShell; <code>PsExec</code> pushing <code>encryptor_1.exe --password --spread</code>; WSL execution via Splashtop <code>SRManager.exe</code>.</td>
+</tr>
+<tr>
+<td align="left"><strong>Persistence</strong></td>
+<td align="left"><code>T1219</code> / <code>T1053.005</code> / <code>T1547.001</code></td>
+<td align="left">Remote Access Software / Scheduled Task / Run Key</td>
+<td align="left">Redundant <code>ScreenConnect</code> (<code>TCP/8880</code>), <code>AnyDesk</code> (via Atera), <code>Splashtop</code>; task <code>TVInstallRestore</code> (<code>TeamViewer_Host_Setup</code>); <code>Supportt</code> local admin (<code>T1136</code>).</td>
+</tr>
+<tr>
+<td align="left"><strong>Privilege Escalation</strong></td>
+<td align="left"><code>T1068</code> / <code>T1484.001</code></td>
+<td align="left">Exploitation for PrivEsc (BYOVD) / GPO Mod</td>
+<td align="left"><code>msimg32.dll</code> sideloading → <code>rwdrv.sys</code> (<code>ThrottleStop.sys</code>) physical-RAM patching + <code>hlpdrv.sys</code> <code>IOCTL 0x2222008</code>; Default Domain Policy GPO logon injection.</td>
+</tr>
+<tr>
+<td align="left"><strong>Defense Evasion</strong></td>
+<td align="left"><code>T1562.001</code> / <code>T1574.002</code> / <code>T1070.001</code></td>
+<td align="left">Impair Defenses / DLL Sideloading / Clear Logs</td>
+<td align="left">300+ EDR driver callback wiping (<code>rwdrv.sys</code>, <code>eskle.sys</code>, <code>dark.sys</code>, <code>CVE-2024-1853</code>); <code>shell32.dll</code> stomping + HW-BP VEH; WSL ELF evasion; <code>.NET ClearLog()</code>.</td>
+</tr>
+<tr>
+<td align="left"><strong>Credential Access</strong></td>
+<td align="left"><code>T1555.003</code> / <code>T1003</code> / <code>T1552</code></td>
+<td align="left">Browser Creds / OS Dumping / Backup DBs</td>
+<td align="left">GPO <code>IPScanner.ps1</code> Chrome SQLite harvester (<code>LD</code>/<code>temp.log</code>); <code>!light.bat</code> (<code>WDigest=1</code>, <code>SharpDecryptPwd</code>, <code>Mimikatz</code>); SQL dump of <code>[VeeamBackup].[dbo].[Credentials]</code>.</td>
+</tr>
+<tr>
+<td align="left"><strong>Discovery</strong></td>
+<td align="left"><code>T1018</code> / <code>T1087.002</code> / <code>T1482</code></td>
+<td align="left">Remote System / Domain / Trust Discovery</td>
+<td align="left"><code>nltest /dclist</code>, <code>nltest /domain_trusts</code>, <code>Get-ADComputer</code>, <code>RSAT-AD-PowerShell</code>, <code>netscan.exe</code>, <code>whoami /priv</code>, vCenter cluster enumeration.</td>
+</tr>
+<tr>
+<td align="left"><strong>Lateral Movement</strong></td>
+<td align="left"><code>T1021.001/.002/.004</code></td>
+<td align="left">RDP / SMB Admin Shares / SSH</td>
+<td align="left">Enabling RDP (<code>fDenyTSConnections=0</code>) &amp; Restricted Admin (<code>DisableRestrictedAdmin=0</code>); <code>net share c=c:\ /grant:everyone,full</code>; <code>SymlinkEvaluation R2R:1/R2L:1</code>; renamed PuTTY (<code>1.exe</code>–<code>3.exe</code>).</td>
+</tr>
+<tr>
+<td align="left"><strong>Command &amp; Control</strong></td>
+<td align="left"><code>T1090</code> / <code>T1071.001</code></td>
+<td align="left">Proxy (<code>COROXY</code> SOCKS) / Web Protocols</td>
+<td align="left">Distributed <code>COROXY</code> <code>socks64.dll</code> via <code>rundll32.exe</code> in `ProgramData\Veeam</td>
+</tr>
+<tr>
+<td align="left"><strong>Collection &amp; Exfil</strong></td>
+<td align="left"><code>T1560.001</code> / <code>T1567</code></td>
+<td align="left">Archive via <code>WinRAR</code> / Exfil to Cloud</td>
+<td align="left"><code>WinRAR a -ep1 -scul -r0 -iext -imon1</code>; <strong><code>Cyberduck</code></strong> multipart uploads to <strong>Backblaze B2</strong>, <code>WinSCP</code>, and <code>RClone</code>.</td>
+</tr>
+<tr>
+<td align="left"><strong>Impact</strong></td>
+<td align="left"><code>T1486</code> / <code>T1490</code> / <code>T1489</code></td>
+<td align="left">Encrypt / Inhibit Recovery / Service Stop</td>
+<td align="left">Rust <code>Qilin.B</code> (<code>AES-256-CTR</code>/<code>ChaCha20</code> + <code>RSA-4096-OAEP</code>), <code>ClusterStorage</code> CSV encryption, vCenter HA/DRS disable &amp; ESXi/Nutanix ELF wipe, <code>vssadmin</code> delete.</td>
+</tr>
+</tbody></table>
+<h3 id="6-2-verified-file-kernel-driver-network-target-boundary-iocs">6.2 Verified File, Kernel Driver, Network &amp; Target Boundary IOCs</h3>
+<table>
+<thead>
+<tr>
+<th align="left">Indicator Category</th>
+<th align="left">Value (Defanged)</th>
+<th align="left">Artifact Role &amp; Attribution Source</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>SHA-256 (<code>msimg32.dll</code> Loader)</strong></td>
+<td align="left"><code>7787da25451f5538766240f4a8a2846d0a589c59391e15f188aa077e8b888497</code></td>
+<td align="left">3-stage <code>Shanya</code> sideloaded PE loader (SEH/VEH + <code>.mrdata</code> + <code>shell32.dll</code> stomping; <code>MD5: 89ee7235906f7d12737679860264feaf</code>) — <em>Cisco Talos (Apr 2026)</em>.</td>
+</tr>
+<tr>
+<td align="left"><strong>SHA-256 (<code>EDRKiller.exe</code> Stage 4)</strong></td>
+<td align="left"><code>12fcde06ddadf1b48a61b12596e6286316fd33e850687fe4153dfd9383f0a4a0</code></td>
+<td align="left">Unpacked Stage 4 EDR killer disabling 300+ drivers (<code>ImpHash: 05aa031a007e2f51e3f48ae2ed1e1fcb</code>, <code>TimeDateStamp: 0x684d33f0</code>) — <em>Cisco Talos (Apr 2026)</em>.</td>
+</tr>
+<tr>
+<td align="left"><strong>SHA-256 (<code>rwdrv.sys</code> BYOVD)</strong></td>
+<td align="left"><code>16f83f056177c4ec24c7e99d01ca9d9d6713bd0497eeedb777a3ffefa99c97f0</code></td>
+<td align="left">Renamed signed TechPowerUp <code>ThrottleStop.sys</code> used for Superfetch PFN physical-RAM callback wiping — <em>Cisco Talos / Trend Micro</em>.</td>
+</tr>
+<tr>
+<td align="left"><strong>SHA-256 (<code>hlpdrv.sys</code> BYOVD)</strong></td>
+<td align="left"><code>bd1f381e5a3db22e88776b7873d4d2835e9a1ec620571d2b1da0c58f81c84a56</code></td>
+<td align="left">Kernel helper driver invoked via <code>IOCTL 0x2222008</code> to strip PPL &amp; terminate EDR processes — <em>Cisco Talos / Trend Micro</em>.</td>
+</tr>
+<tr>
+<td align="left"><strong>SHA-256 (<code>mmh_linux_x86-64</code> ELF)</strong></td>
+<td align="left"><code>7a9072dc379ce82fc254b831822eaff37cd243d76ee130386afb385a2437313b</code></td>
+<td align="left">Qilin/Agenda Linux ELF encryptor executed on Windows via <strong>WSL + Splashtop <code>SRManager.exe</code></strong> (ESXi/FreeBSD/Nutanix) — <em>Trend Micro (Oct 2025)</em>.</td>
+</tr>
+<tr>
+<td align="left"><strong>Fake CAPTCHA R2 Lures</strong></td>
+<td align="left"><code>pub-959ff112c2eb41ce8f7b24e38c9b4f94[.]r2[.]dev</code>, <code>pub-2149a070e76f4ccabd67228f754768dc[.]r2[.]dev</code></td>
+<td align="left">Cloudflare R2 fake Google CAPTCHA pages delivering infostealers (secondary payloads at <code>45[.]221[.]64[.]245/mot/</code>, <code>104[.]164[.]55[.]7/231/means.d</code>) — <em>Trend Micro</em>.</td>
+</tr>
+<tr>
+<td align="left"><strong>C2 / Detection IPv4</strong></td>
+<td align="left"><code>146[.]70[.]104[.]163</code> (<code>TCP/4396</code>)</td>
+<td align="left">Observed outbound Agenda/Qilin remote host on port <code>4396</code> — <em>Trend Micro Vision One Hunting Query</em>.</td>
+</tr>
+<tr>
+<td align="left"><strong>Active Qilin Tor v3 DLS</strong></td>
+<td align="left"><code>ijzn3sicrcy7guixkzjkib4ukbiilwc3xhnmby4mcbccnsd7j2rekvqd[.]onion</code></td>
+<td align="left">Active Qilin blog hosting <code>/site/blog?uuid=2d107dec-28d7-43e2-a112-80722ed9503e</code> (<code>OMS GROUP</code>).</td>
+</tr>
+<tr>
+<td align="left"><strong>Host &amp; File Artifacts</strong></td>
+<td align="left"><code>%TEMP%\QLOG\ThreadId(N).LOG</code>, <code>README-RECOVER-[company_id].txt</code>, <code>IPScanner.ps1</code>, <code>logon.bat</code>, <code>!light.bat</code>, <code>pars.vbs</code>, <code>socks64.dll</code>, <code>eskle.sys</code>, <code>dark.sys</code></td>
+<td align="left">Pathognomonic host artifacts + scheduled task <code>TVInstallRestore</code> + backdoor user <code>Supportt</code> + Snort SIDs <code>1:66180</code>, <code>1:66181</code>, <code>1:301456</code>, <code>65446</code>.</td>
+</tr>
+<tr>
+<td align="left"><strong>OMS Boundary IPs (Audit Scope)</strong></td>
+<td align="left"><code>2[.]33[.]93[.]18</code> (<code>jpm.omsgroup[.]it</code>: <code>500/4500/8443/9443</code>), <code>2[.]33[.]93[.]19</code> (<code>drive.omsgroup[.]it</code>: <code>443</code>), <code>80[.]16[.]165[.]196</code></td>
+<td align="left">Passive OMS Group perimeter IPs requiring immediate VPN log review, session revocation, and downstream OT Remote-Assistance tunnel isolation.</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="7-detection-engineering-yara-sigma-kql-dfir-triage-script">7. Detection Engineering (YARA, Sigma, KQL) &amp; DFIR Triage Script</h2>
+<h3 id="7-1-yara-rules-detecting-msimg32-dll-shanya-dual-byovd-drivers-and-rust-qilin-b">7.1 YARA Rules: Detecting <code>msimg32.dll</code> (<code>Shanya</code>), Dual BYOVD Drivers, and Rust <code>Qilin.B</code></h3>
+<pre><code class="language-yara">import &quot;pe&quot;
+
+rule CRIME_Qilin_Shanya_BYOVD_EDRKiller {
+    meta:
+        author = &quot;Marco Ramilli&quot;
+        date = &quot;2026-12-24&quot;
+        tlp = &quot;TLP:AMBER&quot;
+        description = &quot;Detects Qilin msimg32.dll (Shanya) loader or unpacked Stage 4 EDR killer leveraging rwdrv.sys/hlpdrv.sys and CiValidateImageHeader patching&quot;
+        reference = &quot;Cisco Talos (Apr 2026) / Trend Micro (Oct 2025)&quot;
+    strings:
+        $drv1 = &quot;rwdrv.sys&quot; ascii wide nocase
+        $drv2 = &quot;hlpdrv.sys&quot; ascii wide nocase
+        $ci   = &quot;CiValidateImageHeader&quot; ascii
+        $arb  = &quot;ArbPreprocessEntry&quot; ascii
+        $cng  = &quot;CngCreateProcessNotifyRoutine&quot; ascii
+        $hash = &quot;hasherezade_&quot; ascii wide
+        $ioctl = { 08 20 22 00 } // IOCTL 0x2222008 little-endian
+    condition:
+        uint16(0) == 0x5A4D and (
+            ($drv1 and $drv2) or
+            ($ci and $arb) or
+            ($cng and $ioctl) or
+            $hash
+        )
+}
+
+rule CRIME_Qilin_Rust_Encryptor_Config {
+    meta:
+        author = &quot;Marco Ramilli&quot;
+        date = &quot;2026-12-24&quot;
+        tlp = &quot;TLP:AMBER&quot;
+        description = &quot;Detects Rust Qilin / Qilin.B encryptor CLI flags, ClusterStorage CSV targeting, and QLOG artifacts&quot;
+        reference = &quot;Halcyon RISE / Cisco Talos (Oct 2025)&quot;
+    strings:
+        $cli1 = &quot;--spread-process&quot; ascii
+        $cli2 = &quot;--no-admin&quot; ascii
+        $csv  = &quot;white_symlink_subdirs&quot; ascii
+        $cls  = &quot;ClusterStorage&quot; ascii
+        $note = &quot;README-RECOVER-&quot; ascii
+        $qlog = &quot;QLOG&quot; ascii
+        $vss  = &quot;vssadmin.exe Delete Shadows /all /quiet&quot; ascii nocase
+    condition:
+        (uint16(0) == 0x5A4D or uint32(0) == 0x464C457F) and
+        (3 of ($cli1, $cli2, $csv, $cls, $note, $qlog, $vss))
+}
+</code></pre>
+<h3 id="7-2-sigma-rule-pathognomonic-qilin-cli-flags-byovd-drivers-tvinstallrestore-and-wsl-evasion">7.2 Sigma Rule: Pathognomonic Qilin CLI Flags, BYOVD Drivers, <code>TVInstallRestore</code>, and WSL Evasion</h3>
+<pre><code class="language-yaml">title: Qilin Ransomware Execution, BYOVD EDR Killer Drivers, and WSL Cross-OS Evasion
+id: c83a91f4-2d7b-4f88-a021-202612240115
+status: experimental
+description: Detects Qilin.B dual encryptor CLI arguments, BYOVD driver loading (rwdrv.sys/hlpdrv.sys/eskle.sys/dark.sys), GPO Chrome stealer IPScanner.ps1, TVInstallRestore persistence, and Splashtop launching WSL ELF binaries.
+author: Marco Ramilli
+date: 2026-12-24
+references:
+  - https://blog.talosintelligence.com/qilin-edr-killer/
+  - https://blog.talosintelligence.com/uncovering-qilin-attack-methods-exposed-through-multiple-cases/
+  - https://www.trendmicro.com/en/research/25/j/agenda-ransomware-deploys-linux-variant-on-windows-systems.html
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_qilin_cli:
+    CommandLine|contains|all:
+      - &#39;--password&#39;
+    CommandLine|contains:
+      - &#39;--spread&#39;
+      - &#39;--spread-process&#39;
+      - &#39;--no-admin&#39;
+      - &#39;--no-vm&#39;
+  selection_byovd_sc:
+    Image|endswith: &#39;\sc.exe&#39;
+    CommandLine|contains:
+      - &#39;rwdrv.sys&#39;
+      - &#39;hlpdrv.sys&#39;
+      - &#39;eskle.sys&#39;
+      - &#39;dark.sys&#39;
+  selection_qilin_artifacts:
+    CommandLine|contains:
+      - &#39;TVInstallRestore&#39;
+      - &#39;IPScanner.ps1&#39;
+      - &#39;SymlinkEvaluation R2R:1&#39;
+      - &#39;socks64.dll,rundll&#39;
+      - &#39;EventLogSession]::GlobalSession.ClearLog&#39;
+  selection_wsl_rmm:
+    ParentImage|endswith:
+      - &#39;\SRManager.exe&#39;
+      - &#39;\ScreenConnect.ClientService.exe&#39;
+    Image|endswith:
+      - &#39;\wsl.exe&#39;
+      - &#39;\bash.exe&#39;
+  condition: selection_qilin_cli or selection_byovd_sc or selection_qilin_artifacts or selection_wsl_rmm
+level: critical
+tags:
+  - attack.t1486
+  - attack.t1562.001
+  - attack.t1068
+  - attack.t1484.001
+</code></pre>
+<h3 id="7-3-microsoft-defender-xdr-sentinel-kql-hunting-qilin-oms-remote-assistance-ot-boundary">7.3 Microsoft Defender XDR / Sentinel KQL: Hunting Qilin + OMS Remote-Assistance OT Boundary</h3>
+<pre><code class="language-kql">// Hunt: Qilin BYOVD (rwdrv/hlpdrv/eskle/dark), GPO Chrome Stealer, Cyberduck B2 Exfil &amp; OMS Group VPN/OT Flows
+let QilinDrivers = dynamic([&quot;rwdrv.sys&quot;, &quot;hlpdrv.sys&quot;, &quot;eskle.sys&quot;, &quot;dark.sys&quot;, &quot;ThrottleStop.sys&quot;]);
+let OMSBoundaryIPs = dynamic([&quot;2.33.93.18&quot;, &quot;2.33.93.19&quot;, &quot;80.16.165.196&quot;]);
+union
+(
+    DeviceImageLoadEvents
+    | where Timestamp &gt; ago(30d)
+    | where FileName in~ (QilinDrivers) or (FileName =~ &quot;msimg32.dll&quot; and not(FolderPath startswith &quot;C:\\Windows\\System32&quot;) and not(FolderPath startswith &quot;C:\\Windows\\SysWOW64&quot;))
+    | project Timestamp, DeviceName, AccountName=InitiatingProcessAccountName, Detection=&quot;Qilin_BYOVD_or_Sideload&quot;, Artifact=FolderPath, Context=InitiatingProcessCommandLine
+),
+(
+    DeviceProcessEvents
+    | where Timestamp &gt; ago(30d)
+    | where (ProcessCommandLine has &quot;--password&quot; and ProcessCommandLine has_any (&quot;--spread&quot;, &quot;--no-admin&quot;, &quot;--no-vm&quot;))
+       or ProcessCommandLine has_any (&quot;IPScanner.ps1&quot;, &quot;TVInstallRestore&quot;, &quot;SymlinkEvaluation R2R:1&quot;, &quot;VeeamBackup&quot;, &quot;Disable-ClusterServices&quot;, &quot;socks64.dll&quot;)
+       or (FileName =~ &quot;Cyberduck.exe&quot; or ProcessCommandLine has &quot;backblazeb2.com&quot;)
+    | project Timestamp, DeviceName, AccountName, Detection=&quot;Qilin_PostExploit_or_Encryptor&quot;, Artifact=FileName, Context=ProcessCommandLine
+),
+(
+    DeviceNetworkEvents
+    | where Timestamp &gt; ago(30d)
+    | where RemoteIP in (OMSBoundaryIPs) or RemoteIP == &quot;146.70.104.163&quot; or RemoteUrl has_any (&quot;drive.omsgroup.it&quot;, &quot;jpm.omsgroup.it&quot;)
+    | project Timestamp, DeviceName, AccountName=InitiatingProcessAccountName, Detection=&quot;OMS_Boundary_or_Qilin_C2&quot;, Artifact=RemoteIP, Context=strcat(RemoteUrl, &quot;:&quot;, tostring(RemotePort))
+)
+| order by Timestamp desc
+</code></pre>
+<h3 id="7-4-python-incident-response-triage-utility-qilin-qlog-sideloaded-msimg32-dll-byovd-sweeper">7.4 Python Incident-Response Triage Utility: Qilin <code>QLOG</code>, Sideloaded <code>msimg32.dll</code> &amp; BYOVD Sweeper</h3>
+<pre><code class="language-python">#!/usr/bin/env python3
+&quot;&quot;&quot;Qilin Emergency Host Triage: BYOVD Drivers, Sideloaded msimg32.dll &amp; %TEMP%\\QLOG — Marco Ramilli CTI&quot;&quot;&quot;
+import hashlib, os, pathlib
+
+KNOWN_IOCS = {
+    &quot;7787da25451f5538766240f4a8a2846d0a589c59391e15f188aa077e8b888497&quot;: &quot;Qilin msimg32.dll (Shanya loader)&quot;,
+    &quot;16f83f056177c4ec24c7e99d01ca9d9d6713bd0497eeedb777a3ffefa99c97f0&quot;: &quot;Qilin rwdrv.sys (ThrottleStop BYOVD)&quot;,
+    &quot;bd1f381e5a3db22e88776b7873d4d2835e9a1ec620571d2b1da0c58f81c84a56&quot;: &quot;Qilin hlpdrv.sys (IOCTL 0x2222008 killer)&quot;,
+    &quot;12fcde06ddadf1b48a61b12596e6286316fd33e850687fe4153dfd9383f0a4a0&quot;: &quot;Qilin Stage-4 EDRKiller.exe&quot;,
+    &quot;7a9072dc379ce82fc254b831822eaff37cd243d76ee130386afb385a2437313b&quot;: &quot;Qilin WSL Linux ELF encryptor&quot;,
+}
+SUSPICIOUS_NAMES = {&quot;rwdrv.sys&quot;, &quot;hlpdrv.sys&quot;, &quot;eskle.sys&quot;, &quot;dark.sys&quot;, &quot;socks64.dll&quot;, &quot;ipscanner.ps1&quot;}
+
+def sha256(p: pathlib.Path) -&gt; str:
+    h = hashlib.sha256()
+    with p.open(&quot;rb&quot;) as f:
+        for chunk in iter(lambda: f.read(65536), b&quot;&quot;):
+            h.update(chunk)
+    return h.hexdigest()
+
+def sweep(roots=(&quot;C:\\Windows\\Temp&quot;, &quot;C:\\ProgramData&quot;, &quot;C:\\Users&quot;)):
+    for root in roots:
+        if not os.path.exists(root):
+            continue
+        for dirpath, dirnames, filenames in os.walk(root):
+            if &quot;QLOG&quot; in dirnames:
+                print(f&quot;[!] Qilin encryption log directory detected: {os.path.join(dirpath, &#39;QLOG&#39;)}&quot;)
+            for fn in filenames:
+                low = fn.lower()
+                full = pathlib.Path(dirpath) / fn
+                if low in SUSPICIOUS_NAMES or (low == &quot;msimg32.dll&quot; and &quot;windows\\system32&quot; not in dirpath.lower()):
+                    try:
+                        digest = sha256(full)
+                        tag = KNOWN_IOCS.get(digest, &quot;SUSPICIOUS NAME / SIDELOAD CANDIDATE&quot;)
+                        print(f&quot;[!] {tag} -&gt; {full} (SHA256: {digest})&quot;)
+                    except OSError:
+                        pass
+
+if __name__ == &quot;__main__&quot;:
+    sweep()
+</code></pre>
+<hr>
+<h2 id="8-primary-intelligence-technical-references">8. Primary Intelligence &amp; Technical References</h2>
+<ul>
+<li><strong>Cisco Talos (Takahiro Takeda &amp; Holger Unterbrink)</strong> — <em>Qilin EDR Killer Infection Chain</em> (<code>msimg32.dll</code> / <code>Shanya</code> 4-stage loader, <code>.mrdata</code> hijack, Halo&#39;s Gate, <code>shell32.dll</code> stomping, <code>rwdrv.sys</code> Superfetch physical-RAM callback wiping across 300+ EDR drivers, and <code>hlpdrv.sys</code> <code>IOCTL 0x2222008</code>), April 2, 2026 (<code>blog.talosintelligence.com/qilin-edr-killer/</code>).</li>
+<li><strong>Cisco Talos (Takahiro Takeda, Jordyn Dunk, James Nutland &amp; Michael Szeliga)</strong> — <em>Uncovering Qilin Attack Methods Exposed Through Multiple Cases</em> (dual <code>encryptor_1</code>/<code>encryptor_2</code>, <code>!light.bat</code> + Cyrillic <code>pars.vbs</code>, <code>Cyberduck</code> Backblaze B2 exfiltration, <code>ClusterStorage</code> CSV symlinks, <code>TVInstallRestore</code>, and hardcoded vCenter/ESXi scripts), October 26, 2025 (<code>blog.talosintelligence.com/uncovering-qilin-attack-methods-exposed-through-multiple-cases/</code>).</li>
+<li><strong>Trend Micro Research (<em>Water Galura</em>)</strong> — <em>Agenda Ransomware Deploys Linux Variant on Windows Systems Through Remote Management Tools and BYOVD Techniques</em> (Cloudflare R2 fake CAPTCHAs, <code>COROXY</code> <code>socks64.dll</code> meshes, <code>[VeeamBackup].[dbo].[Credentials]</code> SQL dumps, <code>eskle.sys</code>, and WSL ELF execution via Splashtop <code>SRManager.exe</code> with Nutanix AHV support), October 23, 2025.</li>
+<li><strong>Halcyon RISE Team</strong> — <em>New Qilin.B Ransomware Variant Boasts Enhanced Encryption and Defense Evasion</em> (Rust <code>Qilin.B</code>, CPUID <code>AES-256-CTR</code> / <code>ChaCha20</code> + <code>RSA-4096-OAEP</code>, <code>EnableLinkedConnections</code>, and <code>README-RECOVER-[company_id].txt</code>), October 24, 2024.</li>
+<li><strong>Sophos X-Ops</strong> — <em>Qilin Ransomware Caught Stealing Credentials Stored in Google Chrome</em> (Active Directory Default Domain Policy GPO logon injection via <code>logon.bat</code> + <code>IPScanner.ps1</code> dumping domain-wide Chrome SQLite databases), August 22, 2024.</li>
+<li><strong>Marco Ramilli — Prior Vault &amp; Codex Intelligence</strong> — SWEED Targeting Precision Engineering Companies in Italy (2019); IT/OT Convergence in Long-Lifecycle Machinery; <a href="/notes/safepay-ransomware-and-the-alfa-group-supply-chain-intrusion">Inside SafePay and the Alfa Group S.p.A. Intrusion (Dec 24, 2026)</a>; <a href="/papers/multi-stage-delivery-of-malware">Multi-Stage Delivery of Malware</a>; <a href="/papers/multiprocess-malware">Multiprocess Malware</a>; <a href="/papers/malwarestats-improving-static-analysis-of-modern-malware">MalwareStats</a>.</li>
+</ul>
+</div> <footer id="citation" style="margin-top: 44px; padding-top: 22px; border-top: 1px solid var(--rule);"> <div class="abstract-label"> § Citation &amp; Archival Provenance </div> <div class="bibtex-box">@misc{ramilli2026qilinomsgroup,
+  title = {Inside Qilin and the OMS Group Intrusion: 300-Driver BYOVD Kernel Blinding, Cross-OS WSL Evasion, and Italian Precision-Manufacturing OT Risk},
+  author = {Marco Ramilli},
+  year = {2026},
+  howpublished = {\url{https://marcoramilli.com/notes/qilin-ransomware-and-the-oms-group-industrial-intrusion}},
+  note = {Technical &amp; CTI Field Notes — The Living Codex (marcoramilli.com)}
+}</div> <div style="margin-top: 14px; font-family: var(--sans); font-size: 13px; font-weight: 500;"> <a href="/notes">← Back to Technical &amp; CTI Notes</a> </div> </footer> </article>  </main> <aside class="margin-col" data-pagefind-ignore> <div class="preview-card subtle"> <span class="sidenote-num">§ CONTENTS</span> <ul style="list-style:none;font-size:13.5px;line-height:1.5;"> <li style="padding:3px 0;"> <a href="#1-executive-assessment-the-geo-attribution-blind-spot">1. Executive Assessment &amp; The Geo-Attribution Blind Spot</a> </li><li style="padding:3px 0;padding-left:12px;color:var(--muted);"> <a href="#1-1-why-automated-italian-soc-feeds-missed-oms-group">1.1 Why Automated Italian SOC Feeds Missed OMS Group</a> </li><li style="padding:3px 0;padding-left:12px;color:var(--muted);"> <a href="#1-2-back-to-back-global-packaging-oem-targeting-t-12h-47m">1.2 Back-to-Back Global Packaging OEM Targeting (Δt = 12h 47m)</a> </li><li style="padding:3px 0;"> <a href="#2-qilin-raas-empirical-telemetry-2022-2026-the-80-victim-italian-campaign">2. Qilin RaaS Empirical Telemetry (2022–2026) &amp; The 80-Victim Italian Campaign</a> </li><li style="padding:3px 0;"> <a href="#3-passive-attack-surface-reconstruction-industrial-it-to-ot-pivot-risk">3. Passive Attack-Surface Reconstruction &amp; Industrial IT-to-OT Pivot Risk</a> </li><li style="padding:3px 0;"> <a href="#4-reconstructed-6-stage-qilin-intrusion-kill-chain">4. Reconstructed 6-Stage Qilin Intrusion Kill-Chain</a> </li><li style="padding:3px 0;padding-left:12px;color:var(--muted);"> <a href="#4-1-stages-1-2-stealer-fake-captcha-access-redundant-rmms-and-distributed-coroxy-socks-meshes">4.1 Stages 1–2: Stealer/Fake-CAPTCHA Access, Redundant RMMs, and Distributed COROXY SOCKS Meshes</a> </li><li style="padding:3px 0;padding-left:12px;color:var(--muted);"> <a href="#4-2-stages-3-4-light-bat-gpo-chrome-harvesting-veeam-sql-extraction-and-cyberduck-exfiltration">4.2 Stages 3–4: !light.bat, GPO Chrome Harvesting, Veeam SQL Extraction, and Cyberduck Exfiltration</a> </li><li style="padding:3px 0;"> <a href="#5-deep-malware-reverse-engineering-msimg32-dll-300-edr-killer-wsl-evasion-rust-qilin-b">5. Deep Malware Reverse Engineering: msimg32.dll (300+ EDR Killer), WSL Evasion &amp; Rust Qilin.B</a> </li><li style="padding:3px 0;padding-left:12px;color:var(--muted);"> <a href="#5-1-dissecting-the-4-stage-msimg32-dll-shanya-byovd-edr-killer-cisco-talos-april-2-2026">5.1 Dissecting the 4-Stage msimg32.dll (Shanya) BYOVD EDR Killer (Cisco Talos, April 2, 2026)</a> </li><li style="padding:3px 0;padding-left:12px;color:var(--muted);"> <a href="#5-2-cross-platform-blind-spot-executing-linux-elf-ransomware-inside-windows-subsystem-for-linux-">5.2 Cross-Platform Blind Spot: Executing Linux ELF Ransomware Inside Windows Subsystem for Linux (WSL)</a> </li><li style="padding:3px 0;padding-left:12px;color:var(--muted);"> <a href="#5-3-rust-qilin-b-cryptographic-engine-dual-deployment-failover-cluster-vcenter-takeover">5.3 Rust Qilin.B Cryptographic Engine, Dual Deployment &amp; Failover-Cluster / vCenter Takeover</a> </li><li style="padding:3px 0;"> <a href="#6-mitre-att-ck-matrix-verified-indicators-of-compromise-iocs">6. MITRE ATT&amp;CK Matrix &amp; Verified Indicators of Compromise (IOCs)</a> </li><li style="padding:3px 0;padding-left:12px;color:var(--muted);"> <a href="#6-1-consolidated-mitre-att-ck-mapping-qilin-talos-trend-micro-halcyon-sophos">6.1 Consolidated MITRE ATT&amp;CK Mapping (Qilin — Talos / Trend Micro / Halcyon / Sophos)</a> </li><li style="padding:3px 0;padding-left:12px;color:var(--muted);"> <a href="#6-2-verified-file-kernel-driver-network-target-boundary-iocs">6.2 Verified File, Kernel Driver, Network &amp; Target Boundary IOCs</a> </li><li style="padding:3px 0;"> <a href="#7-detection-engineering-yara-sigma-kql-dfir-triage-script">7. Detection Engineering (YARA, Sigma, KQL) &amp; DFIR Triage Script</a> </li><li style="padding:3px 0;padding-left:12px;color:var(--muted);"> <a href="#7-1-yara-rules-detecting-msimg32-dll-shanya-dual-byovd-drivers-and-rust-qilin-b">7.1 YARA Rules: Detecting msimg32.dll (Shanya), Dual BYOVD Drivers, and Rust Qilin.B</a> </li><li style="padding:3px 0;padding-left:12px;color:var(--muted);"> <a href="#7-2-sigma-rule-pathognomonic-qilin-cli-flags-byovd-drivers-tvinstallrestore-and-wsl-evasion">7.2 Sigma Rule: Pathognomonic Qilin CLI Flags, BYOVD Drivers, TVInstallRestore, and WSL Evasion</a> </li><li style="padding:3px 0;padding-left:12px;color:var(--muted);"> <a href="#7-3-microsoft-defender-xdr-sentinel-kql-hunting-qilin-oms-remote-assistance-ot-boundary">7.3 Microsoft Defender XDR / Sentinel KQL: Hunting Qilin + OMS Remote-Assistance OT Boundary</a> </li><li style="padding:3px 0;padding-left:12px;color:var(--muted);"> <a href="#7-4-python-incident-response-triage-utility-qilin-qlog-sideloaded-msimg32-dll-byovd-sweeper">7.4 Python Incident-Response Triage Utility: Qilin QLOG, Sideloaded msimg32.dll &amp; BYOVD Sweeper</a> </li><li style="padding:3px 0;"> <a href="#8-primary-intelligence-technical-references">8. Primary Intelligence &amp; Technical References</a> </li> </ul> </div><div style="display:flex;flex-direction:column;gap:16px;"> <span class="dir-heading" style="margin-bottom:0;">Analyst Marginalia &amp; Notes</span> <div class="sidenote" id="sn-1"> <span class="sidenote-num">NOTE [1]</span> <div><strong>Three Consecutive Days, Three Distinct Threat Archetypes in Italy:</strong> Together with the December 18–21 identity-first cloud session-replay wave (<em>UNC3753 / Luna Moth / 2027 Dataleaks</em> targeting Italian legal, IT consulting, and clinical research organizations) and our <a href="/notes/safepay-ransomware-and-the-alfa-group-supply-chain-intrusion">December 24 monograph on SafePay &amp; Alfa Group S.p.A.</a> (centralized non-RaaS edge-VPN intrusion against Italy&#39;s banking anti-fraud MSSP), the <code>OMS Group</code> listing completes a 72-hour pre-Christmas triad showing <strong>how identity extortion, non-RaaS syndicates, and industrialized multi-affiliate RaaS cartels simultaneously target Italian strategic verticals</strong>.</div> </div><div class="sidenote" id="sn-2"> <span class="sidenote-num">NOTE [2]</span> <div><strong>Affiliate Absorption &amp; Nation-State Convergence (2025–2026):</strong> Following law-enforcement takedowns of LockBit and the collapse of RansomHub, Qilin offered affiliates an 80%–85% revenue split, an integrated <em>&quot;Call-a-Lawyer&quot;</em> extortion desk, and rapid Rust/ESXi/Nutanix payloads. As documented across our Risky Business Vault Archive, Qilin onboarded premier financially motivated crews including <strong>Ruthless Mantis (<code>PTI-288</code>)</strong>, <strong>Storm-2570</strong>, <strong>UNC2465</strong> (which pivoted heavily toward Europe in April 2026 deploying the <em>SmokedHam</em> backdoor), and even North Korean state-sponsored <strong>Moonstone Sleet</strong> (March 2025, Risky Bulletin, Mar 10, 2025).</div> </div><div class="sidenote" id="sn-3"> <span class="sidenote-num">NOTE [3]</span> <div><strong>Multi-Vendor Edge Exploitation Tracked in Our Vault:</strong> Qilin affiliates rapidly operationalize perimeter N-days within weeks of disclosure—including <em>Check Point Quantum Gateway IKEv1 auth bypass</em> (Risky Bulletin, June 10, 2026) and <em>Palo Alto Networks PAN-OS <code>CVE-2026-0257</code></em> (Risky Bulletin, Oct 21, 2026).</div> </div><div class="sidenote" id="sn-4"> <span class="sidenote-num">NOTE [4]</span> <div><strong>Alternate BYOVD Families Across Qilin Affiliates:</strong> Depending on the affiliate team, Qilin also deploys <strong><code>eskle.sys</code></strong> (a Chinese signed anti-cheat driver from <em>Thumb World Beijing Network Technology</em> dropped by <code>2stX.exe</code> / <code>Or2.exe</code>, <em>Trend Micro</em>), open-source <strong><code>dark-kill</code></strong> (<code>sc create dark type= kernel binPath=dark.sys</code>, <em>Cisco Talos</em>), <strong><code>HRSword.exe</code></strong> via <code>mshta vbscript</code>, and <strong><code>Killer Ultra</code></strong> exploiting Zemana Anti-Keylogger <strong><code>CVE-2024-1853</code></strong>.</div> </div> </div><div class="sidenote"> <span class="sidenote-num">§ PROVENANCE</span>
+Authored by <strong>Marco Ramilli, Ph.D.</strong><br>
+Classification: <strong>TLP:CLEAR</strong>  (Public Release)<br>
+Canonical URI: <code>/notes/qilin-ransomware-and-the-oms-group-industrial-intrusion</code>  </div>  </aside> </div> <footer class="codex-footer" data-pagefind-ignore> <div class="footer-colophon-left"> <a href="/" class="footer-colophon-seal" title="Marco Ramilli — MR Ex-Libris Colophon" aria-label="Marco Ramilli Home"> <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 135 143" width="15" height="15" aria-hidden="true"> <path d="M63.8869 21.4264C67.1083 14.3751 70.3248 7.32377 73.5462 0.272461C82.6621 0.380115 91.778 0.487768 100.899 0.600315C117.818 8.24372 129.108 24.6854 130.097 43.1235C131.057 61.0723 122.107 78.2088 106.793 87.7899C115.938 105.954 125.079 124.113 134.224 142.277H109.476C101.589 125.063 93.702 107.853 85.815 90.6379H60.8516L72.3566 68.29L95.8023 68.0747C105.466 64.4536 111.88 55.2981 111.865 45.2912C111.846 34.3301 104.115 24.5092 93.09 21.7494C83.3573 21.6417 73.6246 21.534 63.8918 21.4215L63.8869 21.4264Z" fill="currentColor"></path> <path d="M19.3586 141.849H0.460938V0.272461H19.3586C29.5784 20.9861 39.8029 41.6998 50.0227 62.4134C47.4593 69.7819 44.896 77.1456 42.3326 84.5141C34.6425 70.0998 26.9523 55.6855 19.2574 41.2711C19.2911 74.7954 19.3249 108.32 19.3586 141.849Z" fill="currentColor"></path> </svg> </a> <span class="footer-colophon-divider" aria-hidden="true"></span> <div> <span>© 2007–2027 MARCO RAMILLI, PH.D. · EDITION 7A (THE LIVING CODEX)</span> <span style="margin-left: 10px;">
+· <a href="/rss.xml">RSS 2.0</a> </span> </div> </div> <div class="footer-socials" aria-label="Verified Social Channels & Live Audience"> <a href="https://x.com/Marco_Ramilli" target="_blank" rel="noopener noreferrer" class="social-pill" id="footer-x-link" title="Follow Marco Ramilli on X"> <span>𝕏 @Marco_Ramilli</span> <span class="follower-count" id="footer-x-followers">4.43K FOLLOWERS</span> </a> <a href="https://www.linkedin.com/in/marcoramilli" target="_blank" rel="noopener noreferrer" class="social-pill" id="footer-li-link" title="Connect with Marco Ramilli on LinkedIn"> <span>IN /in/marcoramilli</span> <span class="follower-count" id="footer-li-followers">20.1K FOLLOWERS</span> </a> </div> </footer> </div> <!-- Cmd+K Instant Codex Search Modal (Pagefind + Live Dev Fallback) --> <div class="search-backdrop" id="search-backdrop" aria-hidden="true" data-pagefind-ignore> <div class="search-modal" role="dialog" aria-modal="true" aria-label="Search The Living Codex"> <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;"> <span class="abstract-label" style="margin-bottom:0;">§ Search Across 803 Essays &amp; Papers</span> <button type="button" id="close-search-btn" style="background:none;border:none;font-family:var(--mono);font-size:11px;cursor:pointer;color:var(--muted);">
+[ESC]
+</button> </div> <input type="search" id="codex-search-input" class="search-input" placeholder="Search titles, malware, ROP, HTTPS, provenance, philosophy…" autocomplete="off"> <div id="codex-search-results"> <p style="font-family:var(--mono);font-size:11.5px;color:var(--muted);">
+Type at least 2 characters to search 18+ years of writing and academic publications.
+</p> </div> </div> </div> <script>
+      (() => {
+        // Auto-refresh live X & LinkedIn follower counters from /data/socials.json
+        fetch('/data/socials.json', { cache: 'no-cache' })
+          .then((r) => (r.ok ? r.json() : null))
+          .then((d) => {
+            if (!d) return;
+            const xEl = document.getElementById('footer-x-followers');
+            const liEl = document.getElementById('footer-li-followers');
+            const topX = document.getElementById('top-x-followers');
+            const topLi = document.getElementById('top-li-followers');
+            if (xEl && d.x_followers) xEl.textContent = `${d.x_followers} FOLLOWERS`;
+            if (liEl && d.linkedin_followers) liEl.textContent = `${d.linkedin_followers} FOLLOWERS`;
+            if (topX && d.x_followers) topX.textContent = d.x_followers;
+            if (topLi && d.linkedin_followers) topLi.textContent = d.linkedin_followers;
+          })
+          .catch(() => {});
+
+        const backdrop = document.getElementById('search-backdrop');
+        const openBtn = document.getElementById('open-search-btn');
+        const closeBtn = document.getElementById('close-search-btn');
+        const input = document.getElementById('codex-search-input');
+        const resultsBox = document.getElementById('codex-search-results');
+
+        let pagefind = null;
+        let fallbackIndex = null;
+        let searchInitialized = false;
+
+        async function initSearchEngine() {
+          if (searchInitialized) return;
+          searchInitialized = true;
+          try {
+            const pfPath = '/pagefind/pagefind.js';
+            pagefind = await import(/* @vite-ignore */ pfPath);
+            await pagefind.init();
+          } catch {
+            try {
+              const res = await fetch('/api/search-index.json');
+              if (res.ok) fallbackIndex = await res.json();
+            } catch {
+              fallbackIndex = [];
+            }
+          }
+        }
+
+        function openModal() {
+          backdrop.classList.add('open');
+          backdrop.setAttribute('aria-hidden', 'false');
+          initSearchEngine();
+          setTimeout(() => input && input.focus(), 20);
+        }
+
+        function closeModal() {
+          backdrop.classList.remove('open');
+          backdrop.setAttribute('aria-hidden', 'true');
+        }
+
+        openBtn?.addEventListener('click', openModal);
+        closeBtn?.addEventListener('click', closeModal);
+        backdrop?.addEventListener('click', (e) => {
+          if (e.target === backdrop) closeModal();
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+            e.preventDefault();
+            if (backdrop.classList.contains('open')) closeModal();
+            else openModal();
+          } else if (e.key === 'Escape' && backdrop.classList.contains('open')) {
+            closeModal();
+          }
+        });
+
+        input?.addEventListener('input', async () => {
+          const q = input.value.trim();
+          if (q.length < 2) {
+            resultsBox.innerHTML =
+              '<p style="font-family:var(--mono);font-size:11.5px;color:var(--muted);">Type at least 2 characters to search.</p>';
+            return;
+          }
+          await initSearchEngine();
+
+          if (pagefind) {
+            const search = await pagefind.search(q);
+            const top = await Promise.all(search.results.slice(0, 14).map((r) => r.data()));
+            if (!top.length) {
+              resultsBox.innerHTML =
+                '<p style="font-family:var(--mono);font-size:11.5px;color:var(--muted);">No matching entries in corpus.</p>';
+              return;
+            }
+            resultsBox.innerHTML = top
+              .map(
+                (item) => `
+              <a class="search-hit" href="${item.url}">
+                <strong>${item.meta?.title || item.url}</strong>
+                <small>${item.excerpt || ''}</small>
+              </a>`
+              )
+              .join('');
+            return;
+          }
+
+          if (Array.isArray(fallbackIndex)) {
+            const terms = q.toLowerCase().split(/\s+/);
+            const hits = fallbackIndex
+              .filter((item) => {
+                const hay = `${item.title} ${item.meta} ${item.abstract}`.toLowerCase();
+                return terms.every((t) => hay.includes(t));
+              })
+              .slice(0, 16);
+
+            if (!hits.length) {
+              resultsBox.innerHTML =
+                '<p style="font-family:var(--mono);font-size:11.5px;color:var(--muted);">No matching entries in corpus.</p>';
+              return;
+            }
+            resultsBox.innerHTML = hits
+              .map(
+                (h) => `
+              <a class="search-hit" href="${h.url}">
+                <strong>${h.isDraft ? '[LOCAL DRAFT] ' : ''}${h.title}</strong>
+                <small>${h.meta} — ${h.abstract.slice(0, 145)}…</small>
+              </a>`
+              )
+              .join('');
+          }
+        });
+      })();
+    </script> </body> </html>

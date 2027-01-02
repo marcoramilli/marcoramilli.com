@@ -1,0 +1,281 @@
+<!DOCTYPE html><html lang="en"> <head><!-- Google tag (gtag.js) — Permanent Analytics Tag --><script async src="https://www.googletagmanager.com/gtag/js?id=G-R4V3Z8C24E"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-R4V3Z8C24E');
+    </script><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>From Targeted Attack to Untargeted Attack — Marco Ramilli, Ph.D.</title><link rel="icon" type="image/svg+xml" href="/favicon.svg"><meta name="description" content="Today I'd like to share an interesting and heavily obfuscated Malware which made me thinking about the meaning of &#34;Targeting Attack&#34;. Nowadays a Targeted Attack is mostly used to address state assets or business areas. For example a targeted attack might address…"><meta name="author" content="Marco Ramilli, Ph.D."><link rel="canonical" href="https://marcoramilli.com/essays/from-targeted-attack-to-untargeted-attack"><meta property="og:site_name" content="Marco Ramilli — The Living Codex"><meta property="og:type" content="article"><meta property="og:title" content="From Targeted Attack to Untargeted Attack — Marco Ramilli, Ph.D."><meta property="og:description" content="Today I'd like to share an interesting and heavily obfuscated Malware which made me thinking about the meaning of &#34;Targeting Attack&#34;. Nowadays a Targeted Attack is mostly used to address state assets or business areas. For example a targeted attack might address…"><meta property="og:url" content="https://marcoramilli.com/essays/from-targeted-attack-to-untargeted-attack"><meta property="og:image" content="https://marcoramilli.com/wp-content/uploads/2024/03/0_Yomi_Getting_0-1.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:creator" content="@Marco_Ramilli"><meta name="twitter:title" content="From Targeted Attack to Untargeted Attack — Marco Ramilli, Ph.D."><meta name="twitter:description" content="Today I'd like to share an interesting and heavily obfuscated Malware which made me thinking about the meaning of &#34;Targeting Attack&#34;. Nowadays a Targeted Attack is mostly used to address state assets or business areas. For example a targeted attack might address…"><link rel="alternate" type="application/rss+xml" title="Marco Ramilli — Essays & Monographs" href="/rss.xml"><link rel="alternate" type="text/plain" title="Marco Ramilli — LLM Citation Index" href="/llms.txt"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","@id":"https://marcoramilli.com/#person","name":"Marco Ramilli","honorificSuffix":"Ph.D.","url":"https://marcoramilli.com","jobTitle":"Founder & Deepfake Forensics / Cybersecurity Researcher","worksFor":{"@type":"Organization","name":"identifAI","url":"https://identifai.net"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"University of Bologna"},{"@type":"CollegeOrUniversity","name":"University of California, Davis"}],"knowsAbout":["Face Swapping Forensics","Deepfake Detection","AI-Generated Image Fraud","De-Generative AI","Digital Content Provenance","Malware Reverse Engineering","Cyber Threat Intelligence"],"sameAs":["https://scholar.google.com/citations?user=ZXGBsdgAAAAJ&hl=en","https://dblp.org/pid/09/2177","https://www.linkedin.com/in/marcoramilli","https://x.com/Marco_Ramilli","https://github.com/marcoramilli","https://www.ted.com/speakers/marco_ramilli","https://identifai.net"]}</script> <meta name="citation_title" content="From Targeted Attack to Untargeted Attack"> <meta name="citation_author" content="Marco Ramilli"> <meta name="citation_author_institution" content="identifAI"> <meta name="citation_publication_date" content="2019/06/17"> <meta name="citation_online_date" content="2019/06/17"> <meta name="citation_fulltext_html_url" content="https://marcoramilli.com/essays/from-targeted-attack-to-untargeted-attack"> <meta name="citation_language" content="en"> <meta property="article:published_time" content="2019-06-17T08:00:00Z"> <meta property="article:author" content="https://marcoramilli.com/#person"> <meta property="article:section" content="Malware &#38; APTs"> <script type="application/ld+json">{"@context":"https://schema.org","@type":["TechArticle","ScholarlyArticle"],"@id":"https://marcoramilli.com/essays/from-targeted-attack-to-untargeted-attack#article","headline":"From Targeted Attack to Untargeted Attack","description":"Today I'd like to share an interesting and heavily obfuscated Malware which made me thinking about the meaning of \"Targeting Attack\". Nowadays a Targeted Attack is mostly used to address state assets or business areas. For example a targeted attack might address…","url":"https://marcoramilli.com/essays/from-targeted-attack-to-untargeted-attack","mainEntityOfPage":"https://marcoramilli.com/essays/from-targeted-attack-to-untargeted-attack","datePublished":"2019-06-17","dateModified":"2019-06-17","inLanguage":"en","wordCount":900,"image":"https://marcoramilli.com/wp-content/uploads/2024/03/0_Yomi_Getting_0-1.png","articleSection":"Malware & APTs","keywords":"Malware & APTs, Marco Ramilli, identifAI, Cybersecurity, AI Forensics","author":{"@type":"Person","@id":"https://marcoramilli.com/#person","name":"Marco Ramilli","honorificSuffix":"Ph.D.","url":"https://marcoramilli.com"},"publisher":{"@type":"Person","@id":"https://marcoramilli.com/#person","name":"Marco Ramilli"}}</script> <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous"><link rel="stylesheet" href="/_astro/about.BEdoWkG7.css"></head> <body> <div class="wrap"> <header class="codex-top"> <div class="codex-brand"> <a href="/" class="brand-lockup"> <span class="brand-spark" aria-hidden="true">✦</span> <span class="brand-title">MARCO RAMILLI</span> </a> <span class="brand-sub">Ph.D. · Entrepreneur, Essays &amp; Research</span> </div> <nav class="codex-nav" aria-label="Primary"> <a href="/essays" class="nav-pill active">Essays</a> <a href="/notes" class="nav-pill ">Notes</a> <a href="/talks" class="nav-pill ">Talks</a> <a href="/papers" class="nav-pill ">Papers</a> <a href="/ventures" class="nav-pill ">Ventures</a> <a href="/mentions" class="nav-pill ">Mentions</a> <a href="/about" class="nav-pill ">About</a> <button type="button" class="search-trigger" id="open-search-btn" title="Search Codex (⌘K)">
+Search ⌘K
+</button> </nav> </header> <div class="sub-ledger"> <span>
+CORPUS: 766 ARTICLES (2007–2026) ·  <a href="/notes">3 TECHNICAL NOTES</a> · <a href="/talks">62 TALKS &amp; MEDIA</a> ·  37 ACADEMIC PAPERS · 361,400 WORDS ·  <a href="/mentions">1,067 PRESS CITATIONS</a>   </span> <span>
+SYNDICATION: <a href="/rss.xml">RSS</a> ·  <a href="https://www.linkedin.com/in/marcoramilli" target="_blank" rel="noopener">
+LINKEDIN (<span id="top-li-followers">20.1K</span>)
+</a> 
+·  <a href="https://x.com/Marco_Ramilli" target="_blank" rel="noopener">
+X (<span id="top-x-followers">4.43K</span>)
+</a> </span> </div> <div class="codex-grid"> <aside class="dir-col" data-pagefind-ignore> <figure class="portrait-plate"> <a href="/"> <img src="/assets/frontispiece.jpg" alt="Marco Ramilli Portrait"> </a> <figcaption class="plate-caption"> <strong>FIG. 01 · M. RAMILLI</strong> <span>CESENA · LONDON</span> </figcaption> </figure> <div class="dir-heading">I. Built &amp; Backed</div> <ul class="dir-list"> <li><a href="/ventures#identifai">identifAI</a><span>2024–</span></li> <li><a href="/ventures#digwise">Digwise Capital</a><span>VC</span></li> <li><a href="/ventures#palantir">Palantir Tech.</a><span>PLTR</span></li> <li><a href="/ventures#yoroi">Yoroi (→ Tinexta)</a><span>2015–24</span></li> <li><a href="/ventures#simplenetworks">SimpleNetworks</a><span>2009–26</span></li> </ul> <div class="dir-heading">II. Open &amp; Empirical</div> <ul class="dir-list"> <li><a href="/papers/quantifying-the-ai-technical-debt">SynthScan Data</a><span>Open</span></li> <li> <a href="/slopcodemonitor" style>
+SlopCodeMonitor
+</a> <span>Live</span> </li> <li> <a href="/vc-telemetry" style>
+VC Telemetry
+</a> <span>Live</span> </li> </ul> <div class="dir-heading"> <a href="/books" style="color: inherit;">
+III. Published Books
+</a> </div> <ul class="dir-list" style> <li> <a href="/books#security-testing-methodology" style>
+Security Testing
+</a> <span>2012</span> </li> <li> <a href="/books#electronic-voting-systems" style>
+Electronic Voting
+</a> <span>2010</span> </li> </ul>  <div class="dir-heading">IV. Codex Taxonomy</div> <ul class="dir-list" style="margin-bottom: 0;"> <li> <a href="/essays?cat=ai-provenance">AI &amp; Provenance</a> <span>41</span> </li><li> <a href="/essays?cat=cyber-defense">Cyber Defense</a> <span>476</span> </li><li> <a href="/essays?cat=malware-apt">Malware &amp; APTs</a> <span>226</span> </li><li> <a href="/essays?cat=philosophy">Philosophy &amp; Ethics</a> <span>18</span> </li><li> <a href="/essays?cat=venture">Venture &amp; Company Building</a> <span>8</span> </li> <li> <a href="/notes">Technical Notes</a> <span>3</span> </li> <li> <a href="/talks">Talks &amp; Media</a> <span>62</span> </li> <li> <a href="/papers">Academic Papers</a> <span>37</span> </li> <li> <a href="/books">Published Books</a> <span>2</span> </li> <li> <a href="/mentions">Press &amp; Mentions</a> <span>1067</span> </li> <li> <a href="/essays">Full Chronology</a> <span>766</span> </li>  </ul>  </aside> <main data-pagefind-body>   <article> <header style="border-bottom: 1px solid var(--rule); padding-bottom: 22px; margin-bottom: 28px;"> <div class="mono-meta">  <span>2019-06-17</span> <span>· MALWARE &amp; APTS</span>  <span>· 900 WORDS (4 MIN READ)</span> </div> <h1 style="font-size: 34px; font-weight: 600; line-height: 1.18; margin-bottom: 10px;"> From Targeted Attack to Untargeted Attack </h1>  </header> <figure style="border: 1px solid var(--rule); padding: 6px; background: #FFFFFF; margin-bottom: 26px; max-width: 68ch;"> <img src="https://marcoramilli.com/wp-content/uploads/2024/03/0_Yomi_Getting_0-1.png" alt="From Targeted Attack to Untargeted Attack" loading="eager" decoding="async" onerror="this.closest('figure').style.display='none'" style="width: 100%; max-height: 410px; object-fit: contain; display: block; background: var(--box);"> </figure> <div class="prose"><p>Today I&#39;d like to share an interesting and heavily obfuscated Malware which made me thinking about the meaning of &quot;Targeting Attack&quot;. Nowadays a Targeted Attack is mostly used to address state assets or business areas. For example a targeted attack might address Naval industry (<a href="https://marcoramilli.com/2018/10/17/martymcfly-malware-targeting-naval-industry/">MartyMcFly</a> example is definitely a great example) or USA companies (<a href="https://marcoramilli.com/2018/08/31/hacking-the-hacker-stopping-a-big-botnet-targeting-usa-canada-and-italy/">Botnet Against USA, Canada and Italy</a> is another great example) and are mainly built focusing specific target sectors. When I looked into at the following sample (which is a clear stereotype of an increasing trend of similar threats) I noticed a paradigm shift from: &quot;What to target&quot; to &quot;what to untarget&quot;. In other words it looks like the attacker does&#39;t have a clear vision about his desired victims but contrary he has real clear intentions to what kind of victims must be avoided. But let&#39;s start from the beginning.</p>
+<p>Looking for a public sample submitted to <a href="https://yomi.yoroi.company">Yomi</a> (<a href="https://yoroi.company">Yoroi&#39;s</a> public SandBox system) it caught my eyes the following one (sha256: c63cfa16544ca6998a1a5591fee9ad4d9b49d127e3df51bd0ceff328aa0e963a)</p>
+<p><img loading="lazy" decoding="async" onerror="this.style.display='none'" src="https://marcoramilli.com/wp-content/uploads/2024/03/0_Yomi_Getting_0.png" alt="">
+<em>Public Submitted Sample on Yomi</em></p>
+<p>The file looks like a common XLS file within low Antivirus detection rate as shown in the following image (6/63).</p>
+<p><img loading="lazy" decoding="async" onerror="this.style.display='none'" src="https://marcoramilli.com/wp-content/uploads/2024/03/1_AV_Detection.png" alt="">
+<em>Antivirus Detection Rate</em></p>
+<p>By taking a closer look to the Office file it&#39;s easy to spot &quot;Auto Open&quot; procedures in VBA. The initial script is obfuscated through integer conversion and variable concatenation. A simple break-point and a message box to externalize the real payload would be enough to expose the second stage, which happens to be written in powershell.</p>
+<p><img loading="lazy" decoding="async" onerror="this.style.display='none'" src="https://marcoramilli.com/wp-content/uploads/2024/03/111.png" alt="">
+<em>Deobfuscated Stage1 to Obfuscate Stage2</em></p>
+<p>The second stage is obfuscated through function array enumeration and integer conversion as well. It took some minutes to understand how to move from the obfuscated version to a plain text readable format as shown in the next picture.</p>
+<p><img loading="lazy" decoding="async" onerror="this.style.display='none'" src="https://marcoramilli.com/wp-content/uploads/2024/03/4_Stage1_To_Stage2-1.png" alt="">
+<em>Stage2 Obfuscated</em></p>
+<p><img loading="lazy" decoding="async" onerror="this.style.display='none'" src="https://marcoramilli.com/wp-content/uploads/2024/03/5_stage2_decoded.png" alt="">
+<em>Stage2 DeObfuscated</em></p>
+<p>Here comes the interesting side of the entire attack chain (at least in my persona point of view). As you might appreciate from the deo-bfuscated Stage2 code (previous image) two main objects are downloaded and run from external sources. The &#39;*quit?&#39; object downloads a Windows PE (Stage3_a) and runs it, while the &#39;need=js&#39; object returns an additional obfuscated javascript stage, let&#39;s call it Stage3_b. We&#39;ll take care about those stages later on, for now let&#39;s focus on the initial conditional branch which discriminates the real behavior versus the fake behavior; in other words it decides if run or stop the execution of the real behavior. While the second side of the conditional branch is quite a normal behavior <code>match &quot;VirtualBox|VMware|KVM&quot;</code>,which tries to avoid the execution on virtual environments (trying to avoid detection and analysis), the first side is quite interesting. <code>(GET-UICulture).Name -match &quot;RO|CN|UA|BY|RU&quot;</code> tries to locate the victim machine and decides <strong>to attack everybody but not Romania, Ukraine, China, Russia and Belarus.</strong> So we are facing an one&#39;s complement to targeted attack. I&#39;d like to call it &quot;untargeted&quot; attack, which is not an opportunistic attack. Many questions come in my mind, for example why do not attack those countries ? Maybe does the attacker fear those countries or does the attacker belong to that area ? Probably we&#39;ll never get answers to such a questions but we might appreciate this intriguing attack behavior. (BTW, I&#39;m aware this is not the first sample with this characteristic  but I do know that it&#39;s a increasing trend). But let&#39;s move on the analysis.</p>
+<h3 id="stage3-a">Stage3_a</h3>
+<p><a href="https://yomi.yoroi.company/report/5cfe5a577c21364b4449f1ba/5cfe5d8ab5d57c58fc497ec4/network">Stge3_b</a> is clearly the last infection stage. It looks like a romantic Emotet according to many <a href="https://www.virustotal.com/gui/file/0afdaddd9d7631142c7ab41d3fe498890f43f3a6845ba5caf3fab5a3dd79b8ce/detection">Antivirus</a> so I wont invest timing into this well-known Malware.</p>
+<h3 id="stage3-b">Stage3_b</h3>
+<p>This stage looks like a quite big and obfuscated Javascript code. The obfuscation implements three main techniques:</p>
+<ul>
+<li>Encoded strings. The strings have been encoded in different ways, from &quot;to Integer&quot; to &quot;Hexadecimal&quot;.</li>
+<li>String concatenation and and dynamic evaluation. Using <code>eval</code> to dynamically extract values which would be used to decode more strings</li>
+<li>String Substitutions. Through find and replace functions and using loop to extract sub-strings the attacker hides the clear text inside charset noise</li>
+</ul>
+<p>After some &quot;hand work&quot; finally Stage3_b deobfuscated came out. The following image shows the deobfuscation versus obfuscation section. We are still facing one more obfuscated stage, lets call it Stage4_b which happens to be, again, an obfuscated powershell script... how about that !?</p>
+<p><img loading="lazy" decoding="async" onerror="this.style.display='none'" src="https://marcoramilli.com/wp-content/uploads/2024/03/6_Stage3_JS.png" alt="">
+<em>Stage3_b Obfuscated</em></p>
+<p><img loading="lazy" decoding="async" onerror="this.style.display='none'" src="https://marcoramilli.com/wp-content/uploads/2024/03/7_Stage3_Deobfuscated.png" alt="">
+<em>Stage3_b Deobfuscated (obfuscated Stage4_b)</em></p>
+<p>Stage4_b uses the same obfuscation techniques seen in Stage2, so let&#39;s use the same deobfusction technique, so let&#39;s do it ! Hummm, but .. wait a minute... we already know that, it&#39;s the deobfuscated Stage2! So we have two command and control servers serving the final launching script and getting persistence on the victim.</p>
+<p><img loading="lazy" decoding="async" onerror="this.style.display='none'" src="https://marcoramilli.com/wp-content/uploads/2024/03/8_stage4_deobfuscated.png" alt="">
+<em>Deobfuscated Stage4_b</em></p>
+<h3 id="conclusion">Conclusion</h3>
+<p>Even if the Sample is quite interesting per-se - since getting a low AV detection rate - it is not my actual point today. What is interesting is the introduction of another &quot;targeting&quot; state. We were accustomed to see targeted attacks, by meaning of attacks targeting specific industries or specific sectors or specific states, and opportunistic attacks, by meaning of attacks spread all over the world without specific targets. Today we might introduce one more &quot;attack type&quot; the <strong>untargeted</strong> <strong>attack</strong>, by meaning of attacking everybody but not specific assets, industries or states (like in this analyzed case)</p>
+<h3 id="ioc">IoC:</h3>
+<p>Dropping:
+<a href="https://it%5B.goodvibeskicking%5B.com/quit?esayz">https://it[.goodvibeskicking[.com/quit?esayz</a>
+<a href="https://tru%5B.cheersportacademy%5B.com/?need=jsi&vid=ex1&xeit">https://tru[.cheersportacademy[.com/?need=jsi&amp;vid=ex1&amp;xeit</a>
+<a href="https://help%5B.goosecharger%5B.com/index%5B.php?need=js&">https://help[.goosecharger[.com/index[.php?need=js&amp;</a>
+<a href="https://help%5B.goosecharger%5B.com/index%5B.php?need=body&">https://help[.goosecharger[.com/index[.php?need=body&amp;</a></p>
+<p>C2 (emotet)
+<a href="https://erre%5B.effe-erre%5B.es/rpersist4/1421468593">https://erre[.effe-erre[.es/rpersist4/1421468593</a>
+<a href="https://filuetrama%5B.top/rpersist4/1421468593">https://filuetrama[.top/rpersist4/1421468593</a>
+<a href="https://tics%5B.cibariefoodconsulting%5B.com/rpersist4/1421468593">https://tics[.cibariefoodconsulting[.com/rpersist4/1421468593</a>
+<a href="https://minor%5B.minorleaguepub%5B.com">https://minor[.minorleaguepub[.com</a>
+<a href="https://koohy%5B.top">https://koohy[.top</a></p>
+<p>c63cfa16544ca6998a1a5591fee9ad4d9b49d127e3df51bd0ceff328aa0e963a (Original Excel)
+0afdaddd9d7631142c7ab41d3fe498890f43f3a6845ba5caf3fab5a3dd79b8ce (quit.exe)</p>
+<h3 id="yara">YARA:</h3>
+<pre><code>/* Rule Set ----------------------------------------------------------------- */
+
+import &quot;pe&quot;
+
+rule drop_quit {
+   meta:
+      description = &quot;drop - file quit.exe&quot;
+      date = &quot;2019-06-13&quot;
+      hash1 = &quot;0afdaddd9d7631142c7ab41d3fe498890f43f3a6845ba5caf3fab5a3dd79b8ce&quot;
+   strings:
+      $s1 = &quot;CERNEL32.dll&quot; fullword ascii
+      $s2 = &quot;gwsjkislopkjunhytghbnfgtygh&quot; fullword ascii
+      $s3 = &quot;stvparjuytnbelj&quot; fullword ascii
+      $s4 = &quot;- (JF04B&quot; fullword ascii
+      $s5 = &quot;mccc___ee_s__&quot; fullword ascii
+      $s6 = &quot;rOsTA6E^h=&quot; fullword ascii
+      $s7 = &quot;g5/paRRaw|&quot; fullword ascii
+   condition:
+      uint16(0) == 0x5a4d and filesize &lt; 600KB and
+      ( pe.imphash() == &quot;8032d2bae90a9ea8d7d3e4651d48dd58&quot; or all of them )
+}
+
+rule tru_cheersportacademy_com_deobfuscate {
+   meta:
+      description = &quot;drop - file tru.cheersportacademy.com_deobfuscate.txt&quot;
+      date = &quot;2019-06-13&quot;
+      hash1 = &quot;a2e23bda2881aa04426516dc4034c7e0c32306eca741ce7585f2f1ca92eff35e&quot;
+   strings:
+      $s1 = &quot;a=&quot;wfvbivpowwjfuzerbvufzzhshevitvxdll &quot;.replace(/(bvufzzh|vitvxd|wjfuz|wfvbiv)/gi,&quot;&quot;) ;c=new ActiveXObject(&quot;vitvxdwvitvxdsw&quot; ascii
+      $s2 = &quot;$dgxac;&quot;,22256 - 7191 - 7788 - 7277);&quot; fullword ascii
+      $s3 = &quot;6,95,107,88,107,50,1,23,23,116,90,88,107,90,95,114,116,50,1,116,1|%{$dgxac += [Char]([int](8283 - 92 - 6580 - 1602 + $_));};iex &quot; ascii
+      $s4 = &quot;ivcrwfvbivipwfvbivt.shvitvxdelvitvxdl&quot;.replace(/(bvufzzh|vitvxd|wjfuz|wfvbiv)/gi,&quot;&quot;)) ;c.Run(a+&quot;$dgxac=&#39;&#39;;96,93,31,31,31,62,&quot; ascii
+      $s5 = &quot;a=&quot;wfvbivpowwjfuzerbvufzzhshevitvxdll &quot;.replace(/(bvufzzh|vitvxd|wjfuz|wfvbiv)/gi,&quot;&quot;) ;c=new ActiveXObject(&quot;vitvxdwvitvxdsw&quot; ascii
+   condition:
+      uint16(0) == 0x2020 and filesize &lt; 10KB and
+      all of them
+}
+
+rule tru_cheersportacademy {
+   meta:
+      description = &quot;drop - file tru.cheersportacademy.com&quot;
+      date = &quot;2019-06-13&quot;
+      hash1 = &quot;7a3c4ab9aa6c6849e4fc908a7618e6dada5477a6e52ba89e0f5557baf58a1e96&quot;
+   strings:
+      $s1 = &quot;ing.fromCharCode(91); A = function(A){ var a = &quot;&quot;; a = A.split(a); return a; } function bvufzzh(x,V){ if( x != d ){ a = x + 1 &quot; ascii
+      $s2 = &quot;zczujd.push(&quot;,E985a,&quot;); tzczujd.push(&quot;223E,B3A04,A5T85,66T98,w1Q1E5D,x7w3Q,D7a0V,A1x1E5z,z7a36,E726z,v1A135a,R7u6&quot;); tzczujd&quot; ascii
+      $s3 = &quot;= 0; x &lt; A.length; x++){ bvufzzh(a,x); } eval( b );&quot; fullword ascii
+      $s4 = &quot;czhhyde = &quot; &quot;; tzczujd = new Array(); tzczujd.push(&quot; 3 4a3=R\&quot;uwzfAv7bAiav&quot;); tzczujd.push(&quot;pTozwawWjEf5u&quot;); tzczujd.pus&quot; ascii
+      $s5 = &quot;tzczujd.push(&quot;;v}R;5i2evxu 8$&quot;); tzczujd.push(&quot;dwg4xRaVcz;R\&quot;5,W2E2W2w5y6R 2-E S7x1B9B1R v-V 7777&quot;); tzczujd.push(&quot;858z v&quot; ascii
+      $s6 = &quot;tzczujd.push(&quot;54,x9R22,t9Q1D,R9T2R,518031A,x1t0&quot;); tzczujd.push(&quot;7S,D996Q,v8E84,29t9R,25t8B,B8E8Q,w9905,49C5V,z9E2S,28C4u,x48&quot; ascii
+      $s7 = &quot;zujd.push(&quot;8D83,T9u0z,&quot;); tzczujd.push(&quot;9W5u,S3T6x,T7a0v,7879A,w9574,z9T2V,y950w,u130v7y,E141z4V,z2v3A,92D75,S942t,6996V,59E5&quot; ascii
+      $s8 = &quot;tzczujd.push(&quot;,A283E,C2D7v,R8B9D,E9V4S,Q836v,86B2T,W19052y,81E0t2A,W9A1T,Q7u1x,t5T6V,B1D0R78,49B56,82Q3Q,&quot;); tzczujd.push(&quot;3R&quot; ascii
+      $s9 = &quot;tzczujd.push(&quot;9R2&quot;); tzczujd.push(&quot;,t1R161Q,z3E7T,B190B3D,v9E54,61v0E3S,w5Q4a,6150&quot;); tzczujd.push(&quot;1v,E9z2A,79T29,W9T1v,B5&quot; ascii
+      $s10 = &quot;czujd.push(&quot;1B052E,7140z2T,t9E1a,R7&quot;); tzczujd.push(&quot;1a,w5u6B,21R0z7u,v9V5u,x2635,A3348,E2D3a,v255W,78v3&quot;); tzczujd.push(&quot;,&quot; ascii
+      $s11 = &quot;zujd.push(&quot;9D2R,29x38,62V3&quot;); tzczujd.push(&quot;,&quot;); tzczujd.push(&quot;253u,92Q3A,92a3Q,R592V,y2y33,S2V74,68v98,S9a4w,R8963,Q6z2a,&quot; ascii
+      $s12 = &quot;czujd.push(&quot;2z54,95x09,&quot;); tzczujd.push(&quot;17,92B34,&quot;); tzczujd.push(&quot;2738,R2B7y,Q1y069E,t1S0V6&quot;); tzczujd.push(&quot;,79609,79x&quot; ascii
+      $s13 = &quot;tzczujd.push(&quot;2E3&quot;); 
+   condition:
+      uint16(0) == 0x7a63 and filesize &lt; 40KB and
+      4 of them
+}
+
+/* Super Rules ------------------------------------------------------------- */
+</code></pre>
+</div> <footer id="citation" style="margin-top: 44px; padding-top: 22px; border-top: 1px solid var(--rule);"> <div class="abstract-label">§ Citation &amp; Archival Provenance</div> <div class="bibtex-box">@misc{ramilli2019from,
+  title = {From Targeted Attack to Untargeted Attack},
+  author = {Marco Ramilli},
+  year = {2019},
+  howpublished = {\url{https://marcoramilli.com/essays/from-targeted-attack-to-untargeted-attack}},
+  note = {The Living Codex — marcoramilli.com}
+}</div> <div style="margin-top: 14px; font-family: var(--mono); font-size: 11.5px;"> <a href="/essays">← Back to Essays &amp; Monographs</a> </div> </footer> </article>   </main> <aside class="margin-col" data-pagefind-ignore> <div class="preview-card subtle"> <span class="sidenote-num">§ CONTENTS</span> <ul style="list-style:none;font-size:13.5px;line-height:1.5;"> <li style="padding:3px 0;padding-left:12px;color:var(--muted);"> <a href="#stage3-a">Stage3_a</a> </li><li style="padding:3px 0;padding-left:12px;color:var(--muted);"> <a href="#stage3-b">Stage3_b</a> </li><li style="padding:3px 0;padding-left:12px;color:var(--muted);"> <a href="#conclusion">Conclusion</a> </li><li style="padding:3px 0;padding-left:12px;color:var(--muted);"> <a href="#ioc">IoC:</a> </li><li style="padding:3px 0;padding-left:12px;color:var(--muted);"> <a href="#yara">YARA:</a> </li> </ul> </div><div class="sidenote"> <span class="sidenote-num">§ PROVENANCE</span>
+Authored by <strong>Marco Ramilli, Ph.D.</strong><br>
+Classification: Historical Field Note<br>
+Canonical URI: <code>/essays/from-targeted-attack-to-untargeted-attack</code> </div>  </aside> </div> <footer class="codex-footer" data-pagefind-ignore> <div class="footer-colophon-left"> <a href="/" class="footer-colophon-seal" title="Marco Ramilli — MR Ex-Libris Colophon" aria-label="Marco Ramilli Home"> <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 135 143" width="15" height="15" aria-hidden="true"> <path d="M63.8869 21.4264C67.1083 14.3751 70.3248 7.32377 73.5462 0.272461C82.6621 0.380115 91.778 0.487768 100.899 0.600315C117.818 8.24372 129.108 24.6854 130.097 43.1235C131.057 61.0723 122.107 78.2088 106.793 87.7899C115.938 105.954 125.079 124.113 134.224 142.277H109.476C101.589 125.063 93.702 107.853 85.815 90.6379H60.8516L72.3566 68.29L95.8023 68.0747C105.466 64.4536 111.88 55.2981 111.865 45.2912C111.846 34.3301 104.115 24.5092 93.09 21.7494C83.3573 21.6417 73.6246 21.534 63.8918 21.4215L63.8869 21.4264Z" fill="currentColor"></path> <path d="M19.3586 141.849H0.460938V0.272461H19.3586C29.5784 20.9861 39.8029 41.6998 50.0227 62.4134C47.4593 69.7819 44.896 77.1456 42.3326 84.5141C34.6425 70.0998 26.9523 55.6855 19.2574 41.2711C19.2911 74.7954 19.3249 108.32 19.3586 141.849Z" fill="currentColor"></path> </svg> </a> <span class="footer-colophon-divider" aria-hidden="true"></span> <div> <span>© 2007–2027 MARCO RAMILLI, PH.D. · EDITION 7A (THE LIVING CODEX)</span> <span style="margin-left: 10px;">
+· <a href="/rss.xml">RSS 2.0</a> </span> </div> </div> <div class="footer-socials" aria-label="Verified Social Channels & Live Audience"> <a href="https://x.com/Marco_Ramilli" target="_blank" rel="noopener noreferrer" class="social-pill" id="footer-x-link" title="Follow Marco Ramilli on X"> <span>𝕏 @Marco_Ramilli</span> <span class="follower-count" id="footer-x-followers">4.43K FOLLOWERS</span> </a> <a href="https://www.linkedin.com/in/marcoramilli" target="_blank" rel="noopener noreferrer" class="social-pill" id="footer-li-link" title="Connect with Marco Ramilli on LinkedIn"> <span>IN /in/marcoramilli</span> <span class="follower-count" id="footer-li-followers">20.1K FOLLOWERS</span> </a> </div> </footer> </div> <!-- Cmd+K Instant Codex Search Modal (Pagefind + Live Dev Fallback) --> <div class="search-backdrop" id="search-backdrop" aria-hidden="true" data-pagefind-ignore> <div class="search-modal" role="dialog" aria-modal="true" aria-label="Search The Living Codex"> <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;"> <span class="abstract-label" style="margin-bottom:0;">§ Search Across 803 Essays &amp; Papers</span> <button type="button" id="close-search-btn" style="background:none;border:none;font-family:var(--mono);font-size:11px;cursor:pointer;color:var(--muted);">
+[ESC]
+</button> </div> <input type="search" id="codex-search-input" class="search-input" placeholder="Search titles, malware, ROP, HTTPS, provenance, philosophy…" autocomplete="off"> <div id="codex-search-results"> <p style="font-family:var(--mono);font-size:11.5px;color:var(--muted);">
+Type at least 2 characters to search 18+ years of writing and academic publications.
+</p> </div> </div> </div> <script>
+      (() => {
+        // Auto-refresh live X & LinkedIn follower counters from /data/socials.json
+        fetch('/data/socials.json', { cache: 'no-cache' })
+          .then((r) => (r.ok ? r.json() : null))
+          .then((d) => {
+            if (!d) return;
+            const xEl = document.getElementById('footer-x-followers');
+            const liEl = document.getElementById('footer-li-followers');
+            const topX = document.getElementById('top-x-followers');
+            const topLi = document.getElementById('top-li-followers');
+            if (xEl && d.x_followers) xEl.textContent = `${d.x_followers} FOLLOWERS`;
+            if (liEl && d.linkedin_followers) liEl.textContent = `${d.linkedin_followers} FOLLOWERS`;
+            if (topX && d.x_followers) topX.textContent = d.x_followers;
+            if (topLi && d.linkedin_followers) topLi.textContent = d.linkedin_followers;
+          })
+          .catch(() => {});
+
+        const backdrop = document.getElementById('search-backdrop');
+        const openBtn = document.getElementById('open-search-btn');
+        const closeBtn = document.getElementById('close-search-btn');
+        const input = document.getElementById('codex-search-input');
+        const resultsBox = document.getElementById('codex-search-results');
+
+        let pagefind = null;
+        let fallbackIndex = null;
+        let searchInitialized = false;
+
+        async function initSearchEngine() {
+          if (searchInitialized) return;
+          searchInitialized = true;
+          try {
+            const pfPath = '/pagefind/pagefind.js';
+            pagefind = await import(/* @vite-ignore */ pfPath);
+            await pagefind.init();
+          } catch {
+            try {
+              const res = await fetch('/api/search-index.json');
+              if (res.ok) fallbackIndex = await res.json();
+            } catch {
+              fallbackIndex = [];
+            }
+          }
+        }
+
+        function openModal() {
+          backdrop.classList.add('open');
+          backdrop.setAttribute('aria-hidden', 'false');
+          initSearchEngine();
+          setTimeout(() => input && input.focus(), 20);
+        }
+
+        function closeModal() {
+          backdrop.classList.remove('open');
+          backdrop.setAttribute('aria-hidden', 'true');
+        }
+
+        openBtn?.addEventListener('click', openModal);
+        closeBtn?.addEventListener('click', closeModal);
+        backdrop?.addEventListener('click', (e) => {
+          if (e.target === backdrop) closeModal();
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+            e.preventDefault();
+            if (backdrop.classList.contains('open')) closeModal();
+            else openModal();
+          } else if (e.key === 'Escape' && backdrop.classList.contains('open')) {
+            closeModal();
+          }
+        });
+
+        input?.addEventListener('input', async () => {
+          const q = input.value.trim();
+          if (q.length < 2) {
+            resultsBox.innerHTML =
+              '<p style="font-family:var(--mono);font-size:11.5px;color:var(--muted);">Type at least 2 characters to search.</p>';
+            return;
+          }
+          await initSearchEngine();
+
+          if (pagefind) {
+            const search = await pagefind.search(q);
+            const top = await Promise.all(search.results.slice(0, 14).map((r) => r.data()));
+            if (!top.length) {
+              resultsBox.innerHTML =
+                '<p style="font-family:var(--mono);font-size:11.5px;color:var(--muted);">No matching entries in corpus.</p>';
+              return;
+            }
+            resultsBox.innerHTML = top
+              .map(
+                (item) => `
+              <a class="search-hit" href="${item.url}">
+                <strong>${item.meta?.title || item.url}</strong>
+                <small>${item.excerpt || ''}</small>
+              </a>`
+              )
+              .join('');
+            return;
+          }
+
+          if (Array.isArray(fallbackIndex)) {
+            const terms = q.toLowerCase().split(/\s+/);
+            const hits = fallbackIndex
+              .filter((item) => {
+                const hay = `${item.title} ${item.meta} ${item.abstract}`.toLowerCase();
+                return terms.every((t) => hay.includes(t));
+              })
+              .slice(0, 16);
+
+            if (!hits.length) {
+              resultsBox.innerHTML =
+                '<p style="font-family:var(--mono);font-size:11.5px;color:var(--muted);">No matching entries in corpus.</p>';
+              return;
+            }
+            resultsBox.innerHTML = hits
+              .map(
+                (h) => `
+              <a class="search-hit" href="${h.url}">
+                <strong>${h.isDraft ? '[LOCAL DRAFT] ' : ''}${h.title}</strong>
+                <small>${h.meta} — ${h.abstract.slice(0, 145)}…</small>
+              </a>`
+              )
+              .join('');
+          }
+        });
+      })();
+    </script> </body> </html>

@@ -1,0 +1,320 @@
+<!DOCTYPE html><html lang="en"> <head><!-- Google tag (gtag.js) — Permanent Analytics Tag --><script async src="https://www.googletagmanager.com/gtag/js?id=G-R4V3Z8C24E"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-R4V3Z8C24E');
+    </script><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Crypt0l0cker Revival ! — Marco Ramilli, Ph.D.</title><link rel="icon" type="image/svg+xml" href="/favicon.svg"><meta name="description" content="A couple of days ago a colleague of mine gave me a &#34;brand new&#34; malicious content delivered by a single HTML page. The page was sent to an email box as part of a biggest attack. I found that vector particularly fun and so I'd like to share some of the steps who…"><meta name="author" content="Marco Ramilli, Ph.D."><link rel="canonical" href="https://marcoramilli.com/essays/crypt0l0cker-revival"><meta property="og:site_name" content="Marco Ramilli — The Living Codex"><meta property="og:type" content="article"><meta property="og:title" content="Crypt0l0cker Revival ! — Marco Ramilli, Ph.D."><meta property="og:description" content="A couple of days ago a colleague of mine gave me a &#34;brand new&#34; malicious content delivered by a single HTML page. The page was sent to an email box as part of a biggest attack. I found that vector particularly fun and so I'd like to share some of the steps who…"><meta property="og:url" content="https://marcoramilli.com/essays/crypt0l0cker-revival"><meta property="og:image" content="https://marcoramilli.com/wp-content/uploads/2024/03/a8a7a-schermata2b2017-02-112balle2b08-15-46-1.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:creator" content="@Marco_Ramilli"><meta name="twitter:title" content="Crypt0l0cker Revival ! — Marco Ramilli, Ph.D."><meta name="twitter:description" content="A couple of days ago a colleague of mine gave me a &#34;brand new&#34; malicious content delivered by a single HTML page. The page was sent to an email box as part of a biggest attack. I found that vector particularly fun and so I'd like to share some of the steps who…"><link rel="alternate" type="application/rss+xml" title="Marco Ramilli — Essays & Monographs" href="/rss.xml"><link rel="alternate" type="text/plain" title="Marco Ramilli — LLM Citation Index" href="/llms.txt"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","@id":"https://marcoramilli.com/#person","name":"Marco Ramilli","honorificSuffix":"Ph.D.","url":"https://marcoramilli.com","jobTitle":"Founder & Deepfake Forensics / Cybersecurity Researcher","worksFor":{"@type":"Organization","name":"identifAI","url":"https://identifai.net"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"University of Bologna"},{"@type":"CollegeOrUniversity","name":"University of California, Davis"}],"knowsAbout":["Face Swapping Forensics","Deepfake Detection","AI-Generated Image Fraud","De-Generative AI","Digital Content Provenance","Malware Reverse Engineering","Cyber Threat Intelligence"],"sameAs":["https://scholar.google.com/citations?user=ZXGBsdgAAAAJ&hl=en","https://dblp.org/pid/09/2177","https://www.linkedin.com/in/marcoramilli","https://x.com/Marco_Ramilli","https://github.com/marcoramilli","https://www.ted.com/speakers/marco_ramilli","https://identifai.net"]}</script> <meta name="citation_title" content="Crypt0l0cker Revival !"> <meta name="citation_author" content="Marco Ramilli"> <meta name="citation_author_institution" content="identifAI"> <meta name="citation_publication_date" content="2017/02/12"> <meta name="citation_online_date" content="2017/02/12"> <meta name="citation_fulltext_html_url" content="https://marcoramilli.com/essays/crypt0l0cker-revival"> <meta name="citation_language" content="en"> <meta property="article:published_time" content="2017-02-12T08:00:00Z"> <meta property="article:author" content="https://marcoramilli.com/#person"> <meta property="article:section" content="Cyber Defense"> <script type="application/ld+json">{"@context":"https://schema.org","@type":["TechArticle","ScholarlyArticle"],"@id":"https://marcoramilli.com/essays/crypt0l0cker-revival#article","headline":"Crypt0l0cker Revival !","description":"A couple of days ago a colleague of mine gave me a \"brand new\" malicious content delivered by a single HTML page. The page was sent to an email box as part of a biggest attack. I found that vector particularly fun and so I'd like to share some of the steps who…","url":"https://marcoramilli.com/essays/crypt0l0cker-revival","mainEntityOfPage":"https://marcoramilli.com/essays/crypt0l0cker-revival","datePublished":"2017-02-12","dateModified":"2017-02-12","inLanguage":"en","wordCount":1285,"image":"https://marcoramilli.com/wp-content/uploads/2024/03/a8a7a-schermata2b2017-02-112balle2b08-15-46-1.png","articleSection":"Cyber Defense","keywords":"Cyber Defense, Marco Ramilli, identifAI, Cybersecurity, AI Forensics","author":{"@type":"Person","@id":"https://marcoramilli.com/#person","name":"Marco Ramilli","honorificSuffix":"Ph.D.","url":"https://marcoramilli.com"},"publisher":{"@type":"Person","@id":"https://marcoramilli.com/#person","name":"Marco Ramilli"}}</script> <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous"><link rel="stylesheet" href="/_astro/about.BEdoWkG7.css"></head> <body> <div class="wrap"> <header class="codex-top"> <div class="codex-brand"> <a href="/" class="brand-lockup"> <span class="brand-spark" aria-hidden="true">✦</span> <span class="brand-title">MARCO RAMILLI</span> </a> <span class="brand-sub">Ph.D. · Entrepreneur, Essays &amp; Research</span> </div> <nav class="codex-nav" aria-label="Primary"> <a href="/essays" class="nav-pill active">Essays</a> <a href="/notes" class="nav-pill ">Notes</a> <a href="/talks" class="nav-pill ">Talks</a> <a href="/papers" class="nav-pill ">Papers</a> <a href="/ventures" class="nav-pill ">Ventures</a> <a href="/mentions" class="nav-pill ">Mentions</a> <a href="/about" class="nav-pill ">About</a> <button type="button" class="search-trigger" id="open-search-btn" title="Search Codex (⌘K)">
+Search ⌘K
+</button> </nav> </header> <div class="sub-ledger"> <span>
+CORPUS: 766 ARTICLES (2007–2026) ·  <a href="/notes">3 TECHNICAL NOTES</a> · <a href="/talks">62 TALKS &amp; MEDIA</a> ·  37 ACADEMIC PAPERS · 361,400 WORDS ·  <a href="/mentions">1,067 PRESS CITATIONS</a>   </span> <span>
+SYNDICATION: <a href="/rss.xml">RSS</a> ·  <a href="https://www.linkedin.com/in/marcoramilli" target="_blank" rel="noopener">
+LINKEDIN (<span id="top-li-followers">20.1K</span>)
+</a> 
+·  <a href="https://x.com/Marco_Ramilli" target="_blank" rel="noopener">
+X (<span id="top-x-followers">4.43K</span>)
+</a> </span> </div> <div class="codex-grid"> <aside class="dir-col" data-pagefind-ignore> <figure class="portrait-plate"> <a href="/"> <img src="/assets/frontispiece.jpg" alt="Marco Ramilli Portrait"> </a> <figcaption class="plate-caption"> <strong>FIG. 01 · M. RAMILLI</strong> <span>CESENA · LONDON</span> </figcaption> </figure> <div class="dir-heading">I. Built &amp; Backed</div> <ul class="dir-list"> <li><a href="/ventures#identifai">identifAI</a><span>2024–</span></li> <li><a href="/ventures#digwise">Digwise Capital</a><span>VC</span></li> <li><a href="/ventures#palantir">Palantir Tech.</a><span>PLTR</span></li> <li><a href="/ventures#yoroi">Yoroi (→ Tinexta)</a><span>2015–24</span></li> <li><a href="/ventures#simplenetworks">SimpleNetworks</a><span>2009–26</span></li> </ul> <div class="dir-heading">II. Open &amp; Empirical</div> <ul class="dir-list"> <li><a href="/papers/quantifying-the-ai-technical-debt">SynthScan Data</a><span>Open</span></li> <li> <a href="/slopcodemonitor" style>
+SlopCodeMonitor
+</a> <span>Live</span> </li> <li> <a href="/vc-telemetry" style>
+VC Telemetry
+</a> <span>Live</span> </li> </ul> <div class="dir-heading"> <a href="/books" style="color: inherit;">
+III. Published Books
+</a> </div> <ul class="dir-list" style> <li> <a href="/books#security-testing-methodology" style>
+Security Testing
+</a> <span>2012</span> </li> <li> <a href="/books#electronic-voting-systems" style>
+Electronic Voting
+</a> <span>2010</span> </li> </ul>  <div class="dir-heading">IV. Codex Taxonomy</div> <ul class="dir-list" style="margin-bottom: 0;"> <li> <a href="/essays?cat=ai-provenance">AI &amp; Provenance</a> <span>41</span> </li><li> <a href="/essays?cat=cyber-defense">Cyber Defense</a> <span>476</span> </li><li> <a href="/essays?cat=malware-apt">Malware &amp; APTs</a> <span>226</span> </li><li> <a href="/essays?cat=philosophy">Philosophy &amp; Ethics</a> <span>18</span> </li><li> <a href="/essays?cat=venture">Venture &amp; Company Building</a> <span>8</span> </li> <li> <a href="/notes">Technical Notes</a> <span>3</span> </li> <li> <a href="/talks">Talks &amp; Media</a> <span>62</span> </li> <li> <a href="/papers">Academic Papers</a> <span>37</span> </li> <li> <a href="/books">Published Books</a> <span>2</span> </li> <li> <a href="/mentions">Press &amp; Mentions</a> <span>1067</span> </li> <li> <a href="/essays">Full Chronology</a> <span>766</span> </li>  </ul>  </aside> <main data-pagefind-body>   <article> <header style="border-bottom: 1px solid var(--rule); padding-bottom: 22px; margin-bottom: 28px;"> <div class="mono-meta">  <span>2017-02-12</span> <span>· CYBER DEFENSE</span>  <span>· 1,285 WORDS (6 MIN READ)</span> </div> <h1 style="font-size: 34px; font-weight: 600; line-height: 1.18; margin-bottom: 10px;"> Crypt0l0cker Revival ! </h1>  </header> <figure style="border: 1px solid var(--rule); padding: 6px; background: #FFFFFF; margin-bottom: 26px; max-width: 68ch;"> <img src="https://marcoramilli.com/wp-content/uploads/2024/03/a8a7a-schermata2b2017-02-112balle2b08-15-46-1.png" alt="Crypt0l0cker Revival !" loading="eager" decoding="async" onerror="this.closest('figure').style.display='none'" style="width: 100%; max-height: 410px; object-fit: contain; display: block; background: var(--box);"> </figure> <div class="prose"><p>A couple of days ago a colleague of mine gave me a &quot;brand new&quot; malicious content delivered by a single HTML page. The page was sent to an email box as part of a biggest attack. I found that vector particularly fun and so I&#39;d like to share some of the steps who took me through a personal investigation path made not for professional usage but just for fun.</p>
+<p>At first sight the HTML page looks like the following image.</p>
+<p><img loading="lazy" decoding="async" onerror="this.style.display='none'" src="https://marcoramilli.com/wp-content/uploads/2024/03/a8a7a-schermata2b2017-02-112balle2b08-15-46.png" alt=""></p>
+<p>Figure1: Attack Vector. A simple HTML page</p>
+<p>A white backgrounded HTML page with a single line test on it saying: &quot;print this document please&quot;. But what document ? Honestly I am in front of one of the ugliest &quot;fake email&quot; I ever seen. But let&#39;s move on and se what it really carries on. Opening the HTML content with a simple editor we might see a suspicious obfuscated Javascript. We are facing a first obfuscation stage.</p>
+<p><img loading="lazy" decoding="async" onerror="this.style.display='none'" src="https://marcoramilli.com/wp-content/uploads/2024/03/d1581-schermata2b2017-02-112balle2b08-21-48.png" alt=""></p>
+<p>Figure2: Obfuscated First Stage</p>
+<p>Since Javascript is an interpreted language (such as .NET or .Java) is not hard to understand its behavior, indeed after some rounds of &quot;substitutions&quot; and &quot;concatenations&quot; it easy to get the following clear text result showing the end of the first stage.</p>
+<p><img loading="lazy" decoding="async" onerror="this.style.display='none'" src="https://marcoramilli.com/wp-content/uploads/2024/03/e4d33-schermata2b2017-02-112balle2b08-27-07.png" alt=""></p>
+<p>Figure3: Clear Text First Stage</p>
+<p>That script is going to create an additional &quot;script tag&quot; on the current document by injecting an external script from: &quot;<a href="https://s3-us-west-2.amazonaws.com/s.cdpn.io/14082/FileSaver.js">https://s3-us-west-2.amazonaws.com/s.cdpn.io/14082/FileSaver.js</a>&quot;. The injected script will be called with the following code signature: &quot;saveAs(blob, &#39;image.js&#39;);&quot; with 2 arguments:</p>
+<ol>
+<li><strong>blob</strong>. The raw content of &quot;big_encoded_data&quot; (please refer to Figure3)</li>
+<li><strong>image.js</strong>. The saving name</li>
+</ol>
+<p>In order to better understand what that function saveAs(blob, image.js) does we need to analyze the external FileServer.js. The entry point of the external script is the function &quot;saveAs(arg1, arg2)&quot; which has been defined as follows:</p>
+<p><img loading="lazy" decoding="async" onerror="this.style.display='none'" src="https://marcoramilli.com/wp-content/uploads/2024/03/667a5-schermata2b2017-02-112balle2b08-32-01.png" alt=""></p>
+<p>Figure4: FileServer.js Original Entry</p>
+<p>saveAs(blob, name) is a simple wrapper function headed to FileServer constructor which is defined as follows:</p>
+<p><img loading="lazy" decoding="async" onerror="this.style.display='none'" src="https://marcoramilli.com/wp-content/uploads/2024/03/4368d-schermata2b2017-02-112balle2b08-37-35.png" alt=""></p>
+<p>Figure5: FileServer.js constructor</p>
+<p>The script saves the &quot;blob&quot; content to the temporary folder giving to it a specific name (image.js in our case). As you might notice from the script content: &quot;Apple do not allow window.open, see <a href="https://bit.ly/1kZffRI">https://bit.ly/1kZffRI</a> &quot; if the victims opens the file with Safari/Mail the attack vector will have no effect since Safari/Mail does not allow you to trigger the script on &quot;window.open&quot; event. This is why I did&#39;t see any file when I opened the infected HTML content. Back to the original script (Figure3) we see the aveAs function called on page.load so the resulting image.js is going to be saved in the temporary local folder, in case of email clients, it will be triggered as soon as saved! So lets move on our next stage: the <strong>big_encoded_data</strong> variable (Figure3) which is going to be saved as image.js file. The big_encoded_data owns a first obfuscation stage made by encoding the downloader in base64. Once decoded from base64 and beautified the results looks like the following image</p>
+<p><img loading="lazy" decoding="async" onerror="this.style.display='none'" src="https://marcoramilli.com/wp-content/uploads/2024/03/d50ca-schermata2b2017-02-102balle2b14-05-37.png" alt=""></p>
+<p>Figure6: Stage 2 base64 decoded obfuscated downloader</p>
+<p>The downloader is still obfuscated by a high number of simple returning array-strings variables. It took almost 45 minutes to decode the entire second stage downloader. The resulting downloader is shown in the following image.</p>
+<p><img loading="lazy" decoding="async" onerror="this.style.display='none'" src="https://marcoramilli.com/wp-content/uploads/2024/03/65ee7-schermata2b2017-02-112balle2b09-47-10.png" alt=""></p>
+<p>Figure7: Second Stage Downloader</p>
+<p>A first check on fileSystem API and on the Element Type is super interesting (at least to me). We are analyzing an attack based on a specific file system, Windows native. The deobfuscated downloader grabs a file from  &quot;<a href="https://mit.fileserver4390.org/file/nost.bgt">https://mit.fileserver4390.org/file/nost.bgt</a>&quot; and saves it to a temporary directory. By using <strong>ActiveXObject</strong> (Windows native) it saves the file and it runs it through command line c[&quot;run&quot;](&quot;cmd.exe /c &quot; + f + g, &quot;0&quot;); where f takes the temporary folder f = b<a href="%222%22">&quot;GetSpecialFolder&quot;</a>; and g takes the temporary name g = b<a href="">&quot;GetTempName&quot;</a>;.</p>
+<p>This is the end of the second stage downloader.</p>
+<p>The downloaded file is a PE Executable packed as well. Fortunately the used packer is the PiMP Stub by Nullsoft: a quite famous installer used by several software house.</p>
+<p><img loading="lazy" decoding="async" onerror="this.style.display='none'" src="https://marcoramilli.com/wp-content/uploads/2024/03/1da4e-schermata2b2017-02-102balle2b14-02-24.png" alt=""></p>
+<p>Figure8: NullSoft Installer</p>
+<p>The PiMP installer takes .dlls and runs them as the resulting software. The used resources are compressed in its own body by a well known algorithm: .7zip. Kation.DLL is the only DLL included in the dropped file and so it is the run DLL by PiMP installer. Kation wraps out ADVAPI32.DLL and KERNEL32.DLL as you might see from Figure9. ADVAPI32 is a core Microsoft library which includes the Microsoft encryption libraries such as: EncryptFileA, EncryptFileW and so on and so forth. It&#39;s not hard to guess a new Ransomware infection from that API calls.</p>
+<p><img loading="lazy" decoding="async" onerror="this.style.display='none'" src="https://marcoramilli.com/wp-content/uploads/2024/03/596d0-schermata2b2017-02-112balle2b10-18-05.png" alt=""></p>
+<p>Figure9: Usage of Encryption Libraries</p>
+<p>From a static analysis prospective it becomes clear that some of the used strings are dynamically allocated. For example in <strong>sub_10001170</strong> (frame <strong>0XBC</strong>) several UFT-16 strings within decryption loop are involved showing out the control flow passing to <strong>Etymology.Vs</strong> (Figure11).</p>
+<p><img loading="lazy" decoding="async" onerror="this.style.display='none'" src="https://marcoramilli.com/wp-content/uploads/2024/03/4fc56-schermata2b2017-02-112balle2b16-03-37.png" alt=""></p>
+<p>Figure10: Setting the running pointer</p>
+<p><img loading="lazy" decoding="async" onerror="this.style.display='none'" src="https://marcoramilli.com/wp-content/uploads/2024/03/6383a-schermata2b2017-02-112balle2b16-24-49.png" alt=""></p>
+<p>Figure11: Decoding Functions</p>
+<p>The real behavior is hidden into the Etymology.Vs encrypted file included in the PiMP solution as well. Running the infected sample it disclosures its real behavior: shown in Figure12.</p>
+<p><img loading="lazy" decoding="async" onerror="this.style.display='none'" src="https://marcoramilli.com/wp-content/uploads/2024/03/75e23-schermata2b2017-02-112balle2b12-22-49.png" alt=""></p>
+<p>Figure12: Ransom Request</p>
+<p>Here we go,  we have just discovered a brand new <strong>Crypt0L0cker</strong> ! it asks for bitcoin (Figure13), of course.  Looking at network communications, a <strong>Domain Name Generator Algorithm</strong> (DNGA), [wow, it sounds new from CryptoL0Cker !] fires up as soon as the dropped file is executed. It looks for valid registered subdomains belonging with <strong>divamind.org</strong>.  Until a valid Command and Control answers to the CryptoLocker client it hides itself and performs simple DNS query as follows:</p>
+<p>28  imadyxaro.divamind.org</p>
+<p>29  irel.divamind.org</p>
+<p>30  awwtodufir.divamind.org</p>
+<p>31  ogisirigu.divamind.org</p>
+<p>32  yzijyvy.divamind.org</p>
+<p>33  uqekfr.divamind.org</p>
+<p>34  ydoc.divamind.org</p>
+<p>35  yzukyfyku.divamind.org</p>
+<p>36  upenigy.divamind.org</p>
+<p>37  qhera.divamind.org</p>
+<p>38  ijywiqezy.divamind.org</p>
+<p>39  efuca.divamind.org</p>
+<p>40  ygbm.divamind.org</p>
+<p>41  ejrdip.divamind.org</p>
+<p>42  usen.divamind.org</p>
+<p>43  ahydenuj.divamind.org</p>
+<p>44  ghxsykegaja.divamind.org</p>
+<p>45  ekohob.divamind.org</p>
+<p>46  ifyvas.divamind.org</p>
+<p>47  iqimub.divamind.org</p>
+<p>48  usegi.divamind.org</p>
+<p>49  yjeqicoht.divamind.org</p>
+<p>50  rtibola.divamind.org</p>
+<p>51  ucnpive.divamind.org</p>
+<p>52  aminevkjude.divamind.org</p>
+<p>53  pwiregaty.divamind.org</p>
+<p>54  irol.divamind.org</p>
+<p>55  abswuhupnt.divamind.org</p>
+<p>56  erelo.divamind.org</p>
+<p>57  ulefuw.divamind.org</p>
+<p>58  ogax.divamind.org</p>
+<p>59  ezelilijxn.divamind.org</p>
+<p>60  ulymobutol.divamind.org</p>
+<p>61  obehilebac.divamind.org</p>
+<p>62  yfycodolul.divamind.org</p>
+<p>63  iwesvxynd.divamind.org</p>
+<p>64  kcoma.divamind.org</p>
+<p>65  ydqpibc.divamind.org</p>
+<p>66  ykotifehut.divamind.org</p>
+<p>67  ewuzivy.divamind.org</p>
+<p>68  imocyfyt.divamind.org</p>
+<p>69  fjep.divamind.org</p>
+<p>70  ibeb.divamind.org</p>
+<p>71  isafexuh.divamind.org</p>
+<p>72  izemireli.divamind.org</p>
+<p>73  kgorihukyho.divamind.org</p>
+<p>74  udupose.divamind.org</p>
+<p>p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px &#39;Andale Mono&#39;; color: #28fe14; background-color: #000000; background-color: rgba(0, 0, 0, 0.9)} span.s1 {font-variant-ligatures: no-common-ligatures; color: #ecec15} span.s2 {font-variant-ligatures: no-common-ligatures}</p>
+<p>75  iqyk.divamind.org</p>
+<p>The process to contact the Command and Control in order to exchange key and to notify the attacker could be very time consuming, in some of my runs it took until 2 hours depending on the available Command and Control at the time being. It would be very nice to have extra time to reverse the DNGA but unfortunately my weekend time is ending up.</p>
+<p><img loading="lazy" decoding="async" onerror="this.style.display='none'" src="https://marcoramilli.com/wp-content/uploads/2024/03/17d0d-schermata2b2017-02-112balle2b16-11-16.png" alt=""></p>
+<p>Figure13: Ransom Request Web Page</p>
+<p>Development language is French, and many piece of code reminds me the &quot;gaming world&quot;.   The main Command and Control domain is registered in Moscow (RU) and the registrant is &quot;privacy protected&quot;.</p>
+<p>Results for Target: divamind.org</p>
+<table>
+<thead>
+<tr>
+<th><strong>Created Date :</strong></th>
+<th>2017-02-07T12:37:10Z</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Updated Date :</strong></td>
+<td>2017-02-08T10:38:54Z</td>
+</tr>
+<tr>
+<td><strong>WHOIS Server:</strong></td>
+<td>whois.pir.org</td>
+</tr>
+</tbody></table>
+<p>Results for Target: divamind.org</p>
+<table>
+<thead>
+<tr>
+<th><strong>Created Date :</strong></th>
+<th>2017-02-07T12:37:10Z</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Updated Date :</strong></td>
+<td>2017-02-08T10:38:54Z</td>
+</tr>
+<tr>
+<td><strong>WHOIS Server:</strong></td>
+<td>whois.pir.org</td>
+</tr>
+</tbody></table>
+<p>The ransom page (available on the following link) is registered by EPAG Domain Sercives GmbH (Bonn, Germany) and is written in Franc language:</p>
+<p><a href="https://x5sbb5gesp6kzwsh.hoptrop.pl/uum2j9ku.php?user_code=%60&user_pass=&page_id=0%60">https://x5sbb5gesp6kzwsh.hoptrop.pl/uum2j9ku.php?user_code=`&amp;user_pass=&amp;page_id=0`</a></p>
+<p><strong>Ok Let&#39;s have some brand new IoC:</strong></p>
+<p><strong>Malicious hashes:</strong></p>
+<p>2649cba6ca799e15c45fa59472031cc9087a5ade</p>
+<p>6ef0e56b27cfd3173aeded9be9d05e97d8e36da3</p>
+<p>7292f20a0909f5f9429d5c1ec2896cf8f57a40a2</p>
+<p>0b7b7201310638a74dba763c228d8afe77303802</p>
+<p>2d36b1bf1c37d6f5b47fe36bd2c5bac81b517774</p>
+<p><strong>Malicious urls:</strong></p>
+<p><a href="https://mit.fileserver4390.org/file/nost.bg">https://mit.fileserver4390.org/file/nost.bg</a>
+<a href="https://x5sbb5gesp6kzwsh.hoptrop.pl">https://x5sbb5gesp6kzwsh.hoptrop.pl</a>
+<a href="https://xiodc6dmizahhijj.onion">https://xiodc6dmizahhijj.onion</a></p>
+<p><strong>DNGA:</strong></p>
+<ul>
+<li>base dns: XXXXXXX.divamind.org</li>
+</ul>
+<p><strong>Extension:</strong>
+.?????? (6 characters)</p>
+<p><strong>Strings:</strong>
+HOW_TO_RESTORE_FILES</p>
+<p>Enjoy your new IoC</p>
+</div> <footer id="citation" style="margin-top: 44px; padding-top: 22px; border-top: 1px solid var(--rule);"> <div class="abstract-label">§ Citation &amp; Archival Provenance</div> <div class="bibtex-box">@misc{ramilli2017crypt0l0cker,
+  title = {Crypt0l0cker Revival !},
+  author = {Marco Ramilli},
+  year = {2017},
+  howpublished = {\url{https://marcoramilli.com/essays/crypt0l0cker-revival}},
+  note = {The Living Codex — marcoramilli.com}
+}</div> <div style="margin-top: 14px; font-family: var(--mono); font-size: 11.5px;"> <a href="/essays">← Back to Essays &amp; Monographs</a> </div> </footer> </article>   </main> <aside class="margin-col" data-pagefind-ignore> <div class="sidenote"> <span class="sidenote-num">§ PROVENANCE</span>
+Authored by <strong>Marco Ramilli, Ph.D.</strong><br>
+Classification: Historical Field Note<br>
+Canonical URI: <code>/essays/crypt0l0cker-revival</code> </div>  </aside> </div> <footer class="codex-footer" data-pagefind-ignore> <div class="footer-colophon-left"> <a href="/" class="footer-colophon-seal" title="Marco Ramilli — MR Ex-Libris Colophon" aria-label="Marco Ramilli Home"> <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 135 143" width="15" height="15" aria-hidden="true"> <path d="M63.8869 21.4264C67.1083 14.3751 70.3248 7.32377 73.5462 0.272461C82.6621 0.380115 91.778 0.487768 100.899 0.600315C117.818 8.24372 129.108 24.6854 130.097 43.1235C131.057 61.0723 122.107 78.2088 106.793 87.7899C115.938 105.954 125.079 124.113 134.224 142.277H109.476C101.589 125.063 93.702 107.853 85.815 90.6379H60.8516L72.3566 68.29L95.8023 68.0747C105.466 64.4536 111.88 55.2981 111.865 45.2912C111.846 34.3301 104.115 24.5092 93.09 21.7494C83.3573 21.6417 73.6246 21.534 63.8918 21.4215L63.8869 21.4264Z" fill="currentColor"></path> <path d="M19.3586 141.849H0.460938V0.272461H19.3586C29.5784 20.9861 39.8029 41.6998 50.0227 62.4134C47.4593 69.7819 44.896 77.1456 42.3326 84.5141C34.6425 70.0998 26.9523 55.6855 19.2574 41.2711C19.2911 74.7954 19.3249 108.32 19.3586 141.849Z" fill="currentColor"></path> </svg> </a> <span class="footer-colophon-divider" aria-hidden="true"></span> <div> <span>© 2007–2027 MARCO RAMILLI, PH.D. · EDITION 7A (THE LIVING CODEX)</span> <span style="margin-left: 10px;">
+· <a href="/rss.xml">RSS 2.0</a> </span> </div> </div> <div class="footer-socials" aria-label="Verified Social Channels & Live Audience"> <a href="https://x.com/Marco_Ramilli" target="_blank" rel="noopener noreferrer" class="social-pill" id="footer-x-link" title="Follow Marco Ramilli on X"> <span>𝕏 @Marco_Ramilli</span> <span class="follower-count" id="footer-x-followers">4.43K FOLLOWERS</span> </a> <a href="https://www.linkedin.com/in/marcoramilli" target="_blank" rel="noopener noreferrer" class="social-pill" id="footer-li-link" title="Connect with Marco Ramilli on LinkedIn"> <span>IN /in/marcoramilli</span> <span class="follower-count" id="footer-li-followers">20.1K FOLLOWERS</span> </a> </div> </footer> </div> <!-- Cmd+K Instant Codex Search Modal (Pagefind + Live Dev Fallback) --> <div class="search-backdrop" id="search-backdrop" aria-hidden="true" data-pagefind-ignore> <div class="search-modal" role="dialog" aria-modal="true" aria-label="Search The Living Codex"> <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;"> <span class="abstract-label" style="margin-bottom:0;">§ Search Across 803 Essays &amp; Papers</span> <button type="button" id="close-search-btn" style="background:none;border:none;font-family:var(--mono);font-size:11px;cursor:pointer;color:var(--muted);">
+[ESC]
+</button> </div> <input type="search" id="codex-search-input" class="search-input" placeholder="Search titles, malware, ROP, HTTPS, provenance, philosophy…" autocomplete="off"> <div id="codex-search-results"> <p style="font-family:var(--mono);font-size:11.5px;color:var(--muted);">
+Type at least 2 characters to search 18+ years of writing and academic publications.
+</p> </div> </div> </div> <script>
+      (() => {
+        // Auto-refresh live X & LinkedIn follower counters from /data/socials.json
+        fetch('/data/socials.json', { cache: 'no-cache' })
+          .then((r) => (r.ok ? r.json() : null))
+          .then((d) => {
+            if (!d) return;
+            const xEl = document.getElementById('footer-x-followers');
+            const liEl = document.getElementById('footer-li-followers');
+            const topX = document.getElementById('top-x-followers');
+            const topLi = document.getElementById('top-li-followers');
+            if (xEl && d.x_followers) xEl.textContent = `${d.x_followers} FOLLOWERS`;
+            if (liEl && d.linkedin_followers) liEl.textContent = `${d.linkedin_followers} FOLLOWERS`;
+            if (topX && d.x_followers) topX.textContent = d.x_followers;
+            if (topLi && d.linkedin_followers) topLi.textContent = d.linkedin_followers;
+          })
+          .catch(() => {});
+
+        const backdrop = document.getElementById('search-backdrop');
+        const openBtn = document.getElementById('open-search-btn');
+        const closeBtn = document.getElementById('close-search-btn');
+        const input = document.getElementById('codex-search-input');
+        const resultsBox = document.getElementById('codex-search-results');
+
+        let pagefind = null;
+        let fallbackIndex = null;
+        let searchInitialized = false;
+
+        async function initSearchEngine() {
+          if (searchInitialized) return;
+          searchInitialized = true;
+          try {
+            const pfPath = '/pagefind/pagefind.js';
+            pagefind = await import(/* @vite-ignore */ pfPath);
+            await pagefind.init();
+          } catch {
+            try {
+              const res = await fetch('/api/search-index.json');
+              if (res.ok) fallbackIndex = await res.json();
+            } catch {
+              fallbackIndex = [];
+            }
+          }
+        }
+
+        function openModal() {
+          backdrop.classList.add('open');
+          backdrop.setAttribute('aria-hidden', 'false');
+          initSearchEngine();
+          setTimeout(() => input && input.focus(), 20);
+        }
+
+        function closeModal() {
+          backdrop.classList.remove('open');
+          backdrop.setAttribute('aria-hidden', 'true');
+        }
+
+        openBtn?.addEventListener('click', openModal);
+        closeBtn?.addEventListener('click', closeModal);
+        backdrop?.addEventListener('click', (e) => {
+          if (e.target === backdrop) closeModal();
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+            e.preventDefault();
+            if (backdrop.classList.contains('open')) closeModal();
+            else openModal();
+          } else if (e.key === 'Escape' && backdrop.classList.contains('open')) {
+            closeModal();
+          }
+        });
+
+        input?.addEventListener('input', async () => {
+          const q = input.value.trim();
+          if (q.length < 2) {
+            resultsBox.innerHTML =
+              '<p style="font-family:var(--mono);font-size:11.5px;color:var(--muted);">Type at least 2 characters to search.</p>';
+            return;
+          }
+          await initSearchEngine();
+
+          if (pagefind) {
+            const search = await pagefind.search(q);
+            const top = await Promise.all(search.results.slice(0, 14).map((r) => r.data()));
+            if (!top.length) {
+              resultsBox.innerHTML =
+                '<p style="font-family:var(--mono);font-size:11.5px;color:var(--muted);">No matching entries in corpus.</p>';
+              return;
+            }
+            resultsBox.innerHTML = top
+              .map(
+                (item) => `
+              <a class="search-hit" href="${item.url}">
+                <strong>${item.meta?.title || item.url}</strong>
+                <small>${item.excerpt || ''}</small>
+              </a>`
+              )
+              .join('');
+            return;
+          }
+
+          if (Array.isArray(fallbackIndex)) {
+            const terms = q.toLowerCase().split(/\s+/);
+            const hits = fallbackIndex
+              .filter((item) => {
+                const hay = `${item.title} ${item.meta} ${item.abstract}`.toLowerCase();
+                return terms.every((t) => hay.includes(t));
+              })
+              .slice(0, 16);
+
+            if (!hits.length) {
+              resultsBox.innerHTML =
+                '<p style="font-family:var(--mono);font-size:11.5px;color:var(--muted);">No matching entries in corpus.</p>';
+              return;
+            }
+            resultsBox.innerHTML = hits
+              .map(
+                (h) => `
+              <a class="search-hit" href="${h.url}">
+                <strong>${h.isDraft ? '[LOCAL DRAFT] ' : ''}${h.title}</strong>
+                <small>${h.meta} — ${h.abstract.slice(0, 145)}…</small>
+              </a>`
+              )
+              .join('');
+          }
+        });
+      })();
+    </script> </body> </html>

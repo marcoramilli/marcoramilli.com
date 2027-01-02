@@ -1,0 +1,219 @@
+<!DOCTYPE html><html lang="en"> <head><!-- Google tag (gtag.js) — Permanent Analytics Tag --><script async src="https://www.googletagmanager.com/gtag/js?id=G-R4V3Z8C24E"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-R4V3Z8C24E');
+    </script><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>APT34: webmask project — Marco Ramilli, Ph.D.</title><link rel="icon" type="image/svg+xml" href="/favicon.svg"><meta name="description" content="Today I'd like to share a quick analysis on the webmask project standing behind the DNS attacks implemented by APT34. Thanks to the leaked source code is now possible to check APT34 implementations and techniques. Context: Since at least 2014, an Iranian threat…"><meta name="author" content="Marco Ramilli, Ph.D."><link rel="canonical" href="https://marcoramilli.com/essays/apt34-webmask-project"><meta property="og:site_name" content="Marco Ramilli — The Living Codex"><meta property="og:type" content="article"><meta property="og:title" content="APT34: webmask project — Marco Ramilli, Ph.D."><meta property="og:description" content="Today I'd like to share a quick analysis on the webmask project standing behind the DNS attacks implemented by APT34. Thanks to the leaked source code is now possible to check APT34 implementations and techniques. Context: Since at least 2014, an Iranian threat…"><meta property="og:url" content="https://marcoramilli.com/essays/apt34-webmask-project"><meta property="og:image" content="https://marcoramilli.com/wp-content/uploads/2024/03/Screen-Shot-2019-04-22-at-08.54.46.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:creator" content="@Marco_Ramilli"><meta name="twitter:title" content="APT34: webmask project — Marco Ramilli, Ph.D."><meta name="twitter:description" content="Today I'd like to share a quick analysis on the webmask project standing behind the DNS attacks implemented by APT34. Thanks to the leaked source code is now possible to check APT34 implementations and techniques. Context: Since at least 2014, an Iranian threat…"><link rel="alternate" type="application/rss+xml" title="Marco Ramilli — Essays & Monographs" href="/rss.xml"><link rel="alternate" type="text/plain" title="Marco Ramilli — LLM Citation Index" href="/llms.txt"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","@id":"https://marcoramilli.com/#person","name":"Marco Ramilli","honorificSuffix":"Ph.D.","url":"https://marcoramilli.com","jobTitle":"Founder & Deepfake Forensics / Cybersecurity Researcher","worksFor":{"@type":"Organization","name":"identifAI","url":"https://identifai.net"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"University of Bologna"},{"@type":"CollegeOrUniversity","name":"University of California, Davis"}],"knowsAbout":["Face Swapping Forensics","Deepfake Detection","AI-Generated Image Fraud","De-Generative AI","Digital Content Provenance","Malware Reverse Engineering","Cyber Threat Intelligence"],"sameAs":["https://scholar.google.com/citations?user=ZXGBsdgAAAAJ&hl=en","https://dblp.org/pid/09/2177","https://www.linkedin.com/in/marcoramilli","https://x.com/Marco_Ramilli","https://github.com/marcoramilli","https://www.ted.com/speakers/marco_ramilli","https://identifai.net"]}</script> <meta name="citation_title" content="APT34: webmask project"> <meta name="citation_author" content="Marco Ramilli"> <meta name="citation_author_institution" content="identifAI"> <meta name="citation_publication_date" content="2019/04/23"> <meta name="citation_online_date" content="2019/04/23"> <meta name="citation_fulltext_html_url" content="https://marcoramilli.com/essays/apt34-webmask-project"> <meta name="citation_language" content="en"> <meta property="article:published_time" content="2019-04-23T08:00:00Z"> <meta property="article:author" content="https://marcoramilli.com/#person"> <meta property="article:section" content="Cyber Defense"> <script type="application/ld+json">{"@context":"https://schema.org","@type":["TechArticle","ScholarlyArticle"],"@id":"https://marcoramilli.com/essays/apt34-webmask-project#article","headline":"APT34: webmask project","description":"Today I'd like to share a quick analysis on the webmask project standing behind the DNS attacks implemented by APT34. Thanks to the leaked source code is now possible to check APT34 implementations and techniques. Context: Since at least 2014, an Iranian threat…","url":"https://marcoramilli.com/essays/apt34-webmask-project","mainEntityOfPage":"https://marcoramilli.com/essays/apt34-webmask-project","datePublished":"2019-04-23","dateModified":"2019-04-23","inLanguage":"en","wordCount":1405,"image":"https://marcoramilli.com/wp-content/uploads/2024/03/Screen-Shot-2019-04-22-at-08.54.46.png","articleSection":"Cyber Defense","keywords":"Cyber Defense, Marco Ramilli, identifAI, Cybersecurity, AI Forensics","author":{"@type":"Person","@id":"https://marcoramilli.com/#person","name":"Marco Ramilli","honorificSuffix":"Ph.D.","url":"https://marcoramilli.com"},"publisher":{"@type":"Person","@id":"https://marcoramilli.com/#person","name":"Marco Ramilli"}}</script> <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous"><link rel="stylesheet" href="/_astro/about.BEdoWkG7.css"></head> <body> <div class="wrap"> <header class="codex-top"> <div class="codex-brand"> <a href="/" class="brand-lockup"> <span class="brand-spark" aria-hidden="true">✦</span> <span class="brand-title">MARCO RAMILLI</span> </a> <span class="brand-sub">Ph.D. · Entrepreneur, Essays &amp; Research</span> </div> <nav class="codex-nav" aria-label="Primary"> <a href="/essays" class="nav-pill active">Essays</a> <a href="/notes" class="nav-pill ">Notes</a> <a href="/talks" class="nav-pill ">Talks</a> <a href="/papers" class="nav-pill ">Papers</a> <a href="/ventures" class="nav-pill ">Ventures</a> <a href="/mentions" class="nav-pill ">Mentions</a> <a href="/about" class="nav-pill ">About</a> <button type="button" class="search-trigger" id="open-search-btn" title="Search Codex (⌘K)">
+Search ⌘K
+</button> </nav> </header> <div class="sub-ledger"> <span>
+CORPUS: 766 ARTICLES (2007–2026) ·  <a href="/notes">3 TECHNICAL NOTES</a> · <a href="/talks">62 TALKS &amp; MEDIA</a> ·  37 ACADEMIC PAPERS · 361,400 WORDS ·  <a href="/mentions">1,067 PRESS CITATIONS</a>   </span> <span>
+SYNDICATION: <a href="/rss.xml">RSS</a> ·  <a href="https://www.linkedin.com/in/marcoramilli" target="_blank" rel="noopener">
+LINKEDIN (<span id="top-li-followers">20.1K</span>)
+</a> 
+·  <a href="https://x.com/Marco_Ramilli" target="_blank" rel="noopener">
+X (<span id="top-x-followers">4.43K</span>)
+</a> </span> </div> <div class="codex-grid"> <aside class="dir-col" data-pagefind-ignore> <figure class="portrait-plate"> <a href="/"> <img src="/assets/frontispiece.jpg" alt="Marco Ramilli Portrait"> </a> <figcaption class="plate-caption"> <strong>FIG. 01 · M. RAMILLI</strong> <span>CESENA · LONDON</span> </figcaption> </figure> <div class="dir-heading">I. Built &amp; Backed</div> <ul class="dir-list"> <li><a href="/ventures#identifai">identifAI</a><span>2024–</span></li> <li><a href="/ventures#digwise">Digwise Capital</a><span>VC</span></li> <li><a href="/ventures#palantir">Palantir Tech.</a><span>PLTR</span></li> <li><a href="/ventures#yoroi">Yoroi (→ Tinexta)</a><span>2015–24</span></li> <li><a href="/ventures#simplenetworks">SimpleNetworks</a><span>2009–26</span></li> </ul> <div class="dir-heading">II. Open &amp; Empirical</div> <ul class="dir-list"> <li><a href="/papers/quantifying-the-ai-technical-debt">SynthScan Data</a><span>Open</span></li> <li> <a href="/slopcodemonitor" style>
+SlopCodeMonitor
+</a> <span>Live</span> </li> <li> <a href="/vc-telemetry" style>
+VC Telemetry
+</a> <span>Live</span> </li> </ul> <div class="dir-heading"> <a href="/books" style="color: inherit;">
+III. Published Books
+</a> </div> <ul class="dir-list" style> <li> <a href="/books#security-testing-methodology" style>
+Security Testing
+</a> <span>2012</span> </li> <li> <a href="/books#electronic-voting-systems" style>
+Electronic Voting
+</a> <span>2010</span> </li> </ul>  <div class="dir-heading">IV. Codex Taxonomy</div> <ul class="dir-list" style="margin-bottom: 0;"> <li> <a href="/essays?cat=ai-provenance">AI &amp; Provenance</a> <span>41</span> </li><li> <a href="/essays?cat=cyber-defense">Cyber Defense</a> <span>476</span> </li><li> <a href="/essays?cat=malware-apt">Malware &amp; APTs</a> <span>226</span> </li><li> <a href="/essays?cat=philosophy">Philosophy &amp; Ethics</a> <span>18</span> </li><li> <a href="/essays?cat=venture">Venture &amp; Company Building</a> <span>8</span> </li> <li> <a href="/notes">Technical Notes</a> <span>3</span> </li> <li> <a href="/talks">Talks &amp; Media</a> <span>62</span> </li> <li> <a href="/papers">Academic Papers</a> <span>37</span> </li> <li> <a href="/books">Published Books</a> <span>2</span> </li> <li> <a href="/mentions">Press &amp; Mentions</a> <span>1067</span> </li> <li> <a href="/essays">Full Chronology</a> <span>766</span> </li>  </ul>  </aside> <main data-pagefind-body>   <article> <header style="border-bottom: 1px solid var(--rule); padding-bottom: 22px; margin-bottom: 28px;"> <div class="mono-meta">  <span>2019-04-23</span> <span>· CYBER DEFENSE</span>  <span>· 1,405 WORDS (7 MIN READ)</span> </div> <h1 style="font-size: 34px; font-weight: 600; line-height: 1.18; margin-bottom: 10px;"> APT34: webmask project </h1>  </header>  <div class="prose"><p>Today I&#39;d like to share a quick analysis on the <code>webmask</code> project standing behind the DNS attacks implemented by APT34. Thanks to the <a href="https://github.com/marcoramilli/APT34">leaked source code</a> is now possible to check APT34 implementations and techniques.</p>
+<p><strong>Context:</strong></p>
+<p>Since at least 2014, an Iranian threat group tracked by FireEye as <a href="https://www.fireeye.com/blog/threat-research/2017/12/targeted-attack-in-middle-east-by-apt34.html">APT34</a> has conducted reconnaissance aligned with the strategic interests of Iran. The group conducts operations primarily in the Middle East, targeting financial, government, energy, chemical, telecommunications and other industries. Repeated targeting of Middle Eastern financial, energy and government organisations leads FireEye to assess that those sectors are a primary concern of APT34. The use of infrastructure tied to Iranian operations, timing and alignment with the national interests of Iran also lead FireEye to assess that APT34 acts on behalf of the Iranian government. (Source: <a href="https://github.com/MISP/misp-galaxy/blob/master/clusters/threat-actor.json">MISP Project</a>).</p>
+<p>On April 19 2019 researchers at Chronicle, a security company owned by Google’s parent company, Alphabet, have examined the leaked tools, exfiltrated the past week on a Telegram channel, and confirmed that they are indeed the same ones used by the OilRig attackers. <a href="https://attack.mitre.org/groups/G0049/">OilRig</a> has been connected to a number of intrusions at companies and government agencies across the Middle East and Asia, including technology firms, telecom companies, and even gaming companies. Whoever is leaking the toolset also has been dumping information about the victims OilRig has targeted, as well as data identifying some of the servers the group uses in its attacks.</p>
+<p>According to <a href="https://duo.com/decipher/someone-is-leaking-an-iranian-hacking-group-s-arsenal">Duo,</a>“<strong>OilRig delivered Trojans that use DNS tunneling for command and control in attacks since at least May 2016. Since May 2016, the threat group has introduced new tools using different tunneling protocols to their tool set</strong>” Robert Falcone of Palo Alto Networks’ Unit 42 research team wrote in an <a href="https://unit42.paloaltonetworks.com/dns-tunneling-in-the-wild-overview-of-oilrigs-dns-tunneling/">analysis of the group’s activities</a>.</p>
+<blockquote>
+<p>“Regardless of the tool, all of the DNS tunneling protocols use DNS queries to resolve specially crafted subdomains to transmit data to the C2 and the answers to these queries to receive data from the C2.”</p>
+</blockquote>
+<p><strong>Leaked Source code</strong></p>
+<p>The initial <a href="https://github.com/marcoramilli/APT34">leaked source code</a> sees three main folders: <code>webmask</code>, <code>poisonfrog</code> and <code>Webshells_and_Panel</code>. While <code>webmask</code> and <code>poisonfrog</code> seems to be single projects, the folder <code>Webshells_and_Panel</code> looks like wrapping more projects into a single bucket.  But, for today, let&#39;s focus on <code>webmask</code>.</p>
+<p><strong>WEBMask Focus</strong></p>
+<p>The <code>webmask</code> project, in my personal opinion, is an APT34 distinction since implementing their DNS attack core. APT34 is well-known to widely use DNS Hijacking in order to redirect victims to attackers websites. So let&#39;s see what they&#39;ve implemented so far on this direction.</p>
+<p>The <code>webmask</code> project comes with both: a guide (<code>guide.txt</code>) and an installation script (<code>install.sh</code>). From the latter we might appreciate the NodeJS installed version which happens to be 6.X. This version was released on 2016-04-26 for the first time. Nowadays is still on development track as the name of &quot;Boron&quot;. According to the NodeJS historic versioning that project could not be dated before April 2016 since Nodejs_6.x was not existing before that date. The guide.txt file suggests two solutions (this is the used term) both of them base their &#39;core engine&#39; on a developed DNS server, used as authoritative name servers  to respond crafted &#39;A&#39; records to specific requests. The attackers suggest to use solution2 (they write &quot;use this&quot; directly on configuration file), the one who implements DNS server in NodeJS language. On the other side the Solution1 uses python as DNS server. The following image shows the suggested Solution.</p>
+<p><img loading="lazy" decoding="async" onerror="this.style.display='none'" src="https://marcoramilli.com/wp-content/uploads/2024/03/Screen-Shot-2019-04-22-at-08.54.46.png" alt="">
+<em>APT34: WebMask Project Suggested Solution</em></p>
+<p>Some domain names and some IPs are used as configuration example. Personally I always find interesting to see the attacker suggested examples, since they lets a marked flavour of her. That time the attacker used some target artefacts (IP and DNS) belonging to &#39;Arab Emirates&#39; net space while she used as a responsive artefact (the one used to attack) an IP address belonging to a <a href="https://www.novinvps.com/">NovinVPS</a> service.</p>
+<p>The guide follows on describing the setup of ICAP proxy server, used to proxy the victims to the real destination but trapping the entire connections. The attacker suggests Squid3 and guides the operator to install and to configure it. She uses as ICAP handler a simple python script placed into <code>icap/icap.py</code> folder. This script has been developed in order to log and to modify the ICAP/connection flow coming from squid3 proxy. Then a well-known <a href="https://www.haproxy.org/">Haproxy</a> is used as High Availability service for assuring connections and finally certbot (Let&#39;s Encrypt) is used to give valid certificate to squid3 (but it&#39;s not a mandatory neither a suggested step).</p>
+<p><strong>DNS Server scripts</strong></p>
+<p>In the folder <code>dns-redir</code> 3 files are placed. A configuration file called <code>config.json</code> is used by <code>dnsd.py</code>. The python script implements a class named <code>MyUDPHandler</code> which is given to the native <code>SocketServer.UDPServer</code> and used as UDP handler. The script overrides only DNS <code>A</code> records if included into  the <code>overrides</code> object (variable at the beginning of source code). In other words if the DNS request is an <code>A</code> record and if the requested name belongs to specific domain name, the script responds with the attacker IP address. The following image shows the main 3 steps of the override chain.</p>
+<p><img loading="lazy" decoding="async" onerror="this.style.display='none'" src="https://marcoramilli.com/wp-content/uploads/2024/03/Screen-Shot-2019-04-22-at-10.05.49.png" alt="">
+<em>DNSD.py: Three steps DNS overriding chain</em></p>
+<p>According to the guide.txt the suggested solution wont be the dnsd.py, but the attacker would prefer the dnsd.js script. This script appears not externally configurable (it does not import config.json) so if you want to configure it you need to manually edit the script source code. The source is written in an classic style ECMAScript without any fancy or new operators/features introduced in ECMAScript6 and ECMAScript7. The dnsd.js performs the same tasks performed by dnsd.py without any specific change.</p>
+<p><strong>ICAP script</strong></p>
+<p>In the <code>icap</code> folder a python script called <code>icap.py</code> is placed. This script handles ICAP flows coming from squid3, extracts desired informations and injects tracking pixels. The python script implements a <code>ThreadingSimpleServer</code>  as an implementation of <code>SocketServer.ThreadingMixIn</code> which is a native framework for multi-threading Network servers. <code>SocketServer.ThreadingMixIn</code> needs a local address and local port to be spawned and a <code>BaseICAPRequestHandler</code> class as second parameter in order to handle ICAP flows. The attacker specialised that class by referring to the general  <code>ICAPHandler</code>. Aims of the script is to log into separated files the following information: credentials, cookies, injected files and headers. It silently injects a tracking pixel into communications by adding the following javascript to HTML body.</p>
+<pre><code>script = &#39;;$(document).ready(function(){$(&#39;&lt;img src=&quot;file://[ip]/resource/logo.jpg&quot;&gt;&lt;img src=&quot;https://WPAD/avatar.jpg&quot;&gt;&#39;);});&#39;
+</code></pre>
+<p>If the parsed request is a HTTP POST the <code>ICAPHandler</code> tries to extract credentials through special function called: <code>extract_login_password</code>. The following image shows the process flow of the credential extraction.</p>
+<p><img loading="lazy" decoding="async" onerror="this.style.display='none'" src="https://marcoramilli.com/wp-content/uploads/2024/03/Screen-Shot-2019-04-22-at-10.37.05.png" alt="">
+<em>ICAP.py: Credential Extraction Process</em></p>
+<p>It would be interesting, at least in my point of view, to check the used patterns as login detection. For example the parsing function looks for the following &quot;form names&quot;:</p>
+<pre><code>logins = [&#39;login&#39;, &#39;log-in&#39;, &#39;log_in&#39;, &#39;signin&#39;, &#39;sign-in&#39;, &#39;logon&#39;, &#39;log-on&#39;]
+</code></pre>
+<p>It also looks for the following user field names:</p>
+<pre><code>userfields = [&#39;log&#39;,&#39;login&#39;, &#39;wpname&#39;, &#39;ahd_username&#39;, &#39;unickname&#39;, &#39;nickname&#39;, &#39;user&#39;, &#39;user_name&#39;,&#39;alias&#39;, &#39;pseudo&#39;, &#39;email&#39;, &#39;username&#39;, &#39;_username&#39;, &#39;userid&#39;, &#39;form_loginname&#39;, &#39;loginname&#39;,
+ &#39;login_id&#39;, &#39;loginid&#39;, &#39;session_key&#39;, &#39;sessionkey&#39;, &#39;pop_login&#39;, &#39;uid&#39;, &#39;id&#39;, &#39;user_id&#39;, &#39;screename&#39;, &#39;uname&#39;, &#39;ulogin&#39;, &#39;acctname&#39;, &#39;account&#39;, &#39;member&#39;, &#39;mailaddress&#39;, &#39;membername&#39;, &#39;login_username&#39;, &#39;login_email&#39;, &#39;loginusername&#39;, &#39;loginemail&#39;, &#39;uin&#39;, &#39;sign-in&#39;, &#39;usuario&#39;]
+</code></pre>
+<p>and finally it also looks for the following password fields names:</p>
+<pre><code>passfields = [&#39;ahd_password&#39;, &#39;pass&#39;, &#39;password&#39;, &#39;_password&#39;, &#39;passwd&#39;, &#39;session_password&#39;, &#39;sessionpassword&#39;, &#39;login_password&#39;, &#39;loginpassword&#39;, &#39;form_pw&#39;, &#39;pw&#39;, &#39;userpassword&#39;, &#39;pwd&#39;, &#39;upassword&#39;, &#39;login_password&#39;,&#39;passwort&#39;, &#39;passwrd&#39;, &#39;wppassword&#39;, &#39;upasswd&#39;,&#39;senha&#39;,&#39;contrasena&#39;, &#39;secret&#39;]
+</code></pre>
+<p>Interesting to see specific string patterns such as (but not limited to): form_pw, ahd_password, upassword, senha, contrasena, which are quite indicative to victim scenarios. For example strings such as: <code>senha</code>, <code>contrasena</code>,<code>usuario</code>, and so on seems to be related to&quot;Spanish&quot; / &quot;Portuguese&quot; words. So if it&#39;s true (and google translate agrees with me)  it looks like APT34 are  proxying some connections that might have those username and password fields, which might refer to &quot;Spanish&quot;/&quot;Portuguese&quot; targets. But this is only a Hypothesis.</p>
+<p>The <code>icap.py</code> is able to intercept basic authentication headers, cookies and general headers as well, implementing similar functions able to extract interesting information and eventually to modify them if needed. I wont describe every single functions but one of the most interesting function that is worth of being showed is the <code>inject_RESPMOD</code> which injects a tracking image into the ICAP flow. The following image shows the attacker&#39;s implementation of the <code>Injection_RESPMOD</code> function.</p>
+<p><img loading="lazy" decoding="async" onerror="this.style.display='none'" src="https://marcoramilli.com/wp-content/uploads/2024/03/Screen-Shot-2019-04-22-at-10.57.54.png" alt="">
+<em>ICAP.py: script injection function</em></p>
+<p>The injected script is added to the HTML body and eventually is GZipped and shipped back. In such a way the attacker tracks who is landing to the target domain.</p>
+<p><strong>Interesting points</strong></p>
+<ul>
+<li>WebMask is &gt;= April 2016 (From Installed Dependencies)</li>
+<li>APT34 might target &#39;Arab Emirate&#39; (From examples into config files)</li>
+<li>APT34 might target Spanish/Portuguese (From code into the <code>extract_login_password</code> function )</li>
+<li>APT34 might use NovinVPS (From examples into config files)</li>
+<li>APT34 needs credentials for change Authoritative DNS (From guide.txt)</li>
+</ul>
+</div> <footer id="citation" style="margin-top: 44px; padding-top: 22px; border-top: 1px solid var(--rule);"> <div class="abstract-label">§ Citation &amp; Archival Provenance</div> <div class="bibtex-box">@misc{ramilli2019apt34,
+  title = {APT34: webmask project},
+  author = {Marco Ramilli},
+  year = {2019},
+  howpublished = {\url{https://marcoramilli.com/essays/apt34-webmask-project}},
+  note = {The Living Codex — marcoramilli.com}
+}</div> <div style="margin-top: 14px; font-family: var(--mono); font-size: 11.5px;"> <a href="/essays">← Back to Essays &amp; Monographs</a> </div> </footer> </article>   </main> <aside class="margin-col" data-pagefind-ignore> <div class="sidenote"> <span class="sidenote-num">§ PROVENANCE</span>
+Authored by <strong>Marco Ramilli, Ph.D.</strong><br>
+Classification: Historical Field Note<br>
+Canonical URI: <code>/essays/apt34-webmask-project</code> </div>  </aside> </div> <footer class="codex-footer" data-pagefind-ignore> <div class="footer-colophon-left"> <a href="/" class="footer-colophon-seal" title="Marco Ramilli — MR Ex-Libris Colophon" aria-label="Marco Ramilli Home"> <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 135 143" width="15" height="15" aria-hidden="true"> <path d="M63.8869 21.4264C67.1083 14.3751 70.3248 7.32377 73.5462 0.272461C82.6621 0.380115 91.778 0.487768 100.899 0.600315C117.818 8.24372 129.108 24.6854 130.097 43.1235C131.057 61.0723 122.107 78.2088 106.793 87.7899C115.938 105.954 125.079 124.113 134.224 142.277H109.476C101.589 125.063 93.702 107.853 85.815 90.6379H60.8516L72.3566 68.29L95.8023 68.0747C105.466 64.4536 111.88 55.2981 111.865 45.2912C111.846 34.3301 104.115 24.5092 93.09 21.7494C83.3573 21.6417 73.6246 21.534 63.8918 21.4215L63.8869 21.4264Z" fill="currentColor"></path> <path d="M19.3586 141.849H0.460938V0.272461H19.3586C29.5784 20.9861 39.8029 41.6998 50.0227 62.4134C47.4593 69.7819 44.896 77.1456 42.3326 84.5141C34.6425 70.0998 26.9523 55.6855 19.2574 41.2711C19.2911 74.7954 19.3249 108.32 19.3586 141.849Z" fill="currentColor"></path> </svg> </a> <span class="footer-colophon-divider" aria-hidden="true"></span> <div> <span>© 2007–2027 MARCO RAMILLI, PH.D. · EDITION 7A (THE LIVING CODEX)</span> <span style="margin-left: 10px;">
+· <a href="/rss.xml">RSS 2.0</a> </span> </div> </div> <div class="footer-socials" aria-label="Verified Social Channels & Live Audience"> <a href="https://x.com/Marco_Ramilli" target="_blank" rel="noopener noreferrer" class="social-pill" id="footer-x-link" title="Follow Marco Ramilli on X"> <span>𝕏 @Marco_Ramilli</span> <span class="follower-count" id="footer-x-followers">4.43K FOLLOWERS</span> </a> <a href="https://www.linkedin.com/in/marcoramilli" target="_blank" rel="noopener noreferrer" class="social-pill" id="footer-li-link" title="Connect with Marco Ramilli on LinkedIn"> <span>IN /in/marcoramilli</span> <span class="follower-count" id="footer-li-followers">20.1K FOLLOWERS</span> </a> </div> </footer> </div> <!-- Cmd+K Instant Codex Search Modal (Pagefind + Live Dev Fallback) --> <div class="search-backdrop" id="search-backdrop" aria-hidden="true" data-pagefind-ignore> <div class="search-modal" role="dialog" aria-modal="true" aria-label="Search The Living Codex"> <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;"> <span class="abstract-label" style="margin-bottom:0;">§ Search Across 803 Essays &amp; Papers</span> <button type="button" id="close-search-btn" style="background:none;border:none;font-family:var(--mono);font-size:11px;cursor:pointer;color:var(--muted);">
+[ESC]
+</button> </div> <input type="search" id="codex-search-input" class="search-input" placeholder="Search titles, malware, ROP, HTTPS, provenance, philosophy…" autocomplete="off"> <div id="codex-search-results"> <p style="font-family:var(--mono);font-size:11.5px;color:var(--muted);">
+Type at least 2 characters to search 18+ years of writing and academic publications.
+</p> </div> </div> </div> <script>
+      (() => {
+        // Auto-refresh live X & LinkedIn follower counters from /data/socials.json
+        fetch('/data/socials.json', { cache: 'no-cache' })
+          .then((r) => (r.ok ? r.json() : null))
+          .then((d) => {
+            if (!d) return;
+            const xEl = document.getElementById('footer-x-followers');
+            const liEl = document.getElementById('footer-li-followers');
+            const topX = document.getElementById('top-x-followers');
+            const topLi = document.getElementById('top-li-followers');
+            if (xEl && d.x_followers) xEl.textContent = `${d.x_followers} FOLLOWERS`;
+            if (liEl && d.linkedin_followers) liEl.textContent = `${d.linkedin_followers} FOLLOWERS`;
+            if (topX && d.x_followers) topX.textContent = d.x_followers;
+            if (topLi && d.linkedin_followers) topLi.textContent = d.linkedin_followers;
+          })
+          .catch(() => {});
+
+        const backdrop = document.getElementById('search-backdrop');
+        const openBtn = document.getElementById('open-search-btn');
+        const closeBtn = document.getElementById('close-search-btn');
+        const input = document.getElementById('codex-search-input');
+        const resultsBox = document.getElementById('codex-search-results');
+
+        let pagefind = null;
+        let fallbackIndex = null;
+        let searchInitialized = false;
+
+        async function initSearchEngine() {
+          if (searchInitialized) return;
+          searchInitialized = true;
+          try {
+            const pfPath = '/pagefind/pagefind.js';
+            pagefind = await import(/* @vite-ignore */ pfPath);
+            await pagefind.init();
+          } catch {
+            try {
+              const res = await fetch('/api/search-index.json');
+              if (res.ok) fallbackIndex = await res.json();
+            } catch {
+              fallbackIndex = [];
+            }
+          }
+        }
+
+        function openModal() {
+          backdrop.classList.add('open');
+          backdrop.setAttribute('aria-hidden', 'false');
+          initSearchEngine();
+          setTimeout(() => input && input.focus(), 20);
+        }
+
+        function closeModal() {
+          backdrop.classList.remove('open');
+          backdrop.setAttribute('aria-hidden', 'true');
+        }
+
+        openBtn?.addEventListener('click', openModal);
+        closeBtn?.addEventListener('click', closeModal);
+        backdrop?.addEventListener('click', (e) => {
+          if (e.target === backdrop) closeModal();
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+            e.preventDefault();
+            if (backdrop.classList.contains('open')) closeModal();
+            else openModal();
+          } else if (e.key === 'Escape' && backdrop.classList.contains('open')) {
+            closeModal();
+          }
+        });
+
+        input?.addEventListener('input', async () => {
+          const q = input.value.trim();
+          if (q.length < 2) {
+            resultsBox.innerHTML =
+              '<p style="font-family:var(--mono);font-size:11.5px;color:var(--muted);">Type at least 2 characters to search.</p>';
+            return;
+          }
+          await initSearchEngine();
+
+          if (pagefind) {
+            const search = await pagefind.search(q);
+            const top = await Promise.all(search.results.slice(0, 14).map((r) => r.data()));
+            if (!top.length) {
+              resultsBox.innerHTML =
+                '<p style="font-family:var(--mono);font-size:11.5px;color:var(--muted);">No matching entries in corpus.</p>';
+              return;
+            }
+            resultsBox.innerHTML = top
+              .map(
+                (item) => `
+              <a class="search-hit" href="${item.url}">
+                <strong>${item.meta?.title || item.url}</strong>
+                <small>${item.excerpt || ''}</small>
+              </a>`
+              )
+              .join('');
+            return;
+          }
+
+          if (Array.isArray(fallbackIndex)) {
+            const terms = q.toLowerCase().split(/\s+/);
+            const hits = fallbackIndex
+              .filter((item) => {
+                const hay = `${item.title} ${item.meta} ${item.abstract}`.toLowerCase();
+                return terms.every((t) => hay.includes(t));
+              })
+              .slice(0, 16);
+
+            if (!hits.length) {
+              resultsBox.innerHTML =
+                '<p style="font-family:var(--mono);font-size:11.5px;color:var(--muted);">No matching entries in corpus.</p>';
+              return;
+            }
+            resultsBox.innerHTML = hits
+              .map(
+                (h) => `
+              <a class="search-hit" href="${h.url}">
+                <strong>${h.isDraft ? '[LOCAL DRAFT] ' : ''}${h.title}</strong>
+                <small>${h.meta} — ${h.abstract.slice(0, 145)}…</small>
+              </a>`
+              )
+              .join('');
+          }
+        });
+      })();
+    </script> </body> </html>

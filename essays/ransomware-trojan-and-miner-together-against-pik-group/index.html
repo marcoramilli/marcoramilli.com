@@ -1,0 +1,1132 @@
+<!DOCTYPE html><html lang="en"> <head><!-- Google tag (gtag.js) — Permanent Analytics Tag --><script async src="https://www.googletagmanager.com/gtag/js?id=G-R4V3Z8C24E"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-R4V3Z8C24E');
+    </script><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Ransomware, Trojan and Miner together against &quot;PIK-Group&quot; — Marco Ramilli, Ph.D.</title><link rel="icon" type="image/svg+xml" href="/favicon.svg"><meta name="description" content="When an unknown sender suggests me to click on a super wired url, dropping a ZIP file straight in my box, by saying it's getting the next targeted attack on a huge company, well I kinda looking forward to it ! So I clicked on the link (see IOC section) and I've…"><meta name="author" content="Marco Ramilli, Ph.D."><link rel="canonical" href="https://marcoramilli.com/essays/ransomware-trojan-and-miner-together-against-pik-group"><meta property="og:site_name" content="Marco Ramilli — The Living Codex"><meta property="og:type" content="article"><meta property="og:title" content="Ransomware, Trojan and Miner together against &#34;PIK-Group&#34; — Marco Ramilli, Ph.D."><meta property="og:description" content="When an unknown sender suggests me to click on a super wired url, dropping a ZIP file straight in my box, by saying it's getting the next targeted attack on a huge company, well I kinda looking forward to it ! So I clicked on the link (see IOC section) and I've…"><meta property="og:url" content="https://marcoramilli.com/essays/ransomware-trojan-and-miner-together-against-pik-group"><meta property="og:image" content="https://marcoramilli.com/wp-content/uploads/2024/03/Screen-Shot-2019-02-27-at-14.52.58-1.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:creator" content="@Marco_Ramilli"><meta name="twitter:title" content="Ransomware, Trojan and Miner together against &#34;PIK-Group&#34; — Marco Ramilli, Ph.D."><meta name="twitter:description" content="When an unknown sender suggests me to click on a super wired url, dropping a ZIP file straight in my box, by saying it's getting the next targeted attack on a huge company, well I kinda looking forward to it ! So I clicked on the link (see IOC section) and I've…"><link rel="alternate" type="application/rss+xml" title="Marco Ramilli — Essays & Monographs" href="/rss.xml"><link rel="alternate" type="text/plain" title="Marco Ramilli — LLM Citation Index" href="/llms.txt"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","@id":"https://marcoramilli.com/#person","name":"Marco Ramilli","honorificSuffix":"Ph.D.","url":"https://marcoramilli.com","jobTitle":"Founder & Deepfake Forensics / Cybersecurity Researcher","worksFor":{"@type":"Organization","name":"identifAI","url":"https://identifai.net"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"University of Bologna"},{"@type":"CollegeOrUniversity","name":"University of California, Davis"}],"knowsAbout":["Face Swapping Forensics","Deepfake Detection","AI-Generated Image Fraud","De-Generative AI","Digital Content Provenance","Malware Reverse Engineering","Cyber Threat Intelligence"],"sameAs":["https://scholar.google.com/citations?user=ZXGBsdgAAAAJ&hl=en","https://dblp.org/pid/09/2177","https://www.linkedin.com/in/marcoramilli","https://x.com/Marco_Ramilli","https://github.com/marcoramilli","https://www.ted.com/speakers/marco_ramilli","https://identifai.net"]}</script> <meta name="citation_title" content="Ransomware, Trojan and Miner together against &#34;PIK-Group&#34;"> <meta name="citation_author" content="Marco Ramilli"> <meta name="citation_author_institution" content="identifAI"> <meta name="citation_publication_date" content="2019/02/28"> <meta name="citation_online_date" content="2019/02/28"> <meta name="citation_fulltext_html_url" content="https://marcoramilli.com/essays/ransomware-trojan-and-miner-together-against-pik-group"> <meta name="citation_language" content="en"> <meta property="article:published_time" content="2019-02-28T08:00:00Z"> <meta property="article:author" content="https://marcoramilli.com/#person"> <meta property="article:section" content="Malware &#38; APTs"> <script type="application/ld+json">{"@context":"https://schema.org","@type":["TechArticle","ScholarlyArticle"],"@id":"https://marcoramilli.com/essays/ransomware-trojan-and-miner-together-against-pik-group#article","headline":"Ransomware, Trojan and Miner together against \"PIK-Group\"","description":"When an unknown sender suggests me to click on a super wired url, dropping a ZIP file straight in my box, by saying it's getting the next targeted attack on a huge company, well I kinda looking forward to it ! So I clicked on the link (see IOC section) and I've…","url":"https://marcoramilli.com/essays/ransomware-trojan-and-miner-together-against-pik-group","mainEntityOfPage":"https://marcoramilli.com/essays/ransomware-trojan-and-miner-together-against-pik-group","datePublished":"2019-02-28","dateModified":"2019-02-28","inLanguage":"en","wordCount":2296,"image":"https://marcoramilli.com/wp-content/uploads/2024/03/Screen-Shot-2019-02-27-at-14.52.58-1.png","articleSection":"Malware & APTs","keywords":"Malware & APTs, Marco Ramilli, identifAI, Cybersecurity, AI Forensics","author":{"@type":"Person","@id":"https://marcoramilli.com/#person","name":"Marco Ramilli","honorificSuffix":"Ph.D.","url":"https://marcoramilli.com"},"publisher":{"@type":"Person","@id":"https://marcoramilli.com/#person","name":"Marco Ramilli"}}</script> <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous"><link rel="stylesheet" href="/_astro/about.BEdoWkG7.css"></head> <body> <div class="wrap"> <header class="codex-top"> <div class="codex-brand"> <a href="/" class="brand-lockup"> <span class="brand-spark" aria-hidden="true">✦</span> <span class="brand-title">MARCO RAMILLI</span> </a> <span class="brand-sub">Ph.D. · Entrepreneur, Essays &amp; Research</span> </div> <nav class="codex-nav" aria-label="Primary"> <a href="/essays" class="nav-pill active">Essays</a> <a href="/notes" class="nav-pill ">Notes</a> <a href="/talks" class="nav-pill ">Talks</a> <a href="/papers" class="nav-pill ">Papers</a> <a href="/ventures" class="nav-pill ">Ventures</a> <a href="/mentions" class="nav-pill ">Mentions</a> <a href="/about" class="nav-pill ">About</a> <button type="button" class="search-trigger" id="open-search-btn" title="Search Codex (⌘K)">
+Search ⌘K
+</button> </nav> </header> <div class="sub-ledger"> <span>
+CORPUS: 766 ARTICLES (2007–2026) ·  <a href="/notes">3 TECHNICAL NOTES</a> · <a href="/talks">62 TALKS &amp; MEDIA</a> ·  37 ACADEMIC PAPERS · 361,400 WORDS ·  <a href="/mentions">1,067 PRESS CITATIONS</a>   </span> <span>
+SYNDICATION: <a href="/rss.xml">RSS</a> ·  <a href="https://www.linkedin.com/in/marcoramilli" target="_blank" rel="noopener">
+LINKEDIN (<span id="top-li-followers">20.1K</span>)
+</a> 
+·  <a href="https://x.com/Marco_Ramilli" target="_blank" rel="noopener">
+X (<span id="top-x-followers">4.43K</span>)
+</a> </span> </div> <div class="codex-grid"> <aside class="dir-col" data-pagefind-ignore> <figure class="portrait-plate"> <a href="/"> <img src="/assets/frontispiece.jpg" alt="Marco Ramilli Portrait"> </a> <figcaption class="plate-caption"> <strong>FIG. 01 · M. RAMILLI</strong> <span>CESENA · LONDON</span> </figcaption> </figure> <div class="dir-heading">I. Built &amp; Backed</div> <ul class="dir-list"> <li><a href="/ventures#identifai">identifAI</a><span>2024–</span></li> <li><a href="/ventures#digwise">Digwise Capital</a><span>VC</span></li> <li><a href="/ventures#palantir">Palantir Tech.</a><span>PLTR</span></li> <li><a href="/ventures#yoroi">Yoroi (→ Tinexta)</a><span>2015–24</span></li> <li><a href="/ventures#simplenetworks">SimpleNetworks</a><span>2009–26</span></li> </ul> <div class="dir-heading">II. Open &amp; Empirical</div> <ul class="dir-list"> <li><a href="/papers/quantifying-the-ai-technical-debt">SynthScan Data</a><span>Open</span></li> <li> <a href="/slopcodemonitor" style>
+SlopCodeMonitor
+</a> <span>Live</span> </li> <li> <a href="/vc-telemetry" style>
+VC Telemetry
+</a> <span>Live</span> </li> </ul> <div class="dir-heading"> <a href="/books" style="color: inherit;">
+III. Published Books
+</a> </div> <ul class="dir-list" style> <li> <a href="/books#security-testing-methodology" style>
+Security Testing
+</a> <span>2012</span> </li> <li> <a href="/books#electronic-voting-systems" style>
+Electronic Voting
+</a> <span>2010</span> </li> </ul>  <div class="dir-heading">IV. Codex Taxonomy</div> <ul class="dir-list" style="margin-bottom: 0;"> <li> <a href="/essays?cat=ai-provenance">AI &amp; Provenance</a> <span>41</span> </li><li> <a href="/essays?cat=cyber-defense">Cyber Defense</a> <span>476</span> </li><li> <a href="/essays?cat=malware-apt">Malware &amp; APTs</a> <span>226</span> </li><li> <a href="/essays?cat=philosophy">Philosophy &amp; Ethics</a> <span>18</span> </li><li> <a href="/essays?cat=venture">Venture &amp; Company Building</a> <span>8</span> </li> <li> <a href="/notes">Technical Notes</a> <span>3</span> </li> <li> <a href="/talks">Talks &amp; Media</a> <span>62</span> </li> <li> <a href="/papers">Academic Papers</a> <span>37</span> </li> <li> <a href="/books">Published Books</a> <span>2</span> </li> <li> <a href="/mentions">Press &amp; Mentions</a> <span>1067</span> </li> <li> <a href="/essays">Full Chronology</a> <span>766</span> </li>  </ul>  </aside> <main data-pagefind-body>   <article> <header style="border-bottom: 1px solid var(--rule); padding-bottom: 22px; margin-bottom: 28px;"> <div class="mono-meta">  <span>2019-02-28</span> <span>· MALWARE &amp; APTS</span>  <span>· 2,296 WORDS (11 MIN READ)</span> </div> <h1 style="font-size: 34px; font-weight: 600; line-height: 1.18; margin-bottom: 10px;"> Ransomware, Trojan and Miner together against &quot;PIK-Group&quot; </h1>  </header> <figure style="border: 1px solid var(--rule); padding: 6px; background: #FFFFFF; margin-bottom: 26px; max-width: 68ch;"> <img src="https://marcoramilli.com/wp-content/uploads/2024/03/Screen-Shot-2019-02-27-at-14.52.58-1.png" alt="Ransomware, Trojan and Miner together against &#34;PIK-Group&#34;" loading="eager" decoding="async" onerror="this.closest('figure').style.display='none'" style="width: 100%; max-height: 410px; object-fit: contain; display: block; background: var(--box);"> </figure> <div class="prose"><p>When an unknown sender suggests me to click on a super wired url, dropping a ZIP file straight in my box, by saying it&#39;s getting the next targeted attack on a huge company, well I kinda looking forward to it ! So I clicked on the link (see IOC section) and I&#39;ve downloaded a &quot;pik.zip&quot; file. The zip file wrapped out an interesting &quot;cyrillic looking&quot; javascript file named: Группа Компаний ПИК подробности заказа, which according to google translate would be: &quot;PIK Group of Companies order details&quot;. It looks like a crafted file for <a href="https://pik-group.com">PIK-Group ,</a>one of the most important real estate companies based in Russia with more then 14k employees ! By analysing such a script it&#39;s clear that it wont be a piece of cake. The script is heavily obfuscated with more techniques. As you might appreciate from Stage0 (following image) there are two main obfuscation streams: the first one is implemented by introducing fake static forks such as:  &quot;if&quot; and &quot;cases&quot; and the second one is implemented by dynamically building function blocks from nested strings which are either dynamically built and separated into multiple concatenation steps.</p>
+<p><img loading="lazy" decoding="async" onerror="this.style.display='none'" src="https://marcoramilli.com/wp-content/uploads/2024/03/Screen-Shot-2019-02-27-at-14.52.58.png" alt="">
+<em>Javascript Stage0</em></p>
+<p>The script eventually drops and executes (Stage0 Execution phase follows) a fake image file (msg.jpg) which actually is an UPX packet windows PE acting as second stage. The second stage  drops and executes three additional modules: a backdoor, a Miner and finally a quite known Ransomware. It actually weird to understand the attacker&#39;s needs, at such point, why so many different actors in an unique attack ?</p>
+<p><img loading="lazy" decoding="async" onerror="this.style.display='none'" src="https://marcoramilli.com/wp-content/uploads/2024/03/Screen-Shot-2019-02-27-at-15.09.11.png" alt="">
+<em>Stage0 Execution</em></p>
+<p>According to <a href="https://www.pcrisk.com/removal-guides/13937-crypted000007-ransomware">pcrisk</a>, the first downloaded module (327B0EF4.exe) looks like a well-known Troldesh Ransomware. This particular ransomware renames files so that they comprise a line of characters and digits and adds the <strong>&quot;.crypted000007&quot;</strong> extension to each. For example, after encryption, the file <strong>&quot;1.jpg&quot;</strong> might have an appearance similar to this example: <strong>&quot;hmv8IGQE5oYCLEd2IS3wZQ==.135DB21A6CE65DAEFE26.crypted000007&quot;</strong>. Furthermore, Crypted000007 creates ten ransom-demand messages (with identical content) called <strong>&quot;README1.txt&quot;</strong>, <strong>&quot;README2.txt&quot;</strong> ... <strong>&quot;README10.txt&quot;</strong> and places them on the desktop. This virus also changes the desktop wallpaper. The following image shows the ransom note that I&#39;ve got during the infection phase.</p>
+<p><img loading="lazy" decoding="async" onerror="this.style.display='none'" src="https://marcoramilli.com/wp-content/uploads/2024/03/Screen-Shot-2019-02-28-at-07.47.52.png" alt="">
+<em>Ransomware Note</em></p>
+<p>The second installed module (37ED0C97.exe) is well-known piece of software as well. It&#39;s a Miner called nheqminer. Nheqminer is a great implementation of equihash mining, mainly used on NiceHas but forked many times and todays is getting used for several spare projects as well. Nheqminer is a specific miner for Zcash value based on common PCs. You might want to checkout more <a href="https://github.com/nicehash/nheqminer">here</a>. Exploring memory snapshots during its execution can be easy to figure out the miner runs over Zcash.Flypool server mining for the following wallet address.</p>
+<p><img loading="lazy" decoding="async" onerror="this.style.display='none'" src="https://marcoramilli.com/wp-content/uploads/2024/03/Screen-Shot-2019-02-27-at-19.39.32.png" alt="">
+<em>Attacker Wallet</em></p>
+<p>According to <a href="https://zcashnetwork.info/address/t1L9iBXyRgaYrQ5JSTSdstopV6pHtZ2Xdep">zcashnetwork</a> the attacker&#39;s wallet received from mining activity <strong>4.89 ZCash</strong> (lsat transaction on February 26th, 2019) so far. This amount suggests that the attacker activity is started (re-started) few days ago or its infected botnet is not so big at that time.</p>
+<p>According to Virustotal the third installed module ( B56CE7B7.exe) is another well-known software called Trojan-Heur and (in)famous during 2017 to perform brute force attack on WordPress based websites.</p>
+<blockquote>
+<p>A typical behaviour for Trojans like HEUR.Trojan.Win32.Generic is one or all of the following:
+Download and install other malware.
+Use your computer for click fraud.
+Record your keystrokes and the sites you visit.
+Send information about your PC, including usernames and browsing history, to a remote malicious hacker.
+Give a remote malicious hacker access to your PC.
+Advertising banners are injected with the web pages that you are visiting.
+Random web page text is turned into hyperlinks.
+Browser popups appear which recommend fake updates or other software</p>
+</blockquote>
+<p>Indeed it behaviour perfectly fits the Malware family behaviour. Once installed on victim PC it starts to brute force many websites looking for weak credentials. Once it finds weak credentials it installs itself into the WordPress website maintaining the original name: &quot;pik.zip&quot;. Thanks to this characteristic it would be possible to enumerate infected website through a combined searches on google engine (please see dropping urls).</p>
+<p><img loading="lazy" decoding="async" onerror="this.style.display='none'" src="https://marcoramilli.com/wp-content/uploads/2024/03/Screen-Shot-2019-02-27-at-20.16.29.png" alt=""></p>
+<p><img loading="lazy" decoding="async" onerror="this.style.display='none'" src="https://marcoramilli.com/wp-content/uploads/2024/03/Screen-Shot-2019-02-27-at-20.21.07.png" alt="">
+<em>BruteForce Module and installation path</em></p>
+<p>The following image shows the main actor connections and their relationships. The analysed implant is quite interesting since rises many questions, for example: Why the attacker pretends to build a targeted attack to PIK-Group (using crafted strings) with refurbished malware ? Why the implant installs a &quot;miner&quot; and a &quot;ransomware&quot; as well ? While it might be understandable the usage of software for harvesting money, why the attacker introduced a brute force Trojan bot ?</p>
+<p><img loading="lazy" decoding="async" onerror="this.style.display='none'" src="https://marcoramilli.com/wp-content/uploads/2024/03/Screen-Shot-2019-02-27-at-19.22.14.png" alt="">
+<em>Main actors map</em></p>
+<p>On my personal point of view it&#39;s a quite weird behaviour goes pretty far from classical state sponsored attacks.  We are facing an actor who apparently wants money (ransomware and miner), but also wants credentials and want to be able to control victim&#39;s box in future. But we are facing again an actor who is using the victim to brute force third party random websites as well. This activity is quite heavy and it &#39;s easy to be detected and to be blocked from security administrators or IT guys, which is clearly, in opposition to mining (which wants to remain stealth as more as possible) and to trojan as well (who wants to propagate itself silently). We might assume a malware building factory who is overselling a small botnet. In any case I don&#39;t think it would be a state sponsored attack against PIK-Group but rather a nice way to maximise profits on a realtive small botnet.</p>
+<p><strong>IOC</strong>:</p>
+<p>Following the dissected IOC. Command and Control IoC refers to Heur Malware family, hashes refer to found evidences files, dropping urls refer to first infection url, in other words where the final victims could drop and execute Stage0. TrojanVictims (Brute-forced websites) refer to the trojan Heur victims. Those victims are not the original victims (the ones got infected by opening the original zip file) but the trojan Heur victims. In other words are the victim of the brute force attack such a module does during its life.</p>
+<p><strong>URL C2</strong>:</p>
+<ul>
+<li>despari[.]informatik[.]uni-erlangen[.]de</li>
+<li>belegost[.]csail[.]mit[.]edu</li>
+<li>95[.]154[.]221[.]3</li>
+<li>morty[.]ultrasrv[.]de</li>
+<li>92[.]117[.]130[.]61</li>
+<li>x5oemza3jjjeb7j3[.]onion</li>
+</ul>
+<p><strong>HASH</strong>:</p>
+<ul>
+<li>c1ee8c13b2c3f5e44b9d0db6b6ec9fbbeab3dc88068adf09a9a890ec054073f5 (piks.zip)</li>
+<li>b2b91a36320ee8e64bf081c44aac2fabe621cdb809bf487035bb9da3e864a9c6 (Группа Компаний ПИК подробности заказа)</li>
+<li>d7931e0573af3f962f7e10ee48996ddf33b3491a99da031a67426825a8c2d62c (msg.jpg)</li>
+<li>9ff6b78524b83d667df34eb5e00bf47dc66ca2b4bb7f9422622103311eee3d6e (327B0EF4.exe)</li>
+<li>026e8c1bb6fda0bd89dd2d87ef95a8920df5ba331b74c604223f75e597069ded (37ED0C97.exe)</li>
+<li>2824a8ce0e65bb185a88ff1fe5f1df202405c42b6705a420dbc07c565a44b240 (7E08836E.exe)</li>
+<li>9d3bac28e24a997c2d2b3a955b7f0d57494950a0269f1bf31dc45fb1dadcdb84 (B56CE7B7.exe)</li>
+<li></li>
+</ul>
+<p><strong>Dropping URLs:</strong></p>
+<ul>
+<li>http[:]//prodvizheniesaitovufa[.]ru/plugins/authentication/pikz[.]zip</li>
+<li>http[:]//caffeportici[.]it/wp-content/blogs[.]dir/pikz[.]zip</li>
+<li>http[:]//www[.]jantichy[.]cz/wp-content/themes/twentytwelve/css/pikz[.]zip</li>
+<li>http[:]//subdomain[.]petstores[.]com/pikz[.]zip</li>
+<li>http[:]//pcmamoru[.]com/cd/pikz[.]zip</li>
+<li>http[:]//cdvo[.]it/wp-content/blogs[.]dir/pikz[.]zip</li>
+<li>http[:]//nkybcc[.]com/templates/jsn_decor_pro/backups/pikz[.]zip</li>
+<li>http[:]//shiodashika[.]com/topix/img/pikz[.]zip</li>
+<li>http[:]//www[.]wisconsinweimaraners[.]com/wp-content/themes/eclipse/includes/pikz[.]zip</li>
+<li>http[:]//mkt-msk[.]ru/errordocs/style/pikz[.]zip</li>
+<li>http[:]//chansomania[.]fr/wp-content/themes/twentyten/languages/pikz[.]zip</li>
+<li>https[:]//mdlab[.]ru/files/pikz[.]zip</li>
+<li>http[:]//ccs-moscow[.]ru/libraries/cms/captcha/pikz[.]zip</li>
+<li>http[:]//www[.]flowerbed[.]cz/templates/flowerbed_v1/css/pikz[.]zip</li>
+<li>http[:]//writegenuine[.]com/wp-content/themes/dzonia-lite/languages/pikz[.]zip</li>
+<li>http[:]//xtronik[.]ru/cgi-bin/pikz[.]zip</li>
+<li>http[:]//studiomedicoscaparro[.]it/wp-content/blogs[.]dir/pikz[.]zip</li>
+<li>http[:]//kiziltepeototamircilereso[.]org/wp-content/blogs[.]dir/pikz[.]zip</li>
+<li>http[:]//dnaliferegression[.]com/wp-admin/css/colors/blue/pikz[.]zip</li>
+<li>http[:]//droneinside[.]com/bigdump/pikz[.]zip</li>
+<li>http[:]//scorzacostruzioni[.]it/wp-content/blogs[.]dir/pikz[.]zip</li>
+<li>http[:]//handstandbuffer[.]com/wp-content/cache/et/global/pikz[.]zip</li>
+<li>http[:]//lapradellina[.]it/wp-content/blogs[.]dir/pikz[.]zip</li>
+<li>http[:]//neweraservice[.]com/templates/templatenewera/library/Artx/Content/pikz[.]zip</li>
+<li>http[:]//isk-yokohama[.]com/pikz[.]zip</li>
+<li>https[:]//galyonkin[.]com/wp-content/themes/ink/inc/meta/pikz[.]zip</li>
+<li>http[:]//job-grand[.]com/bitcom777/wp-admin/css/colors/blue/pikz[.]zip</li>
+<li>http[:]//srpresse[.]fr/wp-includes/ID3/pikz[.]zip</li>
+<li>http[:]//hoangsong[.]com/wp-content/themes/salient/img/icons/social/pikz[.]zip</li>
+<li>https[:]//www[.]activehotelolympic[.]it/wp-content/themes/olympic/assets/map-icons/pikz[.]zip</li>
+<li>https[:]//adroitlyadvertising[.]com/wp-content/themes/sydney/plugins/pikz[.]zip</li>
+<li>http[:]//sukra-gmbh[.]de/templates/sukra_cmedien_10v4/joomla_images/pikz[.]zip</li>
+<li>http[:]//www[.]fromrussiawithglove[.]com/cgi-bin/pikz[.]zip</li>
+<li>http[:]//bthsp[.]com/wp-content/themes/skt-elastic/css/pikz[.]zip</li>
+<li>http[:]//cmattoon[.]com/wp-content/themes/minnow-wpcom/js/pikz[.]zip</li>
+<li>http[:]//digitalmarketgh[.]com/wp-includes/ID3/pikz[.]zip</li>
+<li>http[:]//palbarsport[.]com/wp-content/cache/et/global/pikz[.]zip</li>
+<li>http[:]//www[.]thezinker[.]com/wp-admin/css/colors/blue/pikz[.]zip</li>
+<li>http[:]//asatrustore[.]com/errors/inc/pikz[.]zip</li>
+<li>http[:]//valleorbadepurazione[.]it/wp-content/blogs[.]dir/pikz[.]zip</li>
+<li>http[:]//sigurjon[.]com/wp-content/themes/oshin/ReduxFramework/ReduxCore/assets/css/color-picker/pikz[.]zip</li>
+<li>http[:]//davidaluke[.]com/wp-content/themes/genesis/lib/admin/images/layouts/pikz[.]zip</li>
+<li>http[:]//elinika[.]ru/templates/siteground-j15-57/images/pikz[.]zip</li>
+<li>http[:]//warcraftoutlet[.]com/wp-content/blogs[.]dir/pikz[.]zip</li>
+<li>https[:]//zattslaw[.]com/wp-content/themes/lawyer-gravity/template-parts/front-page/pikz[.]zip</li>
+<li>http[:]//indigoconseils[.]com/wp-content/themes/exo-theme/admin/ReduxCore/assets/css/color-picker/pikz[.]zip</li>
+<li>https[:]//infopatcom[.]com/templates/hosting/js/pikz[.]zip</li>
+<li>http[:]//x-radio[.]net/templates/radio_dj_lernvid[.]com/css/pikz[.]zip</li>
+<li>http[:]//slastiotnasti[.]ru/pikz[.]zip</li>
+<li>http[:]//englishrep[.]ru/administrator/cache/pikz[.]zip</li>
+<li>http[:]//mi1[.]fr/templates/61/data/images/pikz[.]zip</li>
+<li>http[:]//woodtennis[.]net/homepage/img/pikz[.]zip</li>
+<li>http[:]//internetpipelinesuk[.]com/templates/belleevents/images/pikz[.]zip</li>
+<li>https[:]//eskisehircicekleri[.]com/wp-content/themes/classipress/examples/classipress-child/includes/pikz[.]zip</li>
+<li>http[:]//taifturk[.]org/wp-content/blogs[.]dir/pikz[.]zip</li>
+<li>http[:]//www[.]dutchaviationphoto[.]com/wp-content/themes/dt-the7/css/compatibility/woo-fonts/pikz[.]zip</li>
+<li>http[:]//twinkletoesfootcare[.]com/wp-admin/css/colors/blue/pikz[.]zip</li>
+<li>http[:]//it-coman[.]de/templates/beez_20/css/pikz[.]zip</li>
+<li>http[:]//lili-plaf[.]pl/FB-landingpage/pikz[.]zip</li>
+<li>https[:]//www[.]greenebikes[.]com/wp-content/themes/Avada/sensei/wrappers/pikz[.]zip</li>
+<li>http[:]//tredepblog[.]net/wp-content/themes/fotogenic/inc/customizer/pikz[.]zip</li>
+<li>http[:]//trabasta[.]com/sakurait/cms2017/wp-content/themes/oshin/_notes/pikz[.]zip</li>
+<li>http[:]//markmollerus[.]de/wp-content/themes/cubic/languages/pikz[.]zip</li>
+<li>http[:]//vat-registration[.]com/wp/wp-admin/cache/pikz[.]zip</li>
+<li>http[:]//unype[.]com/wp-content/themes/triton-lite/images/colorpicker/pikz[.]zip</li>
+<li>https[:]//www[.]isoldrain[.]com/wp-content/themes/Avada/bbpress/pikz[.]zip</li>
+<li>http[:]//blog[.]putyrsky[.]ru/wp-admin/css/colors/blue/pikz[.]zip</li>
+<li>http[:]//justsee[.]ru/templates/protostar/html/com_media/imageslist/pikz[.]zip</li>
+<li>http[:]//lebazarfleuri[.]com/wp-content/themes/flowvin[.]theme_/flowvin/assets/css/color/pikz[.]zip</li>
+<li>http[:]//www[.]mix-engineer[.]com/wp-content/themes/oshin/ReduxFramework/ReduxCore/assets/css/color-picker/pikz[.]zip</li>
+<li>http[:]//www[.]lesarchivistes[.]net/wp-content/themes/V3-LesArchivistes/images/authors/pikz[.]zip</li>
+<li>http[:]//careprevention[.]bdpm[.]it/wp-content/blogs[.]dir/pikz[.]zip</li>
+<li>http[:]//artuom[.]com/templates/theme884/css/img/pikz[.]zip</li>
+<li>https[:]//www[.]tinmountain[.]org/wp-content/themes/Avada/assets/admin/css/pikz[.]zip</li>
+<li>https[:]//www[.]healthexpertsview[.]com/wp-content/themes/eximious-magazine/assets/images/pikz[.]zip</li>
+<li>http[:]//hiphop100[.]com/cgi-bin/pikz[.]zip</li>
+<li>http[:]//www[.]blackmarker[.]net/_notes/pikz[.]zip</li>
+<li>http[:]//sergiupetrisor[.]com/baum/images/pikz[.]zip</li>
+<li>http[:]//testes[.]xor[.]ptservidor[.]net/wp-content/cache/blogs/pikz[.]zip</li>
+<li>http[:]//nankaijidousya[.]com/common/Classes/PHPExcel/CachedObjectStorage/pikz[.]zip</li>
+<li>http[:]//technogamma[.]ru/logs/pikz[.]zip</li>
+<li>http[:]//ac-tokushima[.]com/images/pikz[.]zip</li>
+<li>http[:]//nmcchittor[.]com/wp-content/themes/nmc/core/admin/css/pikz[.]zip</li>
+<li>http[:]//marcelboom[.]com/wp-content/themes/arctic/includes/acf-location-field/css/pikz[.]zip</li>
+<li>http[:]//story-aqua[.]com/css/pikz[.]zip</li>
+<li>http[:]//novi[.]it/wp-content/blogs[.]dir/pikz[.]zip</li>
+<li>http[:]//torycapital[.]com/[.]well-known/pki-validation/pikz[.]zip</li>
+<li>https[:]//hotel-villasmariana[.]com/wp-content/themes/Divi/css/tinymce-skin/fonts/pikz[.]zip</li>
+<li>https[:]//suanhangay[.]com/wp-content/themes/ostrya/assets/css/pikz[.]zip</li>
+<li>http[:]//www[.]cheatz0ne[.]com/wp-content/themes/publisher/bbpress/pikz[.]zip</li>
+<li>http[:]//rwittrup[.]com/wp-content/themes/valerie/acf/core/actions/pikz[.]zip</li>
+<li>http[:]//proftests[.]ru/Templates/pikz[.]zip</li>
+<li>http[:]//autogirl[.]net/4c18a2f403135d64e8633f1cf29c9f67/pikz[.]zip</li>
+<li>http[:]//scanztech[.]com/docs/pikz[.]zip</li>
+<li>http[:]//saladopress[.]com/modere/pikz[.]zip</li>
+<li>http[:]//gyrocopterexperience[.]com/templates/gyroecom/html/pikz[.]zip</li>
+<li>http[:]//belowtheweb[.]ru/avia/300x500/images/pikz[.]zip</li>
+<li>https[:]//syscomopen[.]it/templates/inspiration-et/html/com_contact/contact/pikz[.]zip</li>
+<li>http[:]//nedvigovka[.]ru/Templates/pikz[.]zip</li>
+<li>http[:]//allmytshirt[.]com/wp-content/themes/Newsmag/translation/pikz[.]zip</li>
+<li>http[:]//media[.]xtronik[.]ru/pikz[.]zip</li>
+<li>https[:]//woodysunglass[.]com/wp-content/blogs[.]dir/pikz[.]zip</li>
+<li>http[:]//zurito[.]es/administrator/cache/_system/pikz[.]zip</li>
+<li>http[:]//myinternetjobs[.]com/wp-content/themes/oceanwp/sass/base/pikz[.]zip</li>
+<li>http[:]//utdshowrooms[.]com/wp-content/themes/invert/languages/pikz[.]zip</li>
+<li>http[:]//intransplant[.]com/wp-content/themes/twentyseventeen/template-parts/footer/pikz[.]zip</li>
+<li>http[:]//liberty-bikes[.]fr/wp-content/themes/kingsize/lang/pikz[.]zip</li>
+<li>http[:]//www[.]kiki-seikotsu[.]com/lp/css/pikz[.]zip</li>
+<li>https[:]//nachoserrano[.]com/wp-content/themes/Divi/core/admin/css/pikz[.]zip</li>
+<li>https[:]//www[.]ashida-kougei[.]com/css/pikz[.]zip</li>
+<li>http[:]//seritarghe[.]novi[.]it/wp-content/blogs[.]dir/pikz[.]zip</li>
+<li>https[:]//www[.]heizung-fink[.]de/templates/ja_purity/images/header/pikz[.]zip</li>
+<li>https[:]//creativeengravingplus[.]com/wp-content/themes/ce/css/images/pikz[.]zip</li>
+<li>http[:]//studiooffside[.]com/n_regista/css/pikz[.]zip</li>
+<li>http[:]//healthtipsadvisor[.]com/wp-content/themes/frontier/images/pikz[.]zip</li>
+<li>http[:]//mauroparisi[.]it/wp-content/blogs[.]dir/pikz[.]zip</li>
+<li>http[:]//smartspirit[.]ru/pikz[.]zip</li>
+<li>http[:]//aup-consulting[.]ru/Templates/pikz[.]zip</li>
+<li>http[:]//globalapostolicom[.]org/wp-includes/certificates/pikz[.]zip</li>
+<li>http[:]//blindaccessjournal[.]com/wp-content/plugins/ap-style-dates-and-times/pikz[.]zip</li>
+<li>http[:]//www[.]realsolutions[.]it/wp-content/themes/made/groups/_notes/pikz[.]zip</li>
+<li>http[:]//cyberdale[.]net/wp-content/cache/meta/pikz[.]zip</li>
+<li>http[:]//www[.]jaymaxmarketing[.]com/wp-content/themes/inspiration-premium-wordpress-theme/partners/pikz[.]zip</li>
+<li>http[:]//novimedical[.]it/wp-content/blogs[.]dir/pikz[.]zip</li>
+<li>http[:]//melissadreamsofsushi[.]com/blog/blog/blog/blog/blog/blog/blog/blog/blog/blog/blog/blog/blog/blog/blog/blog/blog/blog/blog/blog/blog/blog/blog/blog/blog/blog/blog/blog/blog/blog/blog/blog/stuff/covers/pikz[.]zip</li>
+<li>http[:]//flowerbed[.]cz/administrator/backups/pikz[.]zip</li>
+<li>https[:]//evzek[.]net/wp-content/themes/ritual/functions/aweber_api/pikz[.]zip</li>
+<li>http[:]//studiomir[.]net/downloads/otchety/pikz[.]zip</li>
+<li>http[:]//petstores[.]com/BACKUP_PRE-AMAZON-STORE/holiday/pikz[.]zip</li>
+<li>https[:]//techfreakonline[.]com/wp-content/themes/oceanwp/tribe-events/pikz[.]zip</li>
+<li>http[:]//erciyesdavetiye[.]com/admin/controller/amazon/pikz[.]zip</li>
+<li>http[:]//wk7[.]org/templates/WK7_Web_V1/html/com_contact/category/pikz[.]zip</li>
+<li>http[:]//ksenta[.]ru/pikz[.]zip</li>
+<li>http[:]//martinburch[.]com/wp-content/themes/minimatica/audio-player/pikz[.]zip</li>
+<li>http[:]//fastter[.]allsb[.]ru/xmlrpc/cache/pikz[.]zip</li>
+<li>https[:]//11jamesjacksondrive[.]com/wp-content/themes/ananke/framework/Custom-Metaboxes/images/pikz[.]zip</li>
+<li>https[:]//himalayancruiser[.]com/wp-content/themes/Divi/et-pagebuilder/pikz[.]zip</li>
+<li>https[:]//bethelastjedi[.]com/wp-includes/ID3/pikz[.]zip</li>
+<li>http[:]//kiziltepedemirdogramacilareso[.]org/wp-includes/ID3/pikz[.]zip</li>
+<li>http[:]//wacl3[.]com/templates/foodworld/modules/pikz[.]zip</li>
+<li>http[:]//dutchaviationphoto[.]com/vboffice/wp-admin/css/colors/blue/pikz[.]zip</li>
+<li>https[:]//www[.]off-road-light[.]ru/logs/pikz[.]zip</li>
+<li>http[:]//olivefreaks[.]com/wp-content/themes/olivefreaks/js/slider/images/pikz[.]zip</li>
+<li>http[:]//www[.]ansariproperty[.]com/wp-content/themes/hitmag/fonts/pikz[.]zip</li>
+<li>http[:]//www[.]pib-et-flo[.]com/templates/themza_j15_14/html/pikz[.]zip</li>
+<li>http[:]//hopespoint[.]com/wp-content/themes/resurrect/fonts/pikz[.]zip</li>
+<li>http[:]//diaochungthinhland[.]net/wp-content/themes/dns-landing/core/dns-widget/pikz[.]zip</li>
+<li>http[:]//seafoid[.]org/wp-content/themes/seafoidv2/img/psd/pikz[.]zip</li>
+<li>http[:]//raisagarrido[.]com/wp-includes/ID3/pikz[.]zip</li>
+<li>http[:]//marathonbuilding[.]com/wp-content/themes/Marathon20140204a/languages/pikz[.]zip</li>
+<li>http[:]//www[.]amc-israel[.]com/EN/administrator/cache/sh404sef_rconfig/pikz[.]zip</li>
+<li>http[:]//www[.]azimut-industries[.]com/wp-content/themes/azimutportal/js/pikz[.]zip</li>
+<li>http[:]//www[.]alexrbn[.]com/wp-content/themes/artmag/vc_templates/pikz[.]zip</li>
+<li>https[:]//sportcorbon[.]fr/wp-content/languages/plugins/pikz[.]zip</li>
+<li>https[:]//mirage-net[.]com/wp-content/themes/nirvana/templates/pikz[.]zip</li>
+<li>http[:]//bjlaser[.]com/templates/outsourcing-fjt/html/com_contact/contact/pikz[.]zip</li>
+<li>https[:]//www[.]coast2coast[.]net/wp-content/themes/Avada/sensei/wrappers/pikz[.]zip</li>
+<li>http[:]//fachowe-remonty[.]com/wp-content/themes/gaad-wp-template/css/pikz[.]zip</li>
+<li>http[:]//yourservicezone[.]net/wp-content/themes/pressive/focusareas/pikz[.]zip</li>
+<li>http[:]//cubantripadvisor[.]com/wp-content/themes/magazine-basic/images/followme/pikz[.]zip</li>
+<li>http[:]//www[.]dcvair[.]com/wp-content/themes/Avada-latest/sensei/wrappers/pikz[.]zip</li>
+<li>http[:]//igorfoygel[.]com/awstats/pikz[.]zip</li>
+<li>http[:]//madenagi[.]com/wp-content/themes/viceversa/css/fancybox/helpers/pikz[.]zip</li>
+<li>https[:]//notlrealty[.]com/wp-content/themes/notl/includes/pikz[.]zip</li>
+<li>http[:]//kanther[.]net/templates/seriousblue/images/pikz[.]zip</li>
+<li>https[:]//svettenkirch[.]de/templates/a4joomla-triplex2/language/en-GB/pikz[.]zip</li>
+<li>http[:]//garrigue-gourmande[.]fr/templates/gg_green09b4/html/com_content/archive/pikz[.]zip</li>
+<li>http[:]//orientalspawellness[.]com/wp-content/themes/sydney/inc/controls/pikz[.]zip</li>
+<li>http[:]//sahrodion[.]com/wp-content/themes/photograph/woocommerce/pikz[.]zip</li>
+<li>https[:]//www[.]jaremskiphotography[.]com/wp-content/themes/kinetika/kinetika/framework/admin/css/pikz[.]zip</li>
+<li>https[:]//www[.]hunklinger-allortech[.]com/templates/hunklinger/language/en-GB/pikz[.]zip</li>
+<li>http[:]//batdongsanvngod[.]com/wp-admin/css/colors/blue/pikz[.]zip</li>
+<li>https[:]//imtsa[.]fr/wp-content/gallery/arques-mars-2018/dynamic/pikz[.]zip</li>
+<li>http[:]//touring-athens[.]com/images/banners/pikz[.]zip</li>
+<li>https[:]//www[.]assetuganda[.]org/wp-content/themes/arisen/inc/comments/pikz[.]zip</li>
+<li>https[:]//fgatti[.]it/wp-content/themes/CherryFramework/languages/pikz[.]zip</li>
+<li>http[:]//apocalypticfail[.]com/wp-content/themes/lighthouse/img/pikz[.]zip</li>
+<li>http[:]//fijidirectoryonline[.]com/wp-includes/ID3/pikz[.]zip</li>
+<li>http[:]//auroradx[.]com/adxwp/wp-content/backups-dup-pro/tmp/pikz[.]zip</li>
+<li>http[:]//www[.]breretonhanley[.]com/wp-content/themes/canvas/styles/pikz[.]zip</li>
+<li>http[:]//pearl-apartment[.]com/wp-content/themes/dt-the7/languages/pikz[.]zip</li>
+<li>http[:]//soul-bg[.]com/wp-content/themes/Divi/css/tinymce-skin/fonts/pikz[.]zip</li>
+<li>http[:]//omegabiuro[.]com[.]pl/wp-content/themes/fruitful/css/pikz[.]zip</li>
+<li>https[:]//racketlonmc[.]fr/wp-admin/css/colors/blue/pikz[.]zip</li>
+<li>https[:]//uviaus[.]com/wp-content/themes/salient/img/icons/leaflet/pikz[.]zip</li>
+<li>http[:]//netprava[.]ru/Templates/pikz[.]zip</li>
+<li>https[:]//www[.]medientechnik-schmidt[.]de/wp-content/themes/MTS-Divi-Child/pikz[.]zip</li>
+<li>https[:]//netquarry[.]com/wp-content/themes/u-design/licensing/pikz[.]zip</li>
+<li>https[:]//tbkgf[.]org/wp-content/banners/pikz[.]zip</li>
+<li>http[:]//accont[.]ru/templates/bizblue/language/en-GB/pikz[.]zip</li>
+<li>http[:]//american-dsign[.]com/wp-content/themes/Divi/et-pagebuilder/pikz[.]zip</li>
+<li>http[:]//chienbinhlama[.]com/wp-content/themes/twentyseventeen/inc/pikz[.]zip</li>
+<li>http[:]//www[.]greldez-vous[.]fr/wp-content/themes/wp-coda/script/pikz[.]zip</li>
+<li>http[:]//joseph[.]gergis[.]net/wordpress/wp-admin/css/colors/blue/pikz[.]zip</li>
+<li>https[:]//optimistron[.]com/wp-content/themes/themify-ultra/skins/accountant/images/pikz[.]zip</li>
+</ul>
+<p><strong>TrojanVictims (Brute-forced websites):</strong></p>
+<ul>
+<li>abrahamlopz[.]website</li>
+<li>accesorios[.]online</li>
+<li>actiontransportmanchester[.]com</li>
+<li>agsolucionesinmobiliarias[.]com</li>
+<li>altunizadecilingir[.]info</li>
+<li>americancarcruisingpodcast[.]com</li>
+<li>anamosashopsabovethewapsi[.]com</li>
+<li>antsolutions[.]online</li>
+<li>anydomainname[.]website</li>
+<li>ashleymeador[.]website</li>
+<li>atikabanowati[.]com</li>
+<li>banichironton[.]website</li>
+<li>barbarafowler[.]website</li>
+<li>benjaminlaw[.]website</li>
+<li>bertranabogadosconsultores[.]com</li>
+<li>bestclearance[.]website</li>
+<li>bestpcgames[.]website</li>
+<li>bestvrporn[.]online</li>
+<li>blueprintbehavioralhealth[.]com</li>
+<li>bojtoles[.]online</li>
+<li>bongdatv[.]online</li>
+<li>brandinghome[.]online</li>
+<li>businessvalueandtransition[.]com</li>
+<li>camarasdeseguridadenbogota[.]com</li>
+<li>cameronsimms[.]website</li>
+<li>camlicacilingir[.]info</li>
+<li>carrollfamilyreunionmobile[.]com</li>
+<li>celebrityinfo[.]net</li>
+<li>cellularmaster[.]net</li>
+<li>cellularsignalsolutions[.]com</li>
+<li>cengelkoycilingir[.]info</li>
+<li>cerberusgo[.]online</li>
+<li>champderevescannabiscanada[.]com</li>
+<li>charlesathompson[.]com</li>
+<li>charlestrejo[.]website</li>
+<li>cheapraybanfreeshipping[.]com</li>
+<li>cheapwebsiteseoservices[.]com</li>
+<li>chris-hudson[.]net</li>
+<li>christian-bertero-sicilia[.]com</li>
+<li>christmaseveinwesterville[.]com</li>
+<li>cidadenatural[.]online</li>
+<li>claracernatthierryhuillet[.]com</li>
+<li>clarksvillefurniturestore[.]com</li>
+<li>cldtesttwo[.]website</li>
+<li>clubedasofertasedescontos[.]com</li>
+<li>coisasdemama[.]website</li>
+<li>comerciospilardelahoradada[.]com</li>
+<li>comfortinnhotelsorlando[.]com</li>
+<li>comoganartuprimermillon[.]com</li>
+<li>conceptos30[.]website</li>
+<li>consciouslivingandloving[.]com</li>
+<li>consecionaria[.]online</li>
+<li>cooperslidingdoorrepair[.]com</li>
+<li>coral-gables-waterfront[.]com</li>
+<li>couchtuner[.]pro</li>
+<li>crmemailmarketing[.]online</li>
+<li>crmsolutions[.]online</li>
+<li>culture-generale[.]info</li>
+<li>dailyremedies[.]net</li>
+<li>dentalexchange[.]nulouweb[.]com</li>
+<li>des-livres-pour-evoluer[.]com</li>
+<li>destinychangersministries[.]com</li>
+<li>deyarcofurniturefactory[.]online</li>
+<li>diamantech[.]com[.]uy</li>
+<li>diariolaindustriatrujillo[.]com</li>
+<li>discounthydroflaskcheap[.]com</li>
+<li>dom9[.]online</li>
+<li>dorothyhills[.]website</li>
+<li>droyalhair[.]website</li>
+<li>duniabelajar[.]online</li>
+<li>ebookpremium[.]net</li>
+<li>eileensmith[.]website</li>
+<li>elect-eng-tech[.]info</li>
+<li>elizaedmonds[.]website</li>
+<li>elobservadordelmundo[.]online</li>
+<li>elvanelson[.]website</li>
+<li>emmetcountyconservation[.]com</li>
+<li>enamoratedelmundoyviaja[.]com</li>
+<li>entornorural[.]online</li>
+<li>epicexpertz[.]website</li>
+<li>ericagilbert[.]website</li>
+<li>ericfoster[.]website</li>
+<li>escortboyz[.]com</li>
+<li>esdirqazan[.]com</li>
+<li>espacio2030[.]com</li>
+<li>esportszon[.]com</li>
+<li>ethirkaalam[.]com</li>
+<li>everlation[.]com</li>
+<li>exceliqpro[.]com</li>
+<li>exoduskate[.]com</li>
+<li>exploreidku[.]com</li>
+<li>extra4games[.]com</li>
+<li>ezbuy[.]online</li>
+<li>factsbaazar[.]com</li>
+<li>faithfamilyandfootball[.]online</li>
+<li>farhadsanat[.]com</li>
+<li>fatimafashion[.]net</li>
+<li>fatimsaadan[.]website</li>
+<li>fbgameworld[.]com</li>
+<li>fcjwireless[.]com</li>
+<li>femmesandco[.]com</li>
+<li>ferrypointinc[.]com</li>
+<li>fidelerbeta[.]com</li>
+<li>fightforolddc[.]net</li>
+<li>fincapaypay[.]com</li>
+<li>findfreetrial[.]com</li>
+<li>findmeqatar[.]com</li>
+<li>findthebesttreatmentcenter[.]com</li>
+<li>fishingtamarindocostarica[.]com</li>
+<li>fishlakechick[.]com</li>
+<li>fisiopilatesclaradelrey[.]com</li>
+<li>fisj-official[.]com</li>
+<li>fisketackle[.]com[.]au</li>
+<li>fitnesstime[.]website</li>
+<li>fixitnowrnr[.]com</li>
+<li>fiyatmakinesi[.]com</li>
+<li>fizzlecrash[.]com</li>
+<li>forooshfori[.]com</li>
+<li>fortwaynehomeschoolacademy[.]com</li>
+<li>fozosjatekok[.]net</li>
+<li>frameset-uk[.]com</li>
+<li>fraternidadedobeijaflor[.]com</li>
+<li>frbproduction[.]com</li>
+<li>freepdfreview[.]com</li>
+<li>freshflesh[.]online</li>
+<li>fullhdmoviez[.]net</li>
+<li>g2dijital[.]com</li>
+<li>gabbaland[.]com</li>
+<li>gadget-nations[.]net</li>
+<li>gaia-glow[.]com</li>
+<li>galaarchitecturaldesign[.]com</li>
+<li>galamotel[.]com</li>
+<li>galletour[.]com</li>
+<li>gamereview[.]website</li>
+<li>garagedoorrepairbasehorks[.]com</li>
+<li>garagedoorrepairhaworth[.]com</li>
+<li>garagedoorrepairmissionks[.]com</li>
+<li>garagedoorrepairparamus[.]com</li>
+<li>garagedoorrepairstilwellks[.]com</li>
+<li>garagedoorrepairteaneck[.]com</li>
+<li>garp-mate[.]com</li>
+<li>gathertofly[.]com</li>
+<li>gatodourado[.]com</li>
+<li>gayarambut[.]website</li>
+<li>gcgcatering[.]com</li>
+<li>geekroutine[.]com</li>
+<li>gensunasumus[.]website</li>
+<li>gentateknik[.]com</li>
+<li>geopolitics[.]website</li>
+<li>gesatstudio[.]com</li>
+<li>gespartrh[.]com</li>
+<li>getafemplea[.]com</li>
+<li>getbuzzwire[.]com</li>
+<li>getdfygmb[.]com</li>
+<li>gfcenergy[.]com</li>
+<li>ghimcaiao[.]com</li>
+<li>giaibaitap[.]website</li>
+<li>giantltdsrl[.]com</li>
+<li>gilbertobarriavallarino[.]com</li>
+<li>gilletjones[.]com</li>
+<li>gizmomart[.]online</li>
+<li>glammylissa[.]com</li>
+<li>glebfetisov[.]com</li>
+<li>global-branded-residences[.]com</li>
+<li>global-talent-recruitment[.]com</li>
+<li>gls-tracking[.]net</li>
+<li>goaugmentor[.]com</li>
+<li>golden-june[.]com</li>
+<li>grapevinetxcarpetcleaning[.]com</li>
+<li>graphicspapers[.]net</li>
+<li>greatinnova[.]com</li>
+<li>greenslotscenter[.]info</li>
+<li>greidphotos[.]com</li>
+<li>gretaweddle[.]website</li>
+<li>gretelbroyn[.]com</li>
+<li>groobysauce[.]com</li>
+<li>group-avana[.]com</li>
+<li>gtcquangnam[.]com</li>
+<li>guidedmedia[.]website</li>
+<li>guitarristasdominicanos[.]com</li>
+<li>gustavomata[.]com</li>
+<li>gymproffsen[.]com</li>
+<li>hailuaorganic[.]com</li>
+<li>hallakbrode[.]com</li>
+<li>halterophilie-musculation[.]com</li>
+<li>healthbody[.]website</li>
+<li>healthtipsbd[.]website</li>
+<li>healthunit[.]website</li>
+<li>healthy-lifestyle-guide[.]com</li>
+<li>healthymag[.]website</li>
+<li>helloshowbiz[.]website</li>
+<li>herbs-health[.]website</li>
+<li>herbsandenergynaturalcures[.]com</li>
+<li>herlenmurieles[.]net</li>
+<li>hiredunia[.]com</li>
+<li>hirianavi[.]com</li>
+<li>hithasini[.]com</li>
+<li>hobilinka[.]com</li>
+<li>homeandgardendecoration[.]com</li>
+<li>homefashioned[.]net</li>
+<li>homegenious[.]website</li>
+<li>hometrends[.]website</li>
+<li>homevisions[.]website</li>
+<li>honeafrik[.]com</li>
+<li>hop-merch[.]com</li>
+<li>hostingtraffic[.]net</li>
+<li>hotspotgy[.]com</li>
+<li>hrbizdirectory[.]com</li>
+<li>huahinprantrip[.]com</li>
+<li>huellashn[.]com</li>
+<li>hunteraluminum[.]com</li>
+<li>hydrovegie[.]com</li>
+<li>hyperbent[.]com</li>
+<li>i-c-p-inc[.]com</li>
+<li>iamnangial[.]com</li>
+<li>ibatsystem[.]com</li>
+<li>iceongeist[.]com</li>
+<li>icsam2009[.]com</li>
+<li>idnsbobet88[.]com</li>
+<li>idownfree[.]com</li>
+<li>ieakademi[.]com</li>
+<li>ifretmusic[.]com</li>
+<li>igenius253[.]com</li>
+<li>ihawangrill[.]com</li>
+<li>iketodiets[.]com</li>
+<li>ikiteglobal[.]com</li>
+<li>ile-paradis[.]com</li>
+<li>iletcreativity[.]com</li>
+<li>illu-studio[.]com</li>
+<li>ilooktobuy[.]com</li>
+<li>ilpadellino[.]com</li>
+<li>imanagecareers[.]com</li>
+<li>improvkings[.]com</li>
+<li>indiatienda[.]com</li>
+<li>indiaulwe[.]com</li>
+<li>indiviajes[.]com</li>
+<li>indoreplumbers[.]com</li>
+<li>indosbobett[.]com</li>
+<li>indrahidayat[.]website</li>
+<li>inexstore[.]com</li>
+<li>infinitiuma[.]com</li>
+<li>influencersworld[.]com</li>
+<li>influmify[.]com</li>
+<li>infocerta[.]com</li>
+<li>infosatbg[.]com</li>
+<li>infoteachs[.]com</li>
+<li>infoterunik[.]com</li>
+<li>ingredientesar[.]com</li>
+<li>inno-maps[.]com</li>
+<li>innvestio[.]com</li>
+<li>inoptimista[.]com</li>
+<li>instant-dessin[.]com</li>
+<li>insurecrib[.]com</li>
+<li>interiorsribno[.]info</li>
+<li>invisionthings[.]com</li>
+<li>inxsights[.]online</li>
+<li>ipathdesign[.]com</li>
+<li>ipegyourpardon[.]com</li>
+<li>iplmatcheslive[.]com</li>
+<li>ipltickets[.]website</li>
+<li>irckingston[.]com</li>
+<li>irenepijoan[.]com</li>
+<li>ishtawellbeing[.]com</li>
+<li>istanbulatlasi[.]com</li>
+<li>itstraveltimes[.]com</li>
+<li>ivoryspring[.]website</li>
+<li>jackmendelsohn[.]com</li>
+<li>jackrichards[.]website</li>
+<li>jainempireresorts[.]com</li>
+<li>jakesrugbytake[.]com</li>
+<li>janniebyars[.]website</li>
+<li>jasadukunampuh[.]com</li>
+<li>jcmarketing[.]website</li>
+<li>jeanjohnston[.]website</li>
+<li>jeanveutencore[.]com</li>
+<li>jesustudyblog[.]com</li>
+<li>jewelrybuyersinternational[.]com</li>
+<li>jillconger[.]website</li>
+<li>jmkhealthcare[.]com</li>
+<li>johnthompson[.]website</li>
+<li>jonathanrozenblit[.]com</li>
+<li>jorgelvallejov[.]com</li>
+<li>josephhoke[.]website</li>
+<li>josephsutton[.]website</li>
+<li>josevinicius[.]online</li>
+<li>joytourtravelrevolution[.]com</li>
+<li>jupitergaragedoorrepair[.]com</li>
+<li>kakarenbandung[.]com</li>
+<li>kalakaaris[.]online</li>
+<li>kalamiscilingir[.]info</li>
+<li>kanada-resorts[.]info</li>
+<li>karmagreetings[.]com</li>
+<li>katywatchman[.]website</li>
+<li>kepompong[.]online</li>
+<li>khanhlinhchung[.]com</li>
+<li>khuyenmai3mien[.]com</li>
+<li>kinesiologiahogarysalud[.]com</li>
+<li>konkonsaafrica[.]com</li>
+<li>kushnewsportal[.]com</li>
+<li>kuyubasicilingir[.]info</li>
+<li>lamthemonline[.]net</li>
+<li>lapausaproject[.]com</li>
+<li>laptopminhlong[.]com</li>
+<li>lartdebienvivre[.]com</li>
+<li>lastdaysfinancial[.]com</li>
+<li>laurenjurado[.]website</li>
+<li>leadozen[.]com</li>
+<li>lebinfluencers[.]com</li>
+<li>leochavarriaga[.]com</li>
+<li>lesothersiders[.]com</li>
+<li>letsgetitstore[.]com</li>
+<li>lifenatureblog[.]com</li>
+<li>linkalligator[.]info</li>
+<li>lintasbandar66[.]com</li>
+<li>lion-dynasty[.]website</li>
+<li>livevideorobot[.]com</li>
+<li>location-au-bord-de-mer[.]com</li>
+<li>logiccloudit[.]com</li>
+<li>lovingmommy[.]online</li>
+<li>lucillegray[.]website</li>
+<li>luggage-master[.]com</li>
+<li>luxjewelryzone[.]com</li>
+<li>luxuryexchangemanagment[.]com</li>
+<li>madereradosdemayo[.]com</li>
+<li>magicien-mentalisme-monaco[.]com</li>
+<li>mahendradhayal[.]com</li>
+<li>mahnazsahebjam[.]com</li>
+<li>majalahislam[.]net</li>
+<li>majalahkerjaya[.]com</li>
+<li>makhuyenmaivip[.]com</li>
+<li>mamakatubosyuu[.]com</li>
+<li>mara-big-five[.]com</li>
+<li>maramoldo[.]com</li>
+<li>marefatacademy[.]com</li>
+<li>marielmor[.]com</li>
+<li>mariusardelean[.]com</li>
+<li>mariuszmacieja[.]com</li>
+<li>marketgenrator[.]com</li>
+<li>martinnoziglia[.]com</li>
+<li>marwanjalaleddine[.]com</li>
+<li>marygospe[.]com</li>
+<li>masculindeplin[.]com</li>
+<li>mayphatdienmynhat[.]com</li>
+<li>mazika2day[.]website</li>
+<li>mckenzieholtphotos[.]com</li>
+<li>mcqueentargets[.]com</li>
+<li>media360zim[.]online</li>
+<li>meshurizmirkumrusu[.]com</li>
+<li>metabolismrecovery[.]com</li>
+<li>metaldetectorpicks[.]com</li>
+<li>metalmatazaune[.]com</li>
+<li>meublessalon[.]net</li>
+<li>meufilhonasceu[.]com</li>
+<li>meximillenials[.]com</li>
+<li>michaelbadal[.]net</li>
+<li>midwestdefense[.]net</li>
+<li>midwinterfurniture[.]com</li>
+<li>milfpornograph[.]com</li>
+<li>mindfulexperiments[.]com</li>
+<li>mini4wdph[.]com</li>
+<li>miningpms[.]com</li>
+<li>minnhydro[.]com</li>
+<li>minssushi[.]com</li>
+<li>misionmua[.]com</li>
+<li>misoanime[.]com</li>
+<li>mmoharvey[.]com</li>
+<li>mo-ta-san-pham[.]com</li>
+<li>mobile1reviews[.]com</li>
+<li>mobilyumm[.]com</li>
+<li>modern-houses[.]info</li>
+<li>modrenexp[.]com</li>
+<li>modsforandroid[.]com</li>
+<li>mohamedelhagan[.]com</li>
+<li>molinemgt[.]com</li>
+<li>mollylinslifestyle[.]com</li>
+<li>momtazdarbeiranian[.]com</li>
+<li>moncouplevamal[.]com</li>
+<li>money-industry[.]com</li>
+<li>moneysavingduo[.]com</li>
+<li>montaubanbeach[.]com</li>
+<li>moreofppc[.]com</li>
+<li>mosamanagement[.]com</li>
+<li>mostamazing[.]website</li>
+<li>motorhaberleri[.]com</li>
+<li>motosierrastop[.]com</li>
+<li>mountainbikecorner[.]com</li>
+<li>movementmortgagewestcoast[.]com</li>
+<li>moverenow[.]com</li>
+<li>moviecliq[.]com</li>
+<li>movieskiduniya[.]info</li>
+<li>moviesongdrive[.]com</li>
+<li>moyburger[.]com</li>
+<li>msdemonir[.]com</li>
+<li>msrent2own[.]website</li>
+<li>muddasser[.]com</li>
+<li>mulherunica[.]online</li>
+<li>musclehealth[.]website</li>
+<li>musicforvideo[.]net</li>
+<li>mysmartcart[.]website</li>
+<li>naturabenteuerteam[.]com</li>
+<li>new-york-city-limo-service[.]com</li>
+<li>newbalancestudios[.]com</li>
+<li>newsedition[.]website</li>
+<li>newtohongkong[.]info</li>
+<li>nineheavenshealing[.]com</li>
+<li>nj-production[.]net</li>
+<li>nospointscardinaux[.]com</li>
+<li>novicetonoticeable[.]com</li>
+<li>nutritionmeetsfoodscience[.]com</li>
+<li>odisstoker[.]website</li>
+<li>ohwhatastagingsite[.]com</li>
+<li>oksanamanagementgroup[.]com</li>
+<li>olive-thai-karaoke[.]com</li>
+<li>oncallplumbingofli[.]com</li>
+<li>oncarrot[.]com</li>
+<li>onlinedeegree[.]online</li>
+<li>onlinehelp[.]website</li>
+<li>onlinernprograms[.]info</li>
+<li>onyxstaffingagency[.]com</li>
+<li>outcallentertainmentxxx[.]com</li>
+<li>outsourcingtrainingcenter[.]com</li>
+<li>pandulabandaraphotography[.]com</li>
+<li>paolaricaurte[.]net</li>
+<li>paracrafts[.]website</li>
+<li>parentresources[.]info</li>
+<li>parisblockchainweeksummit[.]com</li>
+<li>partycake[.]online</li>
+<li>pepperspraychoices[.]com</li>
+<li>pestcontrollocalwa[.]com</li>
+<li>phukhoaphucminhtam[.]com</li>
+<li>piccoloparadisobeverlyhills[.]com</li>
+<li>pinoytambayanhd[.]info</li>
+<li>pompanogaragedoorrepair[.]com</li>
+<li>pompes-funebres-blouin-jego[.]com</li>
+<li>pompes-funebres-du-chateau[.]com</li>
+<li>precioushealthandwellness[.]com</li>
+<li>proformancebaseballacademy[.]com</li>
+<li>promoprint[.]online</li>
+<li>propakistani[.]website</li>
+<li>publichealthnw[.]org</li>
+<li>qhiroofingsolarcontractors[.]com</li>
+<li>quadrantinvestmentgroupllc[.]com</li>
+<li>quantumstudents[.]online</li>
+<li>quickcarinsurance[.]info</li>
+<li>raissa[.]online</li>
+<li>rajasthani[.]website</li>
+<li>ralphbellis[.]website</li>
+<li>ranchocucamongaplumbinginc[.]com</li>
+<li>randlbrand[.]website</li>
+<li>rbvrrkarimnagarreddysociety[.]com</li>
+<li>reallyawesomeappfactory[.]com</li>
+<li>realmediterraneanparadise[.]com</li>
+<li>recolecciondedesperdicios[.]com</li>
+<li>reeltalkwithchuckandpam[.]com</li>
+<li>refugiosloan[.]website</li>
+<li>renovation-alexdisa-paris[.]com</li>
+<li>rentalsecrets[.]net</li>
+<li>restrive[.]online</li>
+<li>retouchingwedding[.]com</li>
+<li>reviewplus[.]website</li>
+<li>robertnguyen[.]website</li>
+<li>ropamadeinusa[.]com</li>
+<li>rosettefedora[.]com</li>
+<li>roshinteriors[.]com</li>
+<li>royalartgallery[.]online</li>
+<li>roywatkins[.]website</li>
+<li>rtvelvendrell[.]com</li>
+<li>ruudacflorida[.]com</li>
+<li>sabbiirahamed[.]com</li>
+<li>salimahsumbar[.]com</li>
+<li>sandovalcarpetcleaningllc[.]com</li>
+<li>sangamnernews[.]com</li>
+<li>sangothanhnam[.]com</li>
+<li>sarbaz[.]online</li>
+<li>sarumakyachay[.]com</li>
+<li>sasitamircisi[.]com</li>
+<li>satvahosting[.]website</li>
+<li>saudagartenda[.]com</li>
+<li>savvylifetips[.]com</li>
+<li>scarbabunforum[.]info</li>
+<li>schonewohnung[.]com</li>
+<li>screenwiki[.]website</li>
+<li>sehitliklerimiz[.]online</li>
+<li>sergioconner[.]website</li>
+<li>servimarqui[.]website</li>
+<li>servingandsightseeing[.]com</li>
+<li>sewaalatcampingjogja[.]com</li>
+<li>sgproperty[.]website</li>
+<li>shahiltoursandtravels[.]com</li>
+<li>sharingjoyhymnandbook[.]com</li>
+<li>shifaadialysiscenter[.]com</li>
+<li>shopbuildingmaterialx[.]com</li>
+<li>shreeganeshtourandtravels[.]com</li>
+<li>shysbathandcandlebakery[.]online</li>
+<li>skenterprises[.]net</li>
+<li>sketchacademy[.]net</li>
+<li>skupnieruchomoscizagotowke[.]com</li>
+<li>smitemedia[.]website</li>
+<li>southfloridastaffinggroup[.]com</li>
+<li>springfieldboardofrealtors[.]com</li>
+<li>sribnotravels[.]info</li>
+<li>starcomidachinafuencarral[.]online</li>
+<li>stonelegends[.]website</li>
+<li>stonetowerminiatures[.]com</li>
+<li>str8upmentoringfoundation[.]com</li>
+<li>studiopsychologiczne[.]com</li>
+<li>successhatch[.]website</li>
+<li>sulminaspneus[.]net</li>
+<li>suministrosyequiposltda[.]com</li>
+<li>sunilwaghale[.]website</li>
+<li>super-deals[.]website</li>
+<li>superbfightmarketing[.]com</li>
+<li>tarotyvidenciavalentina[.]com</li>
+<li>taxi-aeroport-roissy[.]com</li>
+<li>tayloracademyofmusic[.]com</li>
+<li>teamsolutionsconsulting[.]com</li>
+<li>technogeek[.]website</li>
+<li>tecnologiaplay[.]net</li>
+<li>tecnologiaytendencia[.]com</li>
+<li>tekken3apkmod[.]com</li>
+<li>telenergia[.]eu</li>
+<li>tendenciasdeinternet[.]com</li>
+<li>terrehappy[.]website</li>
+<li>thaigoodsmart[.]com</li>
+<li>thaisagostini[.]com</li>
+<li>the-diamond-credit-center[.]com</li>
+<li>thecabanadogs[.]com</li>
+<li>thecabovillas[.]com</li>
+<li>thechamberick[.]com</li>
+<li>thecowsareout[.]net</li>
+<li>thecuratedtravelcollection[.]com</li>
+<li>thecustomarmy[.]com</li>
+<li>theeightbells[.]net</li>
+<li>theemeraldrecruitinggroup[.]com</li>
+<li>thegreatcommissionpodcast[.]com</li>
+<li>thehealthy[.]website</li>
+<li>theinsidehome[.]com</li>
+<li>thelamichhane[.]com</li>
+<li>theleejackson[.]com</li>
+<li>themindpuzzle[.]com</li>
+<li>theresourcein[.]net</li>
+<li>theuppercut[.]website</li>
+<li>timesindia[.]website</li>
+<li>top100burgers[.]com</li>
+<li>topfullmoon[.]website</li>
+<li>topnewfashion[.]com</li>
+<li>toptechoffers[.]com</li>
+<li>toptenonworld[.]com</li>
+<li>traceyourfoodprint[.]org</li>
+<li>traffik77[.]com</li>
+<li>trascendentalarquitectura[.]com</li>
+<li>travelgoals[.]website</li>
+<li>travelstory[.]website</li>
+<li>tricksdaily[.]website</li>
+<li>trilbiche[.]com</li>
+<li>tripitiew[.]com</li>
+<li>triptogig[.]com</li>
+<li>trongphuc[.]com</li>
+<li>trunghoc[.]online</li>
+<li>truyenlon[.]com</li>
+<li>tsurigear[.]com</li>
+<li>tuhlaya-pizda[.]info</li>
+<li>tumergrup[.]com</li>
+<li>turbo-one[.]com</li>
+<li>turismointernacionalonline[.]com</li>
+<li>turnerbiopharmaconsulting[.]com</li>
+<li>tvkidunia[.]com</li>
+<li>txcannaco[.]com</li>
+<li>tyagineha[.]com</li>
+<li>uberiboka[.]com</li>
+<li>valerieclementphotography[.]com</li>
+<li>viraltalks[.]website</li>
+<li>visafromindia[.]net</li>
+<li>visualmarketingypublicidad[.]com</li>
+<li>vitaepreno[.]online</li>
+<li>wardwealthmanagementgroup[.]com</li>
+<li>watch-hindi-movies-online[.]com</li>
+<li>weaving[.]online</li>
+<li>werecookingrestaurantsusa[.]com</li>
+<li>windofchange[.]online</li>
+<li>wpchampion[.]website</li>
+<li>www[.]123graffiti[.]com</li>
+<li>www[.]acceptcreditcards-freemachine[.]com</li>
+<li>www[.]accompagnatori[.]online</li>
+<li>www[.]certifiedfeti[.]com</li>
+<li>www[.]cheapraybanfreeshipping[.]com</li>
+<li>www[.]cheapwatches[.]website</li>
+<li>www[.]chrisgreigandthemerchants[.]com</li>
+<li>www[.]cooperslidingdoorrepair[.]com</li>
+<li>www[.]coral-gables-waterfront[.]com</li>
+<li>www[.]delineavit-architecture[.]com</li>
+<li>www[.]delrayslidingdoorrepair[.]com</li>
+<li>www[.]diariolaindustriatrujillo[.]com</li>
+<li>www[.]discounthydroflaskcheap[.]com</li>
+<li>www[.]edmaudlin[.]com</li>
+<li>www[.]feedersgame[.]com</li>
+<li>www[.]fildactualite[.]com</li>
+<li>www[.]fischcharters[.]com</li>
+<li>www[.]fisj-official[.]com</li>
+<li>www[.]fullhdmoviez[.]net</li>
+<li>www[.]gacostore[.]com</li>
+<li>www[.]gadget-nations[.]net</li>
+<li>www[.]garagedoorrepairhaworth[.]com</li>
+<li>www[.]garagedoorrepairparamus[.]com</li>
+<li>www[.]gatodourado[.]com</li>
+<li>www[.]gingkofarms[.]com</li>
+<li>www[.]gironacidade[.]net</li>
+<li>www[.]gnarmasters[.]com</li>
+<li>www[.]goaugmentor[.]com</li>
+<li>www[.]graphicspapers[.]net</li>
+<li>www[.]greatpeters[.]com</li>
+<li>www[.]group-capri[.]com</li>
+<li>www[.]groupejados[.]com</li>
+<li>www[.]gustavomata[.]com</li>
+<li>www[.]halterophilie-musculation[.]com</li>
+<li>www[.]handbagsdistributorfactory[.]com</li>
+<li>www[.]homebuyeringrandprairie[.]com</li>
+<li>www[.]hopevacay[.]com</li>
+<li>www[.]i-c-p-inc[.]com</li>
+<li>www[.]ibatsystem[.]com</li>
+<li>www[.]ibksplace[.]com</li>
+<li>www[.]iceongeist[.]com</li>
+<li>www[.]ideiinpractica[.]com</li>
+<li>www[.]ifretmusic[.]com</li>
+<li>www[.]ilcinpromosyon[.]com</li>
+<li>www[.]ilkbetbonus[.]com</li>
+<li>www[.]ilkbetgiris[.]com</li>
+<li>www[.]ilpadellino[.]com</li>
+<li>www[.]importmada[.]com</li>
+<li>www[.]indigo-line[.]com</li>
+<li>www[.]inicarane[.]com</li>
+<li>www[.]instantbusinesslistings[.]com</li>
+<li>www[.]investigacionsobreeleccema[.]com</li>
+<li>www[.]irmadrinziu[.]com</li>
+<li>www[.]islandgreeneast[.]info</li>
+<li>www[.]jmkhealthcare[.]com</li>
+<li>www[.]jupitergaragedoorrepair[.]com</li>
+<li>www[.]kanrel[.]com</li>
+<li>www[.]klenamventures[.]com</li>
+<li>www[.]lagocciadacqua[.]com</li>
+<li>www[.]lasatisfaction[.]com</li>
+<li>www[.]letsgetitstore[.]com</li>
+<li>www[.]licmerchant[.]website</li>
+<li>www[.]lihuidachaoshi[.]com</li>
+<li>www[.]lilywebbmysteries[.]com</li>
+<li>www[.]llcgoldenhomes[.]com</li>
+<li>www[.]martinowithanolive[.]com</li>
+<li>www[.]marygospe[.]com</li>
+<li>www[.]massme[.]fr</li>
+<li>www[.]maudlinrealtygroup[.]com</li>
+<li>www[.]mcqueentargets[.]com</li>
+<li>www[.]medshingepatil[.]com</li>
+<li>www[.]meilleursfilmsdvd[.]com</li>
+<li>www[.]mentorshelponline[.]com</li>
+<li>www[.]meshurizmirkumrucusu[.]com</li>
+<li>www[.]meublessalon[.]net</li>
+<li>www[.]mindable[.]health</li>
+<li>www[.]minnhydro[.]com</li>
+<li>www[.]minssushi[.]com</li>
+<li>www[.]mithostel[.]com</li>
+<li>www[.]money-industry[.]com</li>
+<li>www[.]moverenow[.]com</li>
+<li>www[.]moviecliq[.]com</li>
+<li>www[.]moyburger[.]com</li>
+<li>www[.]mrandmrsthomas[.]fr</li>
+<li>www[.]mutlusonlu[.]xyz</li>
+<li>www[.]naturalcure[.]website</li>
+<li>www[.]naturaltoys[.]online</li>
+<li>www[.]naturelovingenergy[.]com</li>
+<li>www[.]new-york-city-limo-service[.]com</li>
+<li>www[.]nextgenerationfaithfulness[.]com</li>
+<li>www[.]offersforyourhouse[.]com</li>
+<li>www[.]oldschoolsurfshop[.]com</li>
+<li>www[.]parentresources[.]info</li>
+<li>www[.]pneumoniavaccinesresearch[.]com</li>
+<li>www[.]pompanogaragedoorrepair[.]com</li>
+<li>www[.]raceacrossamericachallenge[.]com</li>
+<li>www[.]ranchocucamongaplumbinginc[.]com</li>
+<li>www[.]restaurantefincadelaribera[.]com</li>
+<li>www[.]roshinteriors[.]com</li>
+<li>www[.]rtvelvendrell[.]com</li>
+<li>www[.]saglamkarotcu[.]com</li>
+<li>www[.]sauvaige[.]com</li>
+<li>www[.]shivamloanconsultancy[.]com</li>
+<li>www[.]suministrosyequiposltda[.]com</li>
+<li>www[.]superbfightmarketing[.]com</li>
+<li>www[.]tengxunyunyhw[.]com</li>
+<li>www[.]tetrasysgroup[.]com</li>
+<li>www[.]the-diamond-club[.]com</li>
+<li>www[.]thecatpumpkin[.]com</li>
+<li>www[.]thechamberick[.]com</li>
+<li>www[.]thefionastarr[.]com</li>
+<li>www[.]theleejackson[.]com</li>
+<li>www[.]topnewfashion[.]com</li>
+<li>www[.]traceotop[.]com</li>
+<li>www[.]trascendentalarquitectura[.]com</li>
+<li>www[.]veranime[.]online</li>
+<li>www[.]werecookingrestaurantsusa[.]com</li>
+<li>www[.]westchesterrestorations[.]com</li>
+<li>www[.]whitecottagehomeandliving[.]com</li>
+<li>www[.]yedeklemesunucusu[.]com</li>
+<li>www[.]zettlerintegratedsolutions[.]com</li>
+<li>wwwnutricionistalinacorpus[.]com</li>
+<li>xiaomistore[.]website</li>
+<li>yelletqazan[.]com</li>
+<li>yenisahracilingir[.]info</li>
+<li>yomecanico7[.]website</li>
+<li>yynew1000[.]000webhostapp[.]com</li>
+<li>zettlerintegratedsolutions[.]com</li>
+</ul>
+</div> <footer id="citation" style="margin-top: 44px; padding-top: 22px; border-top: 1px solid var(--rule);"> <div class="abstract-label">§ Citation &amp; Archival Provenance</div> <div class="bibtex-box">@misc{ramilli2019ransomware,
+  title = {Ransomware, Trojan and Miner together against &quot;PIK-Group&quot;},
+  author = {Marco Ramilli},
+  year = {2019},
+  howpublished = {\url{https://marcoramilli.com/essays/ransomware-trojan-and-miner-together-against-pik-group}},
+  note = {The Living Codex — marcoramilli.com}
+}</div> <div style="margin-top: 14px; font-family: var(--mono); font-size: 11.5px;"> <a href="/essays">← Back to Essays &amp; Monographs</a> </div> </footer> </article>   </main> <aside class="margin-col" data-pagefind-ignore> <div class="sidenote"> <span class="sidenote-num">§ PROVENANCE</span>
+Authored by <strong>Marco Ramilli, Ph.D.</strong><br>
+Classification: Historical Field Note<br>
+Canonical URI: <code>/essays/ransomware-trojan-and-miner-together-against-pik-group</code> </div>  </aside> </div> <footer class="codex-footer" data-pagefind-ignore> <div class="footer-colophon-left"> <a href="/" class="footer-colophon-seal" title="Marco Ramilli — MR Ex-Libris Colophon" aria-label="Marco Ramilli Home"> <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 135 143" width="15" height="15" aria-hidden="true"> <path d="M63.8869 21.4264C67.1083 14.3751 70.3248 7.32377 73.5462 0.272461C82.6621 0.380115 91.778 0.487768 100.899 0.600315C117.818 8.24372 129.108 24.6854 130.097 43.1235C131.057 61.0723 122.107 78.2088 106.793 87.7899C115.938 105.954 125.079 124.113 134.224 142.277H109.476C101.589 125.063 93.702 107.853 85.815 90.6379H60.8516L72.3566 68.29L95.8023 68.0747C105.466 64.4536 111.88 55.2981 111.865 45.2912C111.846 34.3301 104.115 24.5092 93.09 21.7494C83.3573 21.6417 73.6246 21.534 63.8918 21.4215L63.8869 21.4264Z" fill="currentColor"></path> <path d="M19.3586 141.849H0.460938V0.272461H19.3586C29.5784 20.9861 39.8029 41.6998 50.0227 62.4134C47.4593 69.7819 44.896 77.1456 42.3326 84.5141C34.6425 70.0998 26.9523 55.6855 19.2574 41.2711C19.2911 74.7954 19.3249 108.32 19.3586 141.849Z" fill="currentColor"></path> </svg> </a> <span class="footer-colophon-divider" aria-hidden="true"></span> <div> <span>© 2007–2027 MARCO RAMILLI, PH.D. · EDITION 7A (THE LIVING CODEX)</span> <span style="margin-left: 10px;">
+· <a href="/rss.xml">RSS 2.0</a> </span> </div> </div> <div class="footer-socials" aria-label="Verified Social Channels & Live Audience"> <a href="https://x.com/Marco_Ramilli" target="_blank" rel="noopener noreferrer" class="social-pill" id="footer-x-link" title="Follow Marco Ramilli on X"> <span>𝕏 @Marco_Ramilli</span> <span class="follower-count" id="footer-x-followers">4.43K FOLLOWERS</span> </a> <a href="https://www.linkedin.com/in/marcoramilli" target="_blank" rel="noopener noreferrer" class="social-pill" id="footer-li-link" title="Connect with Marco Ramilli on LinkedIn"> <span>IN /in/marcoramilli</span> <span class="follower-count" id="footer-li-followers">20.1K FOLLOWERS</span> </a> </div> </footer> </div> <!-- Cmd+K Instant Codex Search Modal (Pagefind + Live Dev Fallback) --> <div class="search-backdrop" id="search-backdrop" aria-hidden="true" data-pagefind-ignore> <div class="search-modal" role="dialog" aria-modal="true" aria-label="Search The Living Codex"> <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;"> <span class="abstract-label" style="margin-bottom:0;">§ Search Across 803 Essays &amp; Papers</span> <button type="button" id="close-search-btn" style="background:none;border:none;font-family:var(--mono);font-size:11px;cursor:pointer;color:var(--muted);">
+[ESC]
+</button> </div> <input type="search" id="codex-search-input" class="search-input" placeholder="Search titles, malware, ROP, HTTPS, provenance, philosophy…" autocomplete="off"> <div id="codex-search-results"> <p style="font-family:var(--mono);font-size:11.5px;color:var(--muted);">
+Type at least 2 characters to search 18+ years of writing and academic publications.
+</p> </div> </div> </div> <script>
+      (() => {
+        // Auto-refresh live X & LinkedIn follower counters from /data/socials.json
+        fetch('/data/socials.json', { cache: 'no-cache' })
+          .then((r) => (r.ok ? r.json() : null))
+          .then((d) => {
+            if (!d) return;
+            const xEl = document.getElementById('footer-x-followers');
+            const liEl = document.getElementById('footer-li-followers');
+            const topX = document.getElementById('top-x-followers');
+            const topLi = document.getElementById('top-li-followers');
+            if (xEl && d.x_followers) xEl.textContent = `${d.x_followers} FOLLOWERS`;
+            if (liEl && d.linkedin_followers) liEl.textContent = `${d.linkedin_followers} FOLLOWERS`;
+            if (topX && d.x_followers) topX.textContent = d.x_followers;
+            if (topLi && d.linkedin_followers) topLi.textContent = d.linkedin_followers;
+          })
+          .catch(() => {});
+
+        const backdrop = document.getElementById('search-backdrop');
+        const openBtn = document.getElementById('open-search-btn');
+        const closeBtn = document.getElementById('close-search-btn');
+        const input = document.getElementById('codex-search-input');
+        const resultsBox = document.getElementById('codex-search-results');
+
+        let pagefind = null;
+        let fallbackIndex = null;
+        let searchInitialized = false;
+
+        async function initSearchEngine() {
+          if (searchInitialized) return;
+          searchInitialized = true;
+          try {
+            const pfPath = '/pagefind/pagefind.js';
+            pagefind = await import(/* @vite-ignore */ pfPath);
+            await pagefind.init();
+          } catch {
+            try {
+              const res = await fetch('/api/search-index.json');
+              if (res.ok) fallbackIndex = await res.json();
+            } catch {
+              fallbackIndex = [];
+            }
+          }
+        }
+
+        function openModal() {
+          backdrop.classList.add('open');
+          backdrop.setAttribute('aria-hidden', 'false');
+          initSearchEngine();
+          setTimeout(() => input && input.focus(), 20);
+        }
+
+        function closeModal() {
+          backdrop.classList.remove('open');
+          backdrop.setAttribute('aria-hidden', 'true');
+        }
+
+        openBtn?.addEventListener('click', openModal);
+        closeBtn?.addEventListener('click', closeModal);
+        backdrop?.addEventListener('click', (e) => {
+          if (e.target === backdrop) closeModal();
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+            e.preventDefault();
+            if (backdrop.classList.contains('open')) closeModal();
+            else openModal();
+          } else if (e.key === 'Escape' && backdrop.classList.contains('open')) {
+            closeModal();
+          }
+        });
+
+        input?.addEventListener('input', async () => {
+          const q = input.value.trim();
+          if (q.length < 2) {
+            resultsBox.innerHTML =
+              '<p style="font-family:var(--mono);font-size:11.5px;color:var(--muted);">Type at least 2 characters to search.</p>';
+            return;
+          }
+          await initSearchEngine();
+
+          if (pagefind) {
+            const search = await pagefind.search(q);
+            const top = await Promise.all(search.results.slice(0, 14).map((r) => r.data()));
+            if (!top.length) {
+              resultsBox.innerHTML =
+                '<p style="font-family:var(--mono);font-size:11.5px;color:var(--muted);">No matching entries in corpus.</p>';
+              return;
+            }
+            resultsBox.innerHTML = top
+              .map(
+                (item) => `
+              <a class="search-hit" href="${item.url}">
+                <strong>${item.meta?.title || item.url}</strong>
+                <small>${item.excerpt || ''}</small>
+              </a>`
+              )
+              .join('');
+            return;
+          }
+
+          if (Array.isArray(fallbackIndex)) {
+            const terms = q.toLowerCase().split(/\s+/);
+            const hits = fallbackIndex
+              .filter((item) => {
+                const hay = `${item.title} ${item.meta} ${item.abstract}`.toLowerCase();
+                return terms.every((t) => hay.includes(t));
+              })
+              .slice(0, 16);
+
+            if (!hits.length) {
+              resultsBox.innerHTML =
+                '<p style="font-family:var(--mono);font-size:11.5px;color:var(--muted);">No matching entries in corpus.</p>';
+              return;
+            }
+            resultsBox.innerHTML = hits
+              .map(
+                (h) => `
+              <a class="search-hit" href="${h.url}">
+                <strong>${h.isDraft ? '[LOCAL DRAFT] ' : ''}${h.title}</strong>
+                <small>${h.meta} — ${h.abstract.slice(0, 145)}…</small>
+              </a>`
+              )
+              .join('');
+          }
+        });
+      })();
+    </script> </body> </html>

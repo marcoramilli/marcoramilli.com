@@ -1,0 +1,453 @@
+<!DOCTYPE html><html lang="en"> <head><!-- Google tag (gtag.js) — Permanent Analytics Tag --><script async src="https://www.googletagmanager.com/gtag/js?id=G-R4V3Z8C24E"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-R4V3Z8C24E');
+    </script><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Windows Auto Start Locations — Marco Ramilli, Ph.D.</title><link rel="icon" type="image/svg+xml" href="/favicon.svg"><meta name="description" content="Hi Folks, this weekend I've been involved in a interesting Windows Forensic Analysis Process. There are lots of Forensic Analysis tools around here (just ask google to see a couple of that), but in some scenarios, like for example scenarios where you wont shutdown…"><meta name="author" content="Marco Ramilli, Ph.D."><link rel="canonical" href="https://marcoramilli.com/essays/windows-auto-start-locations"><meta property="og:site_name" content="Marco Ramilli — The Living Codex"><meta property="og:type" content="article"><meta property="og:title" content="Windows Auto Start Locations — Marco Ramilli, Ph.D."><meta property="og:description" content="Hi Folks, this weekend I've been involved in a interesting Windows Forensic Analysis Process. There are lots of Forensic Analysis tools around here (just ask google to see a couple of that), but in some scenarios, like for example scenarios where you wont shutdown…"><meta property="og:url" content="https://marcoramilli.com/essays/windows-auto-start-locations"><meta property="og:image" content="https://marcoramilli.com/assets/frontispiece.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:creator" content="@Marco_Ramilli"><meta name="twitter:title" content="Windows Auto Start Locations — Marco Ramilli, Ph.D."><meta name="twitter:description" content="Hi Folks, this weekend I've been involved in a interesting Windows Forensic Analysis Process. There are lots of Forensic Analysis tools around here (just ask google to see a couple of that), but in some scenarios, like for example scenarios where you wont shutdown…"><link rel="alternate" type="application/rss+xml" title="Marco Ramilli — Essays & Monographs" href="/rss.xml"><link rel="alternate" type="text/plain" title="Marco Ramilli — LLM Citation Index" href="/llms.txt"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","@id":"https://marcoramilli.com/#person","name":"Marco Ramilli","honorificSuffix":"Ph.D.","url":"https://marcoramilli.com","jobTitle":"Founder & Deepfake Forensics / Cybersecurity Researcher","worksFor":{"@type":"Organization","name":"identifAI","url":"https://identifai.net"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"University of Bologna"},{"@type":"CollegeOrUniversity","name":"University of California, Davis"}],"knowsAbout":["Face Swapping Forensics","Deepfake Detection","AI-Generated Image Fraud","De-Generative AI","Digital Content Provenance","Malware Reverse Engineering","Cyber Threat Intelligence"],"sameAs":["https://scholar.google.com/citations?user=ZXGBsdgAAAAJ&hl=en","https://dblp.org/pid/09/2177","https://www.linkedin.com/in/marcoramilli","https://x.com/Marco_Ramilli","https://github.com/marcoramilli","https://www.ted.com/speakers/marco_ramilli","https://identifai.net"]}</script> <meta name="citation_title" content="Windows Auto Start Locations"> <meta name="citation_author" content="Marco Ramilli"> <meta name="citation_author_institution" content="identifAI"> <meta name="citation_publication_date" content="2009/10/19"> <meta name="citation_online_date" content="2009/10/19"> <meta name="citation_fulltext_html_url" content="https://marcoramilli.com/essays/windows-auto-start-locations"> <meta name="citation_language" content="en"> <meta property="article:published_time" content="2009-10-19T08:00:00Z"> <meta property="article:author" content="https://marcoramilli.com/#person"> <meta property="article:section" content="Malware &#38; APTs"> <script type="application/ld+json">{"@context":"https://schema.org","@type":["TechArticle","ScholarlyArticle"],"@id":"https://marcoramilli.com/essays/windows-auto-start-locations#article","headline":"Windows Auto Start Locations","description":"Hi Folks, this weekend I've been involved in a interesting Windows Forensic Analysis Process. There are lots of Forensic Analysis tools around here (just ask google to see a couple of that), but in some scenarios, like for example scenarios where you wont shutdown…","url":"https://marcoramilli.com/essays/windows-auto-start-locations","mainEntityOfPage":"https://marcoramilli.com/essays/windows-auto-start-locations","datePublished":"2009-10-19","dateModified":"2009-10-19","inLanguage":"en","wordCount":604,"image":"https://marcoramilli.com/assets/frontispiece.jpg","articleSection":"Malware & APTs","keywords":"Malware & APTs, Marco Ramilli, identifAI, Cybersecurity, AI Forensics","author":{"@type":"Person","@id":"https://marcoramilli.com/#person","name":"Marco Ramilli","honorificSuffix":"Ph.D.","url":"https://marcoramilli.com"},"publisher":{"@type":"Person","@id":"https://marcoramilli.com/#person","name":"Marco Ramilli"}}</script> <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous"><link rel="stylesheet" href="/_astro/about.BEdoWkG7.css"></head> <body> <div class="wrap"> <header class="codex-top"> <div class="codex-brand"> <a href="/" class="brand-lockup"> <span class="brand-spark" aria-hidden="true">✦</span> <span class="brand-title">MARCO RAMILLI</span> </a> <span class="brand-sub">Ph.D. · Entrepreneur, Essays &amp; Research</span> </div> <nav class="codex-nav" aria-label="Primary"> <a href="/essays" class="nav-pill active">Essays</a> <a href="/notes" class="nav-pill ">Notes</a> <a href="/talks" class="nav-pill ">Talks</a> <a href="/papers" class="nav-pill ">Papers</a> <a href="/ventures" class="nav-pill ">Ventures</a> <a href="/mentions" class="nav-pill ">Mentions</a> <a href="/about" class="nav-pill ">About</a> <button type="button" class="search-trigger" id="open-search-btn" title="Search Codex (⌘K)">
+Search ⌘K
+</button> </nav> </header> <div class="sub-ledger"> <span>
+CORPUS: 766 ARTICLES (2007–2026) ·  <a href="/notes">3 TECHNICAL NOTES</a> · <a href="/talks">62 TALKS &amp; MEDIA</a> ·  37 ACADEMIC PAPERS · 361,400 WORDS ·  <a href="/mentions">1,067 PRESS CITATIONS</a>   </span> <span>
+SYNDICATION: <a href="/rss.xml">RSS</a> ·  <a href="https://www.linkedin.com/in/marcoramilli" target="_blank" rel="noopener">
+LINKEDIN (<span id="top-li-followers">20.1K</span>)
+</a> 
+·  <a href="https://x.com/Marco_Ramilli" target="_blank" rel="noopener">
+X (<span id="top-x-followers">4.43K</span>)
+</a> </span> </div> <div class="codex-grid"> <aside class="dir-col" data-pagefind-ignore> <figure class="portrait-plate"> <a href="/"> <img src="/assets/frontispiece.jpg" alt="Marco Ramilli Portrait"> </a> <figcaption class="plate-caption"> <strong>FIG. 01 · M. RAMILLI</strong> <span>CESENA · LONDON</span> </figcaption> </figure> <div class="dir-heading">I. Built &amp; Backed</div> <ul class="dir-list"> <li><a href="/ventures#identifai">identifAI</a><span>2024–</span></li> <li><a href="/ventures#digwise">Digwise Capital</a><span>VC</span></li> <li><a href="/ventures#palantir">Palantir Tech.</a><span>PLTR</span></li> <li><a href="/ventures#yoroi">Yoroi (→ Tinexta)</a><span>2015–24</span></li> <li><a href="/ventures#simplenetworks">SimpleNetworks</a><span>2009–26</span></li> </ul> <div class="dir-heading">II. Open &amp; Empirical</div> <ul class="dir-list"> <li><a href="/papers/quantifying-the-ai-technical-debt">SynthScan Data</a><span>Open</span></li> <li> <a href="/slopcodemonitor" style>
+SlopCodeMonitor
+</a> <span>Live</span> </li> <li> <a href="/vc-telemetry" style>
+VC Telemetry
+</a> <span>Live</span> </li> </ul> <div class="dir-heading"> <a href="/books" style="color: inherit;">
+III. Published Books
+</a> </div> <ul class="dir-list" style> <li> <a href="/books#security-testing-methodology" style>
+Security Testing
+</a> <span>2012</span> </li> <li> <a href="/books#electronic-voting-systems" style>
+Electronic Voting
+</a> <span>2010</span> </li> </ul>  <div class="dir-heading">IV. Codex Taxonomy</div> <ul class="dir-list" style="margin-bottom: 0;"> <li> <a href="/essays?cat=ai-provenance">AI &amp; Provenance</a> <span>41</span> </li><li> <a href="/essays?cat=cyber-defense">Cyber Defense</a> <span>476</span> </li><li> <a href="/essays?cat=malware-apt">Malware &amp; APTs</a> <span>226</span> </li><li> <a href="/essays?cat=philosophy">Philosophy &amp; Ethics</a> <span>18</span> </li><li> <a href="/essays?cat=venture">Venture &amp; Company Building</a> <span>8</span> </li> <li> <a href="/notes">Technical Notes</a> <span>3</span> </li> <li> <a href="/talks">Talks &amp; Media</a> <span>62</span> </li> <li> <a href="/papers">Academic Papers</a> <span>37</span> </li> <li> <a href="/books">Published Books</a> <span>2</span> </li> <li> <a href="/mentions">Press &amp; Mentions</a> <span>1067</span> </li> <li> <a href="/essays">Full Chronology</a> <span>766</span> </li>  </ul>  </aside> <main data-pagefind-body>   <article> <header style="border-bottom: 1px solid var(--rule); padding-bottom: 22px; margin-bottom: 28px;"> <div class="mono-meta">  <span>2009-10-19</span> <span>· MALWARE &amp; APTS</span>  <span>· 604 WORDS (3 MIN READ)</span> </div> <h1 style="font-size: 34px; font-weight: 600; line-height: 1.18; margin-bottom: 10px;"> Windows Auto Start Locations </h1>  </header>  <div class="prose"><p>Hi Folks,</p>
+<p>this weekend I&#39;ve been involved in a interesting Windows Forensic Analysis Process. There are lots of Forensic Analysis tools around here (just ask google to see a couple of that), but in some scenarios, like for example scenarios where you wont shutdown the machine, you might find some troubles to install new security tools because some malware make it impossible.</p>
+<p>In these and other situations is still useful knowing where Auto Start Locations are in Windows XP and Windows VISTA (I dunno yet Windows 7, and for older Windows these location might be different).</p>
+<p>Reading different blogs, forum and some good book, I learned some interesting places where find out malware and viruses,and today I wanna point out these interesting places where the penetrator should investigate. I don&#39;t think the following list complete, but anyway... stay tuned for more upgrades.</p>
+<p>Some useful variables to make the list shorter:</p>
+<p>HKLM : HKEY_LOCAL_MACHINE</p>
+<p>HKCU : HKEY_CURRENT_USER</p>
+<p>HKCR : HKEY_CLASSES_ROOT</p>
+<p>%windir% : The Windows Directory. Can be C:Windows or C:WINNT or anything, depending on the location, the OS &amp; the customization of the OS!</p>
+<p>%USERPROFILE% : Normally is C:Documents and Settings, depending on the installation location.</p>
+<p>%ALLUSERSPROFILE% : Normally is C:Documents and SettingsAll Users, depending on the installation location.</p>
+<blockquote>
+<p>Register locations:</p>
+<ol>
+<li><p>HKLMSystemCurrentControlSetControlTerminal ServerWdsrdpwdStartupPrograms</p>
+</li>
+<li><p>HKLMSOFTWAREMicrosoftWindows NTCurrentVersionWinlogonAppSetup</p>
+</li>
+<li><p>HKLMSoftwarePoliciesMicrosoftWindowsSystemScriptsStartup</p>
+</li>
+<li><p>HKCUSoftwarePoliciesMicrosoftWindowsSystemScriptsLogon</p>
+</li>
+<li><p>HKLMSoftwarePoliciesMicrosoftWindowsSystemScriptsLogon</p>
+</li>
+<li><p>HKLMSOFTWAREMicrosoftWindows NTCurrentVersionWinlogonUserinit</p>
+</li>
+<li><p>HKCUSoftwareMicrosoftWindowsCurrentVersionPoliciesSystemShell</p>
+</li>
+<li><p>HKCUSOFTWAREMicrosoftWindows NTCurrentVersionWinlogonShell</p>
+</li>
+<li><p>HKLMSoftwareMicrosoftWindowsCurrentVersionPoliciesSystemShell</p>
+</li>
+<li><p>HKLMSOFTWAREMicrosoftWindows NTCurrentVersionWinlogonShell</p>
+</li>
+<li><p>HKLMSOFTWAREMicrosoftWindows NTCurrentVersionWinlogonTaskman</p>
+</li>
+<li><p>HKLMSOFTWAREMicrosoftWindows NTCurrentVersionTerminal ServerInstallSoftwareMicrosoftWindowsCurrentVersionRunonce</p>
+</li>
+<li><p>HKLMSOFTWAREMicrosoftWindows NTCurrentVersionTerminal ServerInstallSoftwareMicrosoftWindowsCurrentVersionRunonceEx</p>
+</li>
+<li><p>HKLMSOFTWAREMicrosoftWindows NTCurrentVersionTerminal ServerInstallSoftwareMicrosoftWindowsCurrentVersionRun</p>
+</li>
+<li><p>HKLMSOFTWAREMicrosoftWindowsCurrentVersionRun</p>
+</li>
+<li><p>HKLMSOFTWAREMicrosoftWindowsCurrentVersionRunOnceEx</p>
+</li>
+<li><p>HKLMSOFTWAREMicrosoftWindowsCurrentVersionRunOnce</p>
+</li>
+<li><p>HKCUSoftwareMicrosoftWindows NTCurrentVersionWindowsLoad</p>
+</li>
+<li><p>HKCUSoftwareMicrosoftWindows NTCurrentVersionWindowsRun</p>
+</li>
+<li><p>HKLMSOFTWAREMicrosoftWindowsCurrentVersionPoliciesExplorerRun</p>
+</li>
+<li><p>HKCUSoftwareMicrosoftWindowsCurrentVersionPoliciesExplorerRun</p>
+</li>
+<li><p>HKCUSoftwareMicrosoftWindowsCurrentVersionRun</p>
+</li>
+<li><p>HKCUSoftwareMicrosoftWindowsCurrentVersionRunOnce</p>
+</li>
+<li><p>HKCUSoftwareMicrosoftWindowsCurrentVersionRunOnceSetup</p>
+</li>
+<li><p>HKCUSOFTWAREMicrosoftWindows NTCurrentVersionTerminal
+ServerInstallSoftwareMicrosoftWindowsCurrentVersionRunonce</p>
+</li>
+<li><p>HKCUSOFTWAREMicrosoftWindows NTCurrentVersionTerminal ServerInstallSoftwareMicrosoftWindowsCurrentVersionRunonceEx</p>
+</li>
+<li><p>HKCUSOFTWAREMicrosoftWindows NTCurrentVersionTerminal ServerInstallSoftwareMicrosoftWindowsCurrentVersionRun</p>
+</li>
+<li><p>HKLMSOFTWAREClassesProtocolsFilter</p>
+</li>
+<li><p>HKLMSOFTWAREClassesProtocolsHandler</p>
+</li>
+<li><p>HKCUSOFTWAREMicrosoftInternet ExplorerDesktopComponents</p>
+</li>
+<li><p>HKLMSOFTWAREMicrosoftActive SetupInstalled Components</p>
+</li>
+<li><p>HKCUSOFTWAREMicrosoftActive SetupInstalled Components</p>
+</li>
+<li><p>HKLMSOFTWAREMicrosoftWindowsCurrentVersionExplorerSharedTaskScheduler</p>
+</li>
+<li><p>HKLMSOFTWAREMicrosoftWindowsCurrentVersionShellServiceObjectDelayLoad</p>
+</li>
+<li><p>HKCUSOFTWAREMicrosoftWindowsCurrentVersionShellServiceObjectDelayLoad</p>
+</li>
+<li><p>HKLMSoftwareMicrosoftWindowsCurrentVersionExplorerShellExecuteHooks</p>
+</li>
+<li><p>HKCUSoftwareClasses*ShellExContextMenuHandlers</p>
+</li>
+<li><p>HKLMSoftwareClasses*ShellExContextMenuHandlers</p>
+</li>
+<li><p>HKCUSoftwareClassesAllFileSystemObjectsShellExContextMenuHandlers</p>
+</li>
+<li><p>HKLMSoftwareClassesAllFileSystemObjectsShellExContextMenuHandlers</p>
+</li>
+<li><p>HKCUSoftwareClassesFolderShellExContextMenuHandlers</p>
+</li>
+<li><p>HKLMSoftwareClassesFolderShellExContextMenuHandlers</p>
+</li>
+<li><p>HKCUSoftwareClassesDirectoryShellExContextMenuHandlers</p>
+</li>
+<li><p>HKLMSoftwareClassesDirectoryShellExContextMenuHandlers</p>
+</li>
+<li><p>HKCUSoftwareClassesDirectoryBackgroundShellExContextMenuHandlers</p>
+</li>
+<li><p>HKLMSoftwareClassesDirectoryBackgroundShellExContextMenuHandlers</p>
+</li>
+<li><p>HKCUSoftwareClassesFolderShellexColumnHandlers</p>
+</li>
+<li><p>HKLMSoftwareClassesFolderShellexColumnHandlers</p>
+</li>
+<li><p>HKCUSoftwareMicrosoftWindowsCurrentVersionExplorerShellIconOverlayIdentifiers</p>
+</li>
+<li><p>HKLMSoftwareMicrosoftWindowsCurrentVersionExplorerShellIconOverlayIdentifiers</p>
+</li>
+<li><p>HKCUSoftwareMicrosoftCtfLangBarAddin</p>
+</li>
+<li><p>HKLMSoftwareMicrosoftCtfLangBarAddin</p>
+</li>
+<li><p>HKCUSoftwareMicrosoftWindowsCurrentVersionShell ExtensionsApproved</p>
+</li>
+<li><p>HKLMSoftwareMicrosoftWindowsCurrentVersionShell ExtensionsApproved</p>
+</li>
+<li><p>HKLMSoftwareMicrosoftWindowsCurrentVersionExplorerBrowser Helper Objects</p>
+</li>
+<li><p>HKCUSoftwareMicrosoftInternet ExplorerUrlSearchHooks</p>
+</li>
+<li><p>HKLMSoftwareMicrosoftInternet ExplorerToolbar</p>
+</li>
+<li><p>HKCUSoftwareMicrosoftInternet ExplorerExplorer Bars</p>
+</li>
+<li><p>HKLMSoftwareMicrosoftInternet ExplorerExplorer Bars</p>
+</li>
+<li><p>HKCUSoftwareMicrosoftInternet ExplorerExtensions</p>
+</li>
+<li><p>HKLMSoftwareMicrosoftInternet ExplorerExtensions</p>
+</li>
+<li><p>HKLMSystemCurrentControlSetServices</p>
+</li>
+<li><p>HKLMSystemCurrentControlSetServices</p>
+</li>
+<li><p>HKLMSystemCurrentControlSetControlSession ManagerBootExecute</p>
+</li>
+<li><p>HKLMSystemCurrentControlSetControlSession ManagerSetupExecute</p>
+</li>
+<li><p>HKLMSystemCurrentControlSetControlSession ManagerExecute</p>
+</li>
+<li><p>HKLMSoftwareMicrosoftWindows NTCurrentVersionImage File Execution Options</p>
+</li>
+<li><p>HKLMSoftwareMicrosoftCommand ProcessorAutorun</p>
+</li>
+<li><p>HKCUSoftwareMicrosoftCommand ProcessorAutorun</p>
+</li>
+<li><p>HKLMSOFTWAREClassesExefileShellOpenCommand(Default)</p>
+</li>
+<li><p>HKLMSOFTWAREMicrosoftWindows NTCurrentVersionWindowsAppinit_Dlls</p>
+</li>
+<li><p>HKLMSystemCurrentControlSetControlSession ManagerKnownDlls</p>
+</li>
+<li><p>HKLMSOFTWAREMicrosoftWindows NTCurrentVersionWinlogonSystem</p>
+</li>
+<li><p>HKLMSOFTWAREMicrosoftWindows NTCurrentVersionWinlogonUIHost</p>
+</li>
+<li><p>HKLMSOFTWAREMicrosoftWindows NTCurrentVersionWinlogonNotify</p>
+</li>
+<li><p>HKLMSOFTWAREMicrosoftWindows NTCurrentVersionWinlogonGinaDLL</p>
+</li>
+<li><p>HKCUControl PanelDesktopScrnsave.exe</p>
+</li>
+<li><p>HKLMSystemCurrentControlSetControlBootVerificationProgramImagePath</p>
+</li>
+<li><p>HKLMSystemCurrentControlSetServicesWinSock2ParametersProtocol_Catalog9</p>
+</li>
+<li><p>HKLMSYSTEMCurrentControlSetControlPrintMonitors</p>
+</li>
+<li><p>HKLMSYSTEMCurrentControlSetControlSecurityProvidersSecurityProviders</p>
+</li>
+<li><p>HKLMSYSTEMCurrentControlSetControlLsaAuthentication Packages</p>
+</li>
+<li><p>HKLMSYSTEMCurrentControlSetControlLsaNotification Packages</p>
+</li>
+<li><p>HKLMSYSTEMCurrentControlSetControlLsaSecurity Packages</p>
+</li>
+<li><p>HKLMSYSTEMCurrentControlSetControlNetworkProviderOrder</p>
+</li>
+<li><p>HKCUSoftwareMicrosoftWindows NTCurrentVersionWindowsload</p>
+</li>
+<li><p>HKCRbatfileshellopencommand @=&quot;&quot;%1&quot; %*&quot;</p>
+</li>
+<li><p>HKCRcomfileshellopencommand @=&quot;&quot;%1&quot; %*&quot;</p>
+</li>
+<li><p>HKCRexefileshellopencommand @=&quot;&quot;%1&quot; %*&quot;</p>
+</li>
+<li><p>HKCRhtafileShellOpenCommand @=&quot;&quot;%1&quot; %*&quot;</p>
+</li>
+<li><p>HKCRpiffileshellopencommand @=&quot;&quot;%1&quot; %*&quot;</p>
+</li>
+<li><p>HKLMSoftwareClassesbatfileshellopencommand</p>
+</li>
+<li><p>HKLMSoftwareClassescomfileshellopencommand</p>
+</li>
+<li><p>HKLMSoftwareClassesexefileshellopencommand</p>
+</li>
+<li><p>HKLMSoftwareClasseshtafileshellopencommand</p>
+</li>
+<li><p>HKLMSoftwareClassespiffileshellopencommand</p>
+</li>
+<li><p>HKLMSystemCurrentControlSetControlClass{4D36E96B-E325-11CE-BFC1-08002BE10318}UpperFilters</p>
+</li>
+<li><p>HKLMSoftwareMicrosoftWindows NTCurrentVersionWinlogonVmApplet</p>
+</li>
+<li><p>HKLMSoftwareMicrosoftWindows NTCurrentVersionInitFileMapping</p>
+</li>
+<li><p>HKLMSoftwareMicrosoftWindows NTCurrentVersionAedebug</p>
+</li>
+<li><p>HKLMSoftwareClassesCLSID{CLSID}Implemented Categories{00021493-0000-0000-C000-000000000046}</p>
+</li>
+<li><p>HKLMSoftwareClassesCLSID{CLSID}Implemented Categories{00021494-0000-0000-C000-000000000046}</p>
+</li>
+<li><p>HKCUSoftwareMicrosoftWindowsCurrentVersionExplorerFileExts.batApplication</p>
+</li>
+<li><p>HKCUSoftwareMicrosoftWindowsCurrentVersionExplorerFileExts.cmdApplication</p>
+</li>
+<li><p>HKCUSoftwareMicrosoftWindowsCurrentVersionExplorerFileExts.comApplication</p>
+</li>
+<li><p>HKCUSoftwareMicrosoftWindowsCurrentVersionExplorerFileExts.exeApplication</p>
+</li>
+<li><p>HKCUSoftwareMicrosoftWindowsCurrentVersionExplorerFileExts.htaApplication</p>
+</li>
+<li><p>HKCUSoftwareMicrosoftWindowsCurrentVersionExplorerFileExts.pifApplication</p>
+</li>
+<li><p>HKCUSoftwareMicrosoftWindowsCurrentVersionExplorerFileExts.scrApplication</p>
+</li>
+<li><p>HKCUSoftwareMicrosoftWindowsCurrentVersionExplorerFileExts.batProgID</p>
+</li>
+<li><p>HKCUSoftwareMicrosoftWindowsCurrentVersionExplorerFileExts.cmdProgID</p>
+</li>
+<li><p>HKCUSoftwareMicrosoftWindowsCurrentVersionExplorerFileExts.comProgID</p>
+</li>
+<li><p>HKCUSoftwareMicrosoftWindowsCurrentVersionExplorerFileExts.exeProgID</p>
+</li>
+<li><p>HKCUSoftwareMicrosoftWindowsCurrentVersionExplorerFileExts.htaProgID</p>
+</li>
+<li><p>HKCUSoftwareMicrosoftWindowsCurrentVersionExplorerFileExts.pifProgID</p>
+</li>
+<li><p>HKCUSoftwareMicrosoftWindowsCurrentVersionExplorerFileExts.scrProgID</p>
+</li>
+<li><p>HKLMSoftwareCLASSESbatfileshellopencommand @=&quot;&quot;%1&quot; %*&quot;</p>
+</li>
+<li><p>HKLMSoftwareCLASSEScomfileshellopencommand @=&quot;&quot;%1&quot; %*&quot;</p>
+</li>
+<li><p>HKLMSoftwareCLASSESexefileshellopencommand @=&quot;&quot;%1&quot; %*&quot;</p>
+</li>
+<li><p>HKLMSoftwareCLASSEShtafileShellOpenCommand @=&quot;&quot;%1&quot; %*&quot;</p>
+</li>
+<li><p>HKLMSoftwareCLASSESpiffileshellopencommand @=&quot;&quot;%1&quot; %*&quot;</p>
+</li>
+<li><p>HKCRvbsfileshellopencommand</p>
+</li>
+<li><p>HKCRvbefileshellopencommand</p>
+</li>
+<li><p>HKCRjsfileshellopencommand</p>
+</li>
+<li><p>HKCRjsefileshellopencommand</p>
+</li>
+<li><p>HKCRwshfileshellopencommand</p>
+</li>
+<li><p>HKCRwsffileshellopencommand</p>
+</li>
+<li><p>HKCRscrfileshellopencommand</p>
+</li>
+<li><p>HKLMSoftwareMicrosoftActive SetupInstalled ComponentsKeyNameStubPath=C:PathToFileFilename.exe</p>
+</li>
+</ol>
+</blockquote>
+<p>Folders Locations</p>
+<blockquote>
+<ol>
+<li>%ALLUSERSPROFILE%Start MenuProgramsStartup</li>
+<li>%USERPROFILE%Start MenuProgramsStartup</li>
+<li>%windir%Tasks</li>
+<li>%windir%System32Tasks - Windows Vista</li>
+<li>%ALLUSERSPROFILE%MicrosoftWindowsStart MenuProgramsStartup</li>
+<li>%USERPROFILE%AppDataRoamingMicrosoftWindowsStart MenuProgramsStartup</li>
+</ol>
+</blockquote>
+</div> <footer id="citation" style="margin-top: 44px; padding-top: 22px; border-top: 1px solid var(--rule);"> <div class="abstract-label">§ Citation &amp; Archival Provenance</div> <div class="bibtex-box">@misc{ramilli2009windows,
+  title = {Windows Auto Start Locations},
+  author = {Marco Ramilli},
+  year = {2009},
+  howpublished = {\url{https://marcoramilli.com/essays/windows-auto-start-locations}},
+  note = {The Living Codex — marcoramilli.com}
+}</div> <div style="margin-top: 14px; font-family: var(--mono); font-size: 11.5px;"> <a href="/essays">← Back to Essays &amp; Monographs</a> </div> </footer> </article>   </main> <aside class="margin-col" data-pagefind-ignore> <div class="sidenote"> <span class="sidenote-num">§ PROVENANCE</span>
+Authored by <strong>Marco Ramilli, Ph.D.</strong><br>
+Classification: Historical Field Note<br>
+Canonical URI: <code>/essays/windows-auto-start-locations</code> </div>  </aside> </div> <footer class="codex-footer" data-pagefind-ignore> <div class="footer-colophon-left"> <a href="/" class="footer-colophon-seal" title="Marco Ramilli — MR Ex-Libris Colophon" aria-label="Marco Ramilli Home"> <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 135 143" width="15" height="15" aria-hidden="true"> <path d="M63.8869 21.4264C67.1083 14.3751 70.3248 7.32377 73.5462 0.272461C82.6621 0.380115 91.778 0.487768 100.899 0.600315C117.818 8.24372 129.108 24.6854 130.097 43.1235C131.057 61.0723 122.107 78.2088 106.793 87.7899C115.938 105.954 125.079 124.113 134.224 142.277H109.476C101.589 125.063 93.702 107.853 85.815 90.6379H60.8516L72.3566 68.29L95.8023 68.0747C105.466 64.4536 111.88 55.2981 111.865 45.2912C111.846 34.3301 104.115 24.5092 93.09 21.7494C83.3573 21.6417 73.6246 21.534 63.8918 21.4215L63.8869 21.4264Z" fill="currentColor"></path> <path d="M19.3586 141.849H0.460938V0.272461H19.3586C29.5784 20.9861 39.8029 41.6998 50.0227 62.4134C47.4593 69.7819 44.896 77.1456 42.3326 84.5141C34.6425 70.0998 26.9523 55.6855 19.2574 41.2711C19.2911 74.7954 19.3249 108.32 19.3586 141.849Z" fill="currentColor"></path> </svg> </a> <span class="footer-colophon-divider" aria-hidden="true"></span> <div> <span>© 2007–2027 MARCO RAMILLI, PH.D. · EDITION 7A (THE LIVING CODEX)</span> <span style="margin-left: 10px;">
+· <a href="/rss.xml">RSS 2.0</a> </span> </div> </div> <div class="footer-socials" aria-label="Verified Social Channels & Live Audience"> <a href="https://x.com/Marco_Ramilli" target="_blank" rel="noopener noreferrer" class="social-pill" id="footer-x-link" title="Follow Marco Ramilli on X"> <span>𝕏 @Marco_Ramilli</span> <span class="follower-count" id="footer-x-followers">4.43K FOLLOWERS</span> </a> <a href="https://www.linkedin.com/in/marcoramilli" target="_blank" rel="noopener noreferrer" class="social-pill" id="footer-li-link" title="Connect with Marco Ramilli on LinkedIn"> <span>IN /in/marcoramilli</span> <span class="follower-count" id="footer-li-followers">20.1K FOLLOWERS</span> </a> </div> </footer> </div> <!-- Cmd+K Instant Codex Search Modal (Pagefind + Live Dev Fallback) --> <div class="search-backdrop" id="search-backdrop" aria-hidden="true" data-pagefind-ignore> <div class="search-modal" role="dialog" aria-modal="true" aria-label="Search The Living Codex"> <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;"> <span class="abstract-label" style="margin-bottom:0;">§ Search Across 803 Essays &amp; Papers</span> <button type="button" id="close-search-btn" style="background:none;border:none;font-family:var(--mono);font-size:11px;cursor:pointer;color:var(--muted);">
+[ESC]
+</button> </div> <input type="search" id="codex-search-input" class="search-input" placeholder="Search titles, malware, ROP, HTTPS, provenance, philosophy…" autocomplete="off"> <div id="codex-search-results"> <p style="font-family:var(--mono);font-size:11.5px;color:var(--muted);">
+Type at least 2 characters to search 18+ years of writing and academic publications.
+</p> </div> </div> </div> <script>
+      (() => {
+        // Auto-refresh live X & LinkedIn follower counters from /data/socials.json
+        fetch('/data/socials.json', { cache: 'no-cache' })
+          .then((r) => (r.ok ? r.json() : null))
+          .then((d) => {
+            if (!d) return;
+            const xEl = document.getElementById('footer-x-followers');
+            const liEl = document.getElementById('footer-li-followers');
+            const topX = document.getElementById('top-x-followers');
+            const topLi = document.getElementById('top-li-followers');
+            if (xEl && d.x_followers) xEl.textContent = `${d.x_followers} FOLLOWERS`;
+            if (liEl && d.linkedin_followers) liEl.textContent = `${d.linkedin_followers} FOLLOWERS`;
+            if (topX && d.x_followers) topX.textContent = d.x_followers;
+            if (topLi && d.linkedin_followers) topLi.textContent = d.linkedin_followers;
+          })
+          .catch(() => {});
+
+        const backdrop = document.getElementById('search-backdrop');
+        const openBtn = document.getElementById('open-search-btn');
+        const closeBtn = document.getElementById('close-search-btn');
+        const input = document.getElementById('codex-search-input');
+        const resultsBox = document.getElementById('codex-search-results');
+
+        let pagefind = null;
+        let fallbackIndex = null;
+        let searchInitialized = false;
+
+        async function initSearchEngine() {
+          if (searchInitialized) return;
+          searchInitialized = true;
+          try {
+            const pfPath = '/pagefind/pagefind.js';
+            pagefind = await import(/* @vite-ignore */ pfPath);
+            await pagefind.init();
+          } catch {
+            try {
+              const res = await fetch('/api/search-index.json');
+              if (res.ok) fallbackIndex = await res.json();
+            } catch {
+              fallbackIndex = [];
+            }
+          }
+        }
+
+        function openModal() {
+          backdrop.classList.add('open');
+          backdrop.setAttribute('aria-hidden', 'false');
+          initSearchEngine();
+          setTimeout(() => input && input.focus(), 20);
+        }
+
+        function closeModal() {
+          backdrop.classList.remove('open');
+          backdrop.setAttribute('aria-hidden', 'true');
+        }
+
+        openBtn?.addEventListener('click', openModal);
+        closeBtn?.addEventListener('click', closeModal);
+        backdrop?.addEventListener('click', (e) => {
+          if (e.target === backdrop) closeModal();
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+            e.preventDefault();
+            if (backdrop.classList.contains('open')) closeModal();
+            else openModal();
+          } else if (e.key === 'Escape' && backdrop.classList.contains('open')) {
+            closeModal();
+          }
+        });
+
+        input?.addEventListener('input', async () => {
+          const q = input.value.trim();
+          if (q.length < 2) {
+            resultsBox.innerHTML =
+              '<p style="font-family:var(--mono);font-size:11.5px;color:var(--muted);">Type at least 2 characters to search.</p>';
+            return;
+          }
+          await initSearchEngine();
+
+          if (pagefind) {
+            const search = await pagefind.search(q);
+            const top = await Promise.all(search.results.slice(0, 14).map((r) => r.data()));
+            if (!top.length) {
+              resultsBox.innerHTML =
+                '<p style="font-family:var(--mono);font-size:11.5px;color:var(--muted);">No matching entries in corpus.</p>';
+              return;
+            }
+            resultsBox.innerHTML = top
+              .map(
+                (item) => `
+              <a class="search-hit" href="${item.url}">
+                <strong>${item.meta?.title || item.url}</strong>
+                <small>${item.excerpt || ''}</small>
+              </a>`
+              )
+              .join('');
+            return;
+          }
+
+          if (Array.isArray(fallbackIndex)) {
+            const terms = q.toLowerCase().split(/\s+/);
+            const hits = fallbackIndex
+              .filter((item) => {
+                const hay = `${item.title} ${item.meta} ${item.abstract}`.toLowerCase();
+                return terms.every((t) => hay.includes(t));
+              })
+              .slice(0, 16);
+
+            if (!hits.length) {
+              resultsBox.innerHTML =
+                '<p style="font-family:var(--mono);font-size:11.5px;color:var(--muted);">No matching entries in corpus.</p>';
+              return;
+            }
+            resultsBox.innerHTML = hits
+              .map(
+                (h) => `
+              <a class="search-hit" href="${h.url}">
+                <strong>${h.isDraft ? '[LOCAL DRAFT] ' : ''}${h.title}</strong>
+                <small>${h.meta} — ${h.abstract.slice(0, 145)}…</small>
+              </a>`
+              )
+              .join('');
+          }
+        });
+      })();
+    </script> </body> </html>

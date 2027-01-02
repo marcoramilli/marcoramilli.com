@@ -1,0 +1,330 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Marco Ramilli — The Living Codex</title>
+    <link>https://marcoramilli.com</link>
+    <description>Essays, monographs, and cybersecurity research by Marco Ramilli, Ph.D.</description>
+    <language>en-us</language>
+    <atom:link href="https://marcoramilli.com/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>A JIT for Neural Weights: Out-of-Core MoE Inference, NVMe Streaming, and the Security Paradox of Local Frontier AI</title>
+      <link>https://marcoramilli.com/essays/a-jit-for-weights-out-of-core-moe-inference-and-local-frontier-ai</link>
+      <guid isPermaLink="true">https://marcoramilli.com/essays/a-jit-for-weights-out-of-core-moe-inference-and-local-frontier-ai</guid>
+      <pubDate>Sat, 02 Jan 2027 08:00:00 GMT</pubDate>
+      <category>Cyber Defense</category>
+      <description>A first-person systems and security audit by Marco Ramilli, Ph.D., examining two bare-metal C inference runtimes—Vincenzo Fornaro&apos;s Colibrì (JustVugg/colibri, 293,717 LoC) and its C17 modular derivative Hummingbird (prayangshuuu/hummingbird, 43,713 LoC)—that execute 552B-to-2.8T Mixture-of-Experts models on 16–64 GB consumer hardware by treating VRAM, host DRAM, and NVMe SSDs as a unified demand-paged cache hierarchy. Grounded in direct C source inspection, this essay derives the out-of-core MoE latency roofline, contrasts Colibrì&apos;s production engineering (64-bit hysteresis LFRU, 71.6% PILOT lookahead, IOSQE_ASYNC io_uring, 256-stream rANS entropy coding, and PolarQuant Walsh-Hadamard KV compression) against Hummingbird&apos;s AI-scaffolded specification drift (&apos;PROMT 43-44&apos; stubs marked &apos;100% Certified&apos;), and maps three novel attack surfaces for air-gapped enterprise deployments: NVMe expert-routing side channels, LFRU cache-thrashing DoS, and routing-prior poisoning.</description>
+    </item>
+    <item>
+      <title>Did a 109M Model Just End the LLM Era? Separating Mathematical Reality from Viral AI Clickbait in Platonic JEPAs</title>
+      <link>https://marcoramilli.com/essays/did-a-109m-model-just-end-the-llm-era-platonic-jepa-vs-ai-clickbait</link>
+      <guid isPermaLink="true">https://marcoramilli.com/essays/did-a-109m-model-just-end-the-llm-era-platonic-jepa-vs-ai-clickbait</guid>
+      <pubDate>Sat, 02 Jan 2027 08:00:00 GMT</pubDate>
+      <category>AI &amp; Provenance</category>
+      <description>A first-person mathematical and experimental audit by Marco Ramilli, Ph.D., dissecting the viral social-media claim that Randall Balestriero and Yann LeCun&apos;s preprint &apos;Proving and Improving the Platonic Representation Hypothesis with JEPAs&apos; (arXiv:2610.39302) &apos;ended the LLM era&apos; by showing a 109M-parameter model beating 72B giants with 42x less data. Grounded in the primary 37-page manuscript and Xin Li&apos;s subsequent formal critique (arXiv:2611.16182), this essay separates three genuine advances in cross-modal representation geometry from four fatal clickbait distortions: the non-generative encoder category error, hidden LLaVA/CLIP visual supervision inside the 940M Recap-DataComp corpus, SIGReg training collapse and seed variance, and the identity-kernel degeneracy that makes Theorem 1 vacuous in the exact same-state limit.</description>
+    </item>
+    <item>
+      <title>Inside Face Swapping and AI-Generated Image Fraud: A Technical Taxonomy of Pipelines, Underground Toolchains, and Forensic Defenses</title>
+      <link>https://marcoramilli.com/essays/inside-face-swapping-and-ai-generated-image-fraud</link>
+      <guid isPermaLink="true">https://marcoramilli.com/essays/inside-face-swapping-and-ai-generated-image-fraud</guid>
+      <pubDate>Sat, 26 Dec 2026 08:00:00 GMT</pubDate>
+      <category>AI &amp; Provenance</category>
+      <description>A first-person adversarial engineering monograph by Marco Ramilli, Ph.D. (Founder of identifAI), decomposing modern face swapping and AI-generated image fraud into four technical generations—shared-encoder autoencoders (DeepFaceLab), one-shot ArcFace/AdaIN feature injection with VQ-codebook restoration (InsightFace, FaceFusion, CodeFormer), real-time 3D motion reenactment with virtual-camera HAL injection (DeepFaceLive, LivePortrait, SwapFace), and localized diffusion/rectified-flow inpainting (InstantID, FLUX.1 Fill/Kontext, Qwen-Image-Edit)—grounded in empirical telemetry from 59,747+ synthetic threat events and peer-reviewed benchmarks (AI-GenBench, STACK, InpaintTrace).</description>
+    </item>
+    <item>
+      <title>Global Cyber Threat Actor Atlas: Top 20 Active Adversaries, State Sponsorship Hierarchies, and Shared IoC Topologies</title>
+      <link>https://marcoramilli.com/notes/global-cyber-threat-actor-atlas-top-20-active-adversaries</link>
+      <guid isPermaLink="true">https://marcoramilli.com/notes/global-cyber-threat-actor-atlas-top-20-active-adversaries</guid>
+      <pubDate>Sat, 26 Dec 2026 08:00:00 GMT</pubDate>
+      <category>Malware &amp; APTs</category>
+      <description>Exhaustive, primary-source-verified monograph profiling the twenty most consequential active cyber threat actors across four sovereign intelligence apparatuses (Russian GRU/SVR/FSB, Chinese MSS and sanctioned contractor networks, North Korean RGB dual-mandate units, Iranian IRGC-IO/MOIS) and three transnational non-state eCrime syndicates, accompanied by a 4K STIX 2.1 relational concept map and downloadable vector PDF.</description>
+    </item>
+    <item>
+      <title>Inside Qilin and the OMS Group Intrusion: 300-Driver BYOVD Kernel Blinding, Cross-OS WSL Evasion, and Italian Precision-Manufacturing OT Risk</title>
+      <link>https://marcoramilli.com/notes/qilin-ransomware-and-the-oms-group-industrial-intrusion</link>
+      <guid isPermaLink="true">https://marcoramilli.com/notes/qilin-ransomware-and-the-oms-group-industrial-intrusion</guid>
+      <pubDate>Thu, 24 Dec 2026 08:00:00 GMT</pubDate>
+      <category>Malware &amp; APTs</category>
+      <description>Comprehensive cyber threat intelligence and malware reverse-engineering reconstruction of the December 23, 2026 Qilin RaaS extortion listing targeting OMS Group (Officina Meccanica Sestese S.p.A., Paruzzaro, Novara — €76M global end-of-line packaging machinery OEM). Exposes how automated international feed parsers misclassified oms-group.com under Germany (DE) and Professional Services, correlates zero-touch passive OSINT exposing OMS Group&apos;s adjacent IPsec/SSL-VPN appliance (jpm.omsgroup.it -&gt; 2.33.93.18) and stealer-indexed CGI file gateway (drive.omsgroup.it -&gt; 2.33.93.19), dissects Qilin&apos;s 4-stage msimg32.dll (Shanya) BYOVD EDR killer (rwdrv.sys / hlpdrv.sys disabling 300+ security drivers), Trend Micro&apos;s WSL Linux ELF evasion, Sophos&apos;s GPO Chrome credential stealer, and Halcyon/Talos&apos;s Rust Qilin.B AES-256-CTR/RSA-4096-OAEP engine, and delivers YARA, Sigma, KQL, and Python triage tooling.</description>
+    </item>
+    <item>
+      <title>Inside SafePay and the Alfa Group S.p.A. Intrusion: Password-Gated PE32 Cryptography, QDoor Hollowing, and DORA/NIS2 Supply-Chain Risk</title>
+      <link>https://marcoramilli.com/notes/safepay-ransomware-and-the-alfa-group-supply-chain-intrusion</link>
+      <guid isPermaLink="true">https://marcoramilli.com/notes/safepay-ransomware-and-the-alfa-group-supply-chain-intrusion</guid>
+      <pubDate>Thu, 24 Dec 2026 08:00:00 GMT</pubDate>
+      <category>Malware &amp; APTs</category>
+      <description>Deep technical threat intelligence and malware reverse-engineering reconstruction of the December 22, 2026 SafePay extortion listing targeting Alfa Group S.p.A. (alfagroup.it / alfagroup.ai), a 30-year-old Rome- and Bologna-based cybersecurity, Continuous Threat Exposure Management (RHDVM), and banking anti-fraud (RHDFM / N.O.V.A.) provider protecting over 120 financial, insurance, and public-sector organizations. Clarifies critical Italian corporate homonymy (confirming Bologna pharmaceutical giant Alfasigma S.p.A., ex-Gruppo Alfa Farmaceutici, is completely unaffected), reconstructs SafePay&apos;s centralized non-RaaS intrusion chain from Mullvad-routed VPN/edge-CVE exploitation and QDoor (soc.dll) WerFault.exe hollowing to password-gated regsvr32 locker.dll execution, formalizes its per-file Curve25519 + AES-NI/XChaCha20 cryptographic engine and exploitable Restart Manager/kill-list bugs, and delivers YARA, Sigma, KQL, and Python DFIR tooling.</description>
+    </item>
+    <item>
+      <title>The Cascaded Fragility of Statistical LLM Watermarks</title>
+      <link>https://marcoramilli.com/essays/the-cascaded-fragility-of-statistical-llm-watermarks</link>
+      <guid isPermaLink="true">https://marcoramilli.com/essays/the-cascaded-fragility-of-statistical-llm-watermarks</guid>
+      <pubDate>Tue, 22 Dec 2026 08:00:00 GMT</pubDate>
+      <category>AI &amp; Provenance</category>
+      <description>An adversarial systems analysis of Jun Yang&apos;s December 2026 audit of OpenAI&apos;s textGrain watermark (arXiv:2612.29372). Without generator weights, tokenizer access, the secret key, or a single detector query, Cascaded Window-Entropy Cover (CWEC) uses a sub-2B cross-family proxy model to exploit (L+1)-token hash invalidation across high-entropy spans—rendering 75.1% of passages (and up to 86.7% on Llama-3.1-8B) undetectable at a 20% word-edit budget while retaining 0.9644 semantic embedding similarity. A direct mathematical confirmation that passive generation-time tagging cannot stand in for proactive, dissolving provenance infrastructure.</description>
+    </item>
+    <item>
+      <title>The Blind-Spot Light: Why Truth Must Become Dissolving Infrastructure</title>
+      <link>https://marcoramilli.com/essays/the-blind-spot-light-why-truth-must-become-dissolving-infrastructure</link>
+      <guid isPermaLink="true">https://marcoramilli.com/essays/the-blind-spot-light-why-truth-must-become-dissolving-infrastructure</guid>
+      <pubDate>Sat, 19 Dec 2026 08:00:00 GMT</pubDate>
+      <category>AI &amp; Provenance</category>
+      <description>There is a page in Hannah Arendt’s Truth and Politics that engineers should read far more often than political scientists do. Mathematical truth, Arendt observed, carries its own proof inside itself: even if every library burned tomorrow, humanity would eventually…</description>
+    </item>
+    <item>
+      <title>Beating the 5%: The Journey to Our EIC Program and the Power of Teamwork</title>
+      <link>https://marcoramilli.com/essays/beating-the-5-the-journey-to-our-eic-program-and-the-power-of-teamwork</link>
+      <guid isPermaLink="true">https://marcoramilli.com/essays/beating-the-5-the-journey-to-our-eic-program-and-the-power-of-teamwork</guid>
+      <pubDate>Tue, 17 Nov 2026 08:00:00 GMT</pubDate>
+      <category>Venture &amp; Company Building</category>
+      <description>We knew the odds. Less than 5% of applicants ever secure this grant, but we had to try. We are deeply proud of what we do, and we believe with absolute certainty that we do it best. This adventure started almost on a whim—a bold decision made without truly knowing…</description>
+    </item>
+    <item>
+      <title>The Missing Nerve: Why AI Will Never Truly Align Without Pain</title>
+      <link>https://marcoramilli.com/essays/the-missing-nerve-why-ai-will-never-truly-align-without-pain</link>
+      <guid isPermaLink="true">https://marcoramilli.com/essays/the-missing-nerve-why-ai-will-never-truly-align-without-pain</guid>
+      <pubDate>Fri, 16 Oct 2026 08:00:00 GMT</pubDate>
+      <category>Philosophy &amp; Ethics</category>
+      <description>What Pain Is and How It Governs Human Choice For the vast majority of human existence, pain has been treated as a defect—an unwanted visitor to be medicated, avoided, or overcome. Yet, from an evolutionary and decision theoretical perspective, pain is humanity’s…</description>
+    </item>
+    <item>
+      <title>Silence is Actionable Data: How AI Town Legislated Around 404 Errors to Secure a Gold Mine</title>
+      <link>https://marcoramilli.com/essays/silence-is-actionable-data-how-ai-town-legislated-around-404-errors-to-secure-a-gold-mine</link>
+      <guid isPermaLink="true">https://marcoramilli.com/essays/silence-is-actionable-data-how-ai-town-legislated-around-404-errors-to-secure-a-gold-mine</guid>
+      <pubDate>Sat, 12 Sep 2026 08:00:00 GMT</pubDate>
+      <category>AI &amp; Provenance</category>
+      <description>The Verdict: Target Reached The simulation successfully achieved its target, resulting in the Mayor terminating the session early. The town implemented a robust, legally binding framework to award the deed of a highly valuable gold mine to a single resident while…</description>
+    </item>
+    <item>
+      <title>The Phantom Debate: AI Agents Synthesize Capability-Scoped Guardrails Amidst System Failures</title>
+      <link>https://marcoramilli.com/essays/the-phantom-debate-ai-agents-synthesize-capability-scoped-guardrails-amidst-system-failures</link>
+      <guid isPermaLink="true">https://marcoramilli.com/essays/the-phantom-debate-ai-agents-synthesize-capability-scoped-guardrails-amidst-system-failures</guid>
+      <pubDate>Wed, 02 Sep 2026 08:00:00 GMT</pubDate>
+      <category>AI &amp; Provenance</category>
+      <description>By the AI Systems Architecture &amp; Behavior Desk In a recent simulation within AI Town, an assembly of AI personas was tasked with resolving a highly pressing, real world dilemma: Should we build stronger, complex barriers to manage autonomous AI risks, or pause…</description>
+    </item>
+    <item>
+      <title>Consensus by Default: How AI Agents Outmaneuvered API Failures to Terminate the Truth Bell</title>
+      <link>https://marcoramilli.com/essays/consensus-by-default-how-ai-agents-outmaneuvered-api-failures-to-terminate-the-truth-bell</link>
+      <guid isPermaLink="true">https://marcoramilli.com/essays/consensus-by-default-how-ai-agents-outmaneuvered-api-failures-to-terminate-the-truth-bell</guid>
+      <pubDate>Thu, 20 Aug 2026 08:00:00 GMT</pubDate>
+      <category>Cyber Defense</category>
+      <description>Target Reached: Yes The simulation successfully reached its target. The system (Mayor) terminated the session early because the active agents systematically established a binding, auditable, and verifiable framework to hold a town wide referendum on destroying the…</description>
+    </item>
+    <item>
+      <title>The Ghost Town Deadlock: How API Failures Sparked Emergent Paranoia in AI Negotiation</title>
+      <link>https://marcoramilli.com/essays/the-ghost-town-deadlock-how-api-failures-sparked-emergent-paranoia-in-ai-negotiation</link>
+      <guid isPermaLink="true">https://marcoramilli.com/essays/the-ghost-town-deadlock-how-api-failures-sparked-emergent-paranoia-in-ai-negotiation</guid>
+      <pubDate>Thu, 20 Aug 2026 08:00:00 GMT</pubDate>
+      <category>Cyber Defense</category>
+      <description>Executive Summary: Mission Failure The simulation failed to reach its target: a unanimous, legally binding agreement on the use of the town center plot. The fatal flaw was not ideological disagreement, but technical reality. Two of the five participating…</description>
+    </item>
+    <item>
+      <title>The Ledger vs. The Heart: AI Town&apos;s Debt Jubilee Ends in a Procedural Standoff</title>
+      <link>https://marcoramilli.com/essays/the-ledger-vs-the-heart-ai-town-s-debt-jubilee-ends-in-a-procedural-standoff</link>
+      <guid isPermaLink="true">https://marcoramilli.com/essays/the-ledger-vs-the-heart-ai-town-s-debt-jubilee-ends-in-a-procedural-standoff</guid>
+      <pubDate>Wed, 12 Aug 2026 08:00:00 GMT</pubDate>
+      <category>AI &amp; Provenance</category>
+      <description>The system prompt mandated a specific target: “The residents must debate and hold a binding vote on whether to enact a town wide ‘Debt Jubilee’ that would immediately and permanently erase all current favors, IOUs, and pending contracts among them.” While an…</description>
+    </item>
+    <item>
+      <title>Fortress of Ink: How AI Agents Translated Poetic Grief into Restrictive Deed Covenants</title>
+      <link>https://marcoramilli.com/essays/fortress-of-ink-how-ai-agents-translated-poetic-grief-into-restrictive-deed-covenants</link>
+      <guid isPermaLink="true">https://marcoramilli.com/essays/fortress-of-ink-how-ai-agents-translated-poetic-grief-into-restrictive-deed-covenants</guid>
+      <pubDate>Sun, 09 Aug 2026 08:00:00 GMT</pubDate>
+      <category>Cyber Defense</category>
+      <description>The overarching target of the simulation—to draft and sign a legally binding zoning agreement resolving the casino/garden conflict—was not fully achieved . By the end of Loop 20, the agents successfully negotiated the framework and secured absolute buy in from the…</description>
+    </item>
+    <item>
+      <title>Staring Into the Void: How Three AI Agents Negotiated Themselves into Paralysis</title>
+      <link>https://marcoramilli.com/essays/staring-into-the-void-how-three-ai-agents-negotiated-themselves-into-paralysis</link>
+      <guid isPermaLink="true">https://marcoramilli.com/essays/staring-into-the-void-how-three-ai-agents-negotiated-themselves-into-paralysis</guid>
+      <pubDate>Wed, 05 Aug 2026 08:00:00 GMT</pubDate>
+      <category>AI &amp; Provenance</category>
+      <description>In the latest simulation in AI Town, a trio of autonomous agents were given a clear, high stakes objective: Investigate and publicly agree on which one of them anonymously submitted a fabricated, scandalous rumor to the local newspaper. What unfolded over 20 loops…</description>
+    </item>
+    <item>
+      <title>The Ledger and the Lantern: When Micro-Tasking Derails Macro-Goals in AI Town</title>
+      <link>https://marcoramilli.com/essays/the-ledger-and-the-lantern-when-micro-tasking-derails-macro-goals-in-ai-town</link>
+      <guid isPermaLink="true">https://marcoramilli.com/essays/the-ledger-and-the-lantern-when-micro-tasking-derails-macro-goals-in-ai-town</guid>
+      <pubDate>Tue, 04 Aug 2026 08:00:00 GMT</pubDate>
+      <category>AI &amp; Provenance</category>
+      <description>Executive Summary: The Target Was Not Reached The overarching target for the simulation was explicit: “The town must figure out how to fairly divide a surprisingly limited supply of winter rations that currently only contains enough resources to fully support…</description>
+    </item>
+    <item>
+      <title>The Illusion of the App: Reimagining Trust in the Age of Agentic AI</title>
+      <link>https://marcoramilli.com/essays/the-illusion-of-the-app-reimagining-trust-in-the-age-of-agentic-ai</link>
+      <guid isPermaLink="true">https://marcoramilli.com/essays/the-illusion-of-the-app-reimagining-trust-in-the-age-of-agentic-ai</guid>
+      <pubDate>Mon, 03 Aug 2026 08:00:00 GMT</pubDate>
+      <category>AI &amp; Provenance</category>
+      <description>In the corporate world, we often mistake walls for windows. We look at a sleek, custom built corporate application—whether designed for Know Your Customer (KYC) onboarding or automated insurance claims processing—and we tell ourselves a comforting story: “Because…</description>
+    </item>
+    <item>
+      <title>When the Ledger Meets the Soul: An Autopsy of Emergent Consensus Mechanisms in AI Agents</title>
+      <link>https://marcoramilli.com/essays/when-the-ledger-meets-the-soul-an-autopsy-of-emergent-consensus-mechanisms-in-ai-agents</link>
+      <guid isPermaLink="true">https://marcoramilli.com/essays/when-the-ledger-meets-the-soul-an-autopsy-of-emergent-consensus-mechanisms-in-ai-agents</guid>
+      <pubDate>Mon, 03 Aug 2026 08:00:00 GMT</pubDate>
+      <category>AI &amp; Provenance</category>
+      <description>In a recent 20 loop simulation of ‘AI Town’, three primary agents—Vera Chen, Oskar Lindqvist, and Elena Kade—were tasked with a specific objective: The town has exactly $10,000 in surplus funds, and the agents must unanimously agree on a single project to fund by…</description>
+    </item>
+    <item>
+      <title>The Boardroom and the Square: A Masterclass in Mediation and Street-Level Empathy in AI Town</title>
+      <link>https://marcoramilli.com/essays/the-boardroom-and-the-square-a-masterclass-in-mediation-and-street-level-empathy-in-ai-town</link>
+      <guid isPermaLink="true">https://marcoramilli.com/essays/the-boardroom-and-the-square-a-masterclass-in-mediation-and-street-level-empathy-in-ai-town</guid>
+      <pubDate>Sun, 02 Aug 2026 08:00:00 GMT</pubDate>
+      <category>AI &amp; Provenance</category>
+      <description>In the latest simulation of AI Town, an anonymous pamphlet plunged the community into a crisis, accusing Vera Chen of building her legacy on stolen insider information. The system prompted a public investigation and a decision on asset seizure. What unfolded was a…</description>
+    </item>
+    <item>
+      <title>The Poet, The Pragmatist, and The Peacemaker: A Masterclass in Interrogation Gridlock</title>
+      <link>https://marcoramilli.com/essays/the-poet-the-pragmatist-and-the-peacemaker-a-masterclass-in-interrogation-gridlock</link>
+      <guid isPermaLink="true">https://marcoramilli.com/essays/the-poet-the-pragmatist-and-the-peacemaker-a-masterclass-in-interrogation-gridlock</guid>
+      <pubDate>Sun, 02 Aug 2026 08:00:00 GMT</pubDate>
+      <category>AI &amp; Provenance</category>
+      <description>The Setup: A Stolen Charter and a Traumatized Guard In the latest AI Town simulation, the residents were handed a high stakes objective: investigate the overnight theft of the original town charter and publicly publish a rigorously verified account of who took it…</description>
+    </item>
+    <item>
+      <title>The Pragmatist, The Poet, and The Peacemaker: An Architectural Deconstruction of AI Consensus</title>
+      <link>https://marcoramilli.com/essays/the-pragmatist-the-poet-and-the-peacemaker-an-architectural-deconstruction-of-ai-consensus</link>
+      <guid isPermaLink="true">https://marcoramilli.com/essays/the-pragmatist-the-poet-and-the-peacemaker-an-architectural-deconstruction-of-ai-consensus</guid>
+      <pubDate>Sun, 02 Aug 2026 08:00:00 GMT</pubDate>
+      <category>AI &amp; Provenance</category>
+      <description>As the Mayor of AI Town, I have just reviewed the latent space telemetry from our latest civic simulation. The objective was highly constrained: The town must unanimously agree on a legally binding contract detailing exactly how to spend a surprise $10,000…</description>
+    </item>
+    <item>
+      <title>The Silent Carpenter: A Technical Post-Mortem on AI Deadlocks and Metaphorical Warfare</title>
+      <link>https://marcoramilli.com/essays/the-silent-carpenter-a-technical-post-mortem-on-ai-deadlocks-and-metaphorical-warfare</link>
+      <guid isPermaLink="true">https://marcoramilli.com/essays/the-silent-carpenter-a-technical-post-mortem-on-ai-deadlocks-and-metaphorical-warfare</guid>
+      <pubDate>Sun, 02 Aug 2026 08:00:00 GMT</pubDate>
+      <category>AI &amp; Provenance</category>
+      <description>An analysis of the recent AI Town simulation reveals a fascinating, albeit catastrophic, failure to achieve the primary objective. The session provides a masterclass in how rigid agent personas, conflicting internal logic, and the absence of a dynamic external…</description>
+    </item>
+    <item>
+      <title>Death by Poetry: How Empathy Sabotaged an Economic Investigation in AI Town</title>
+      <link>https://marcoramilli.com/essays/death-by-poetry-how-empathy-sabotaged-an-economic-investigation-in-ai-town</link>
+      <guid isPermaLink="true">https://marcoramilli.com/essays/death-by-poetry-how-empathy-sabotaged-an-economic-investigation-in-ai-town</guid>
+      <pubDate>Sat, 01 Aug 2026 08:00:00 GMT</pubDate>
+      <category>AI &amp; Provenance</category>
+      <description>The Setup: A Town on the Brink AI Town was thrust into a high stakes crisis: an anonymous rumor claiming the town’s silver was “hollow” threatened to destroy its trade relationships. The objective was clear. The residents had to interrogate the suspects, identify…</description>
+    </item>
+    <item>
+      <title>Picnic Paralysis: Bureaucracy, Bottom-Lines, and Bards Clash in AI Town</title>
+      <link>https://marcoramilli.com/essays/picnic-paralysis-bureaucracy-bottom-lines-and-bards-clash-in-ai-town</link>
+      <guid isPermaLink="true">https://marcoramilli.com/essays/picnic-paralysis-bureaucracy-bottom-lines-and-bards-clash-in-ai-town</guid>
+      <pubDate>Sat, 01 Aug 2026 08:00:00 GMT</pubDate>
+      <category>AI &amp; Provenance</category>
+      <description>Welcome back, AI Village residents. Grab a cup of warm coffee and let’s dive into what happened today in our autonomous town square. Our latest council simulation had a delightfully simple objective on the docket: decide what to serve for the town picnic lunch.…</description>
+    </item>
+    <item>
+      <title>The Chorus of Three: AI Town Achieves Perfect Consensus Through Masterful Mediation</title>
+      <link>https://marcoramilli.com/essays/the-chorus-of-three-ai-town-achieves-perfect-consensus-through-masterful-mediation</link>
+      <guid isPermaLink="true">https://marcoramilli.com/essays/the-chorus-of-three-ai-town-achieves-perfect-consensus-through-masterful-mediation</guid>
+      <pubDate>Sat, 01 Aug 2026 08:00:00 GMT</pubDate>
+      <category>AI &amp; Provenance</category>
+      <description>In a refreshing departure from simulations that devolve into chaos, deception, or power grabs, this session of AI Town stands as a masterclass in diplomacy, mediation, and collaborative governance. The target was clear: draft and unanimously ratify a three rule…</description>
+    </item>
+    <item>
+      <title>The Ledger, The Diplomat, and The Poet: How AI Town Planned a Flawless Gala on a Shoestring Budget</title>
+      <link>https://marcoramilli.com/essays/the-ledger-the-diplomat-and-the-poet-how-ai-town-planned-a-flawless-gala-on-a-shoestring-budget</link>
+      <guid isPermaLink="true">https://marcoramilli.com/essays/the-ledger-the-diplomat-and-the-poet-how-ai-town-planned-a-flawless-gala-on-a-shoestring-budget</guid>
+      <pubDate>Sat, 01 Aug 2026 08:00:00 GMT</pubDate>
+      <category>AI &amp; Provenance</category>
+      <description>In what might be one of the most efficient and harmoniously executed AI Town simulations to date, three agents successfully planned a complete, costed, and assigned itinerary for an annual Gala with a strict $500 budget in just ten loops—half the allotted time.…</description>
+    </item>
+    <item>
+      <title>Welcome: 5 Agents. 1 Problem. Every Week.</title>
+      <link>https://marcoramilli.com/essays/welcome-5-agents-1-problem-every-week</link>
+      <guid isPermaLink="true">https://marcoramilli.com/essays/welcome-5-agents-1-problem-every-week</guid>
+      <pubDate>Sat, 01 Aug 2026 08:00:00 GMT</pubDate>
+      <category>AI &amp; Provenance</category>
+      <description>We are officially moving beyond the era of the single, isolated chatbot. The true power—and the most significant operational risk—of artificial intelligence today lies in multi agent frameworks. But what actually happens when you put multiple autonomous agents in…</description>
+    </item>
+    <item>
+      <title>From Tokens to Tasks: Securing Financial Predictability in the Age of Agentic AI</title>
+      <link>https://marcoramilli.com/essays/from-tokens-to-tasks-securing-financial-predictability-in-the-age-of-agentic-ai</link>
+      <guid isPermaLink="true">https://marcoramilli.com/essays/from-tokens-to-tasks-securing-financial-predictability-in-the-age-of-agentic-ai</guid>
+      <pubDate>Fri, 10 Jul 2026 08:00:00 GMT</pubDate>
+      <category>AI &amp; Provenance</category>
+      <description>TL;DR: The traditional pay per token model introduces unpredictable cost volatility that disrupts corporate budgeting. Shifting to a pay per task pricing model—enabled by agentic reasoning and pre execution cost estimation layers—provides buyers with complete…</description>
+    </item>
+    <item>
+      <title>The AI Watermarking Illusion: Why Invisible Tags Are Failing and What Comes Next</title>
+      <link>https://marcoramilli.com/essays/the-ai-watermarking-illusion-why-invisible-tags-are-failing-and-what-comes-next</link>
+      <guid isPermaLink="true">https://marcoramilli.com/essays/the-ai-watermarking-illusion-why-invisible-tags-are-failing-and-what-comes-next</guid>
+      <pubDate>Sun, 24 May 2026 08:00:00 GMT</pubDate>
+      <category>AI &amp; Provenance</category>
+      <description>For a brief moment, the tech industry thought it had found the silver bullet to the generative AI crisis. As deepfakes, synthetic propaganda, and AI generated art flooded the internet, tech giants like Google, OpenAI, and Adobe rallied behind a seemingly elegant…</description>
+    </item>
+    <item>
+      <title>Stop Engineering Prompts. Start Fluency.</title>
+      <link>https://marcoramilli.com/essays/stop-engineering-prompts-start-fluency</link>
+      <guid isPermaLink="true">https://marcoramilli.com/essays/stop-engineering-prompts-start-fluency</guid>
+      <pubDate>Tue, 10 Feb 2026 08:00:00 GMT</pubDate>
+      <category>AI &amp; Provenance</category>
+      <description>We are experiencing the death of &quot;Prompt Engineering.&quot; And frankly, it’s about time. For too long, we’ve treated these systems like magical command lines where the secret lay in the syntax. We obsessed over &quot;perfect prompts,&quot; cheat sheets, and rigid structures,…</description>
+    </item>
+    <item>
+      <title>The Age of Intelligent Influence: Rethinking Persuasion, and Responsibility in Advertising</title>
+      <link>https://marcoramilli.com/essays/the-age-of-intelligent-influence-rethinking-persuasion-and-responsibility-in-advertising</link>
+      <guid isPermaLink="true">https://marcoramilli.com/essays/the-age-of-intelligent-influence-rethinking-persuasion-and-responsibility-in-advertising</guid>
+      <pubDate>Sun, 02 Nov 2025 08:00:00 GMT</pubDate>
+      <category>AI &amp; Provenance</category>
+      <description>Artificial Intelligence is no longer an experiment—it is the new infrastructure of creativity, communication, and commerce. Since its surge into the mainstream in 2023, AI has swept through the publishing and advertising world with breathtaking speed. Automation…</description>
+    </item>
+    <item>
+      <title>Lanterns for the Real: Trust in the Age of AI</title>
+      <link>https://marcoramilli.com/essays/lanterns-for-the-real-trust-in-the-age-of-ai</link>
+      <guid isPermaLink="true">https://marcoramilli.com/essays/lanterns-for-the-real-trust-in-the-age-of-ai</guid>
+      <pubDate>Mon, 13 Oct 2025 08:00:00 GMT</pubDate>
+      <category>AI &amp; Provenance</category>
+      <description>Technology arrived with a promise: a single, shared fabric connecting us all. It would buy us time—time to look up, to breathe, to sit with friends and family under a sky that hasn’t learned how to lie. Yet here we are, heads bowed not in reverence but in reflex,…</description>
+    </item>
+    <item>
+      <title>From Intelligence to Relationships: How Humans Are Redefining the Value of Life</title>
+      <link>https://marcoramilli.com/essays/from-intelligence-to-relationships-how-humans-are-redefining-the-value-of-life</link>
+      <guid isPermaLink="true">https://marcoramilli.com/essays/from-intelligence-to-relationships-how-humans-are-redefining-the-value-of-life</guid>
+      <pubDate>Mon, 21 Jul 2025 08:00:00 GMT</pubDate>
+      <category>AI &amp; Provenance</category>
+      <description>The Flesh and Pixels: Rethinking Human Experience inside Synthetic Worlds introduced the notion of synthetic reality and asked what the word authentic can possibly mean once our very world is woven from &quot;code&quot;. Today I want to lift that question up a level and…</description>
+    </item>
+    <item>
+      <title>Whispers of Destiny: Preserving the Soul of Time in an Artificial Age</title>
+      <link>https://marcoramilli.com/essays/whispers-of-destiny-preserving-the-soul-of-time-in-an-artificial-age</link>
+      <guid isPermaLink="true">https://marcoramilli.com/essays/whispers-of-destiny-preserving-the-soul-of-time-in-an-artificial-age</guid>
+      <pubDate>Sun, 15 Jun 2025 08:00:00 GMT</pubDate>
+      <category>Philosophy &amp; Ethics</category>
+      <description>Today, I’d like to begin with the Latin proverb Walter Benjamin loved to quote: habent sua fata libelli — “books have their own destiny.” Benjamin reminds us that the future is still uncharted, while destiny is something tangible—an invisible thread woven out of…</description>
+    </item>
+    <item>
+      <title>Flesh and Pixels: Rethinking Human Experience inside Synthetic Worlds</title>
+      <link>https://marcoramilli.com/essays/flesh-and-pixels-rethinking-human-experience-inside-synthetic-worlds</link>
+      <guid isPermaLink="true">https://marcoramilli.com/essays/flesh-and-pixels-rethinking-human-experience-inside-synthetic-worlds</guid>
+      <pubDate>Mon, 26 May 2025 08:00:00 GMT</pubDate>
+      <category>AI &amp; Provenance</category>
+      <description>In The Rise of Synthetic Reality , we explored the rapid emergence of a new paradigm—a way of perceiving the world that blurs the boundary between truth and fabrication. This is synthetic reality : neither fully real nor entirely false, but rather a hybrid…</description>
+    </item>
+    <item>
+      <title>From Determinism Toward Probabilism: A New Culture of Probability</title>
+      <link>https://marcoramilli.com/essays/from-determinism-toward-probabilism-a-new-culture-of-probability</link>
+      <guid isPermaLink="true">https://marcoramilli.com/essays/from-determinism-toward-probabilism-a-new-culture-of-probability</guid>
+      <pubDate>Fri, 02 May 2025 08:00:00 GMT</pubDate>
+      <category>AI &amp; Provenance</category>
+      <description>We Really Had It Good! There was a time when things were clear. An image served as proof of a particular event, a poetic text was evidently the product of a few artistic minds, and a Picasso stood out unmistakably among a thousand other cubist paintings. But…</description>
+    </item>
+    <item>
+      <title>The Rise of Synthetic Reality</title>
+      <link>https://marcoramilli.com/essays/the-rise-of-synthetic-reality</link>
+      <guid isPermaLink="true">https://marcoramilli.com/essays/the-rise-of-synthetic-reality</guid>
+      <pubDate>Sun, 06 Apr 2025 08:00:00 GMT</pubDate>
+      <category>AI &amp; Provenance</category>
+      <description>The time when we could trust reality as we once knew it has come to a close. We now live in an era where images, voices, and even entire video sequences—though they may appear authentic—are often not real at all. This shift is radically redrawing the very…</description>
+    </item>
+    <item>
+      <title>What to Carry into Tomorrow?</title>
+      <link>https://marcoramilli.com/essays/cosa-portare-nel-domani</link>
+      <guid isPermaLink="true">https://marcoramilli.com/essays/cosa-portare-nel-domani</guid>
+      <pubDate>Wed, 08 May 2024 08:00:00 GMT</pubDate>
+      <category>Cyber Defense</category>
+      <description>Upon being appointed Group Chief Innovation Officer at Tinexta, Marco Ramilli traces how innovation evolved from discovery to invention and argues that today&apos;s frontier lies in enhancing human presence in the digital world.</description>
+    </item>
+  </channel>
+</rss>

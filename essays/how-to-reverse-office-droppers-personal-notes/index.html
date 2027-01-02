@@ -1,0 +1,326 @@
+<!DOCTYPE html><html lang="en"> <head><!-- Google tag (gtag.js) — Permanent Analytics Tag --><script async src="https://www.googletagmanager.com/gtag/js?id=G-R4V3Z8C24E"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-R4V3Z8C24E');
+    </script><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>How to Reverse Office Droppers: Personal Notes — Marco Ramilli, Ph.D.</title><link rel="icon" type="image/svg+xml" href="/favicon.svg"><meta name="description" content="According to the Yoroi annual cyber security report (available HERE), to Cyber Threat Trends (available HERE) and to many additional resources, Microsoft Office files (Word documents and Excel spreadsheet) are one of the most used malware loaders in the current…"><meta name="author" content="Marco Ramilli, Ph.D."><link rel="canonical" href="https://marcoramilli.com/essays/how-to-reverse-office-droppers-personal-notes"><meta property="og:site_name" content="Marco Ramilli — The Living Codex"><meta property="og:type" content="article"><meta property="og:title" content="How to Reverse Office Droppers: Personal Notes — Marco Ramilli, Ph.D."><meta property="og:description" content="According to the Yoroi annual cyber security report (available HERE), to Cyber Threat Trends (available HERE) and to many additional resources, Microsoft Office files (Word documents and Excel spreadsheet) are one of the most used malware loaders in the current…"><meta property="og:url" content="https://marcoramilli.com/essays/how-to-reverse-office-droppers-personal-notes"><meta property="og:image" content="https://marcoramilli.com/wp-content/uploads/2024/03/1-8.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:creator" content="@Marco_Ramilli"><meta name="twitter:title" content="How to Reverse Office Droppers: Personal Notes — Marco Ramilli, Ph.D."><meta name="twitter:description" content="According to the Yoroi annual cyber security report (available HERE), to Cyber Threat Trends (available HERE) and to many additional resources, Microsoft Office files (Word documents and Excel spreadsheet) are one of the most used malware loaders in the current…"><link rel="alternate" type="application/rss+xml" title="Marco Ramilli — Essays & Monographs" href="/rss.xml"><link rel="alternate" type="text/plain" title="Marco Ramilli — LLM Citation Index" href="/llms.txt"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","@id":"https://marcoramilli.com/#person","name":"Marco Ramilli","honorificSuffix":"Ph.D.","url":"https://marcoramilli.com","jobTitle":"Founder & Deepfake Forensics / Cybersecurity Researcher","worksFor":{"@type":"Organization","name":"identifAI","url":"https://identifai.net"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"University of Bologna"},{"@type":"CollegeOrUniversity","name":"University of California, Davis"}],"knowsAbout":["Face Swapping Forensics","Deepfake Detection","AI-Generated Image Fraud","De-Generative AI","Digital Content Provenance","Malware Reverse Engineering","Cyber Threat Intelligence"],"sameAs":["https://scholar.google.com/citations?user=ZXGBsdgAAAAJ&hl=en","https://dblp.org/pid/09/2177","https://www.linkedin.com/in/marcoramilli","https://x.com/Marco_Ramilli","https://github.com/marcoramilli","https://www.ted.com/speakers/marco_ramilli","https://identifai.net"]}</script> <meta name="citation_title" content="How to Reverse Office Droppers: Personal Notes"> <meta name="citation_author" content="Marco Ramilli"> <meta name="citation_author_institution" content="identifAI"> <meta name="citation_publication_date" content="2020/08/24"> <meta name="citation_online_date" content="2020/08/24"> <meta name="citation_fulltext_html_url" content="https://marcoramilli.com/essays/how-to-reverse-office-droppers-personal-notes"> <meta name="citation_language" content="en"> <meta property="article:published_time" content="2020-08-24T08:00:00Z"> <meta property="article:author" content="https://marcoramilli.com/#person"> <meta property="article:section" content="Malware &#38; APTs"> <script type="application/ld+json">{"@context":"https://schema.org","@type":["TechArticle","ScholarlyArticle"],"@id":"https://marcoramilli.com/essays/how-to-reverse-office-droppers-personal-notes#article","headline":"How to Reverse Office Droppers: Personal Notes","description":"According to the Yoroi annual cyber security report (available HERE), to Cyber Threat Trends (available HERE) and to many additional resources, Microsoft Office files (Word documents and Excel spreadsheet) are one of the most used malware loaders in the current…","url":"https://marcoramilli.com/essays/how-to-reverse-office-droppers-personal-notes","mainEntityOfPage":"https://marcoramilli.com/essays/how-to-reverse-office-droppers-personal-notes","datePublished":"2020-08-24","dateModified":"2020-08-24","inLanguage":"en","wordCount":2134,"image":"https://marcoramilli.com/wp-content/uploads/2024/03/1-8.png","articleSection":"Malware & APTs","keywords":"Malware & APTs, Marco Ramilli, identifAI, Cybersecurity, AI Forensics","author":{"@type":"Person","@id":"https://marcoramilli.com/#person","name":"Marco Ramilli","honorificSuffix":"Ph.D.","url":"https://marcoramilli.com"},"publisher":{"@type":"Person","@id":"https://marcoramilli.com/#person","name":"Marco Ramilli"}}</script> <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous"><link rel="stylesheet" href="/_astro/about.BEdoWkG7.css"></head> <body> <div class="wrap"> <header class="codex-top"> <div class="codex-brand"> <a href="/" class="brand-lockup"> <span class="brand-spark" aria-hidden="true">✦</span> <span class="brand-title">MARCO RAMILLI</span> </a> <span class="brand-sub">Ph.D. · Entrepreneur, Essays &amp; Research</span> </div> <nav class="codex-nav" aria-label="Primary"> <a href="/essays" class="nav-pill active">Essays</a> <a href="/notes" class="nav-pill ">Notes</a> <a href="/talks" class="nav-pill ">Talks</a> <a href="/papers" class="nav-pill ">Papers</a> <a href="/ventures" class="nav-pill ">Ventures</a> <a href="/mentions" class="nav-pill ">Mentions</a> <a href="/about" class="nav-pill ">About</a> <button type="button" class="search-trigger" id="open-search-btn" title="Search Codex (⌘K)">
+Search ⌘K
+</button> </nav> </header> <div class="sub-ledger"> <span>
+CORPUS: 766 ARTICLES (2007–2026) ·  <a href="/notes">3 TECHNICAL NOTES</a> · <a href="/talks">62 TALKS &amp; MEDIA</a> ·  37 ACADEMIC PAPERS · 361,400 WORDS ·  <a href="/mentions">1,067 PRESS CITATIONS</a>   </span> <span>
+SYNDICATION: <a href="/rss.xml">RSS</a> ·  <a href="https://www.linkedin.com/in/marcoramilli" target="_blank" rel="noopener">
+LINKEDIN (<span id="top-li-followers">20.1K</span>)
+</a> 
+·  <a href="https://x.com/Marco_Ramilli" target="_blank" rel="noopener">
+X (<span id="top-x-followers">4.43K</span>)
+</a> </span> </div> <div class="codex-grid"> <aside class="dir-col" data-pagefind-ignore> <figure class="portrait-plate"> <a href="/"> <img src="/assets/frontispiece.jpg" alt="Marco Ramilli Portrait"> </a> <figcaption class="plate-caption"> <strong>FIG. 01 · M. RAMILLI</strong> <span>CESENA · LONDON</span> </figcaption> </figure> <div class="dir-heading">I. Built &amp; Backed</div> <ul class="dir-list"> <li><a href="/ventures#identifai">identifAI</a><span>2024–</span></li> <li><a href="/ventures#digwise">Digwise Capital</a><span>VC</span></li> <li><a href="/ventures#palantir">Palantir Tech.</a><span>PLTR</span></li> <li><a href="/ventures#yoroi">Yoroi (→ Tinexta)</a><span>2015–24</span></li> <li><a href="/ventures#simplenetworks">SimpleNetworks</a><span>2009–26</span></li> </ul> <div class="dir-heading">II. Open &amp; Empirical</div> <ul class="dir-list"> <li><a href="/papers/quantifying-the-ai-technical-debt">SynthScan Data</a><span>Open</span></li> <li> <a href="/slopcodemonitor" style>
+SlopCodeMonitor
+</a> <span>Live</span> </li> <li> <a href="/vc-telemetry" style>
+VC Telemetry
+</a> <span>Live</span> </li> </ul> <div class="dir-heading"> <a href="/books" style="color: inherit;">
+III. Published Books
+</a> </div> <ul class="dir-list" style> <li> <a href="/books#security-testing-methodology" style>
+Security Testing
+</a> <span>2012</span> </li> <li> <a href="/books#electronic-voting-systems" style>
+Electronic Voting
+</a> <span>2010</span> </li> </ul>  <div class="dir-heading">IV. Codex Taxonomy</div> <ul class="dir-list" style="margin-bottom: 0;"> <li> <a href="/essays?cat=ai-provenance">AI &amp; Provenance</a> <span>41</span> </li><li> <a href="/essays?cat=cyber-defense">Cyber Defense</a> <span>476</span> </li><li> <a href="/essays?cat=malware-apt">Malware &amp; APTs</a> <span>226</span> </li><li> <a href="/essays?cat=philosophy">Philosophy &amp; Ethics</a> <span>18</span> </li><li> <a href="/essays?cat=venture">Venture &amp; Company Building</a> <span>8</span> </li> <li> <a href="/notes">Technical Notes</a> <span>3</span> </li> <li> <a href="/talks">Talks &amp; Media</a> <span>62</span> </li> <li> <a href="/papers">Academic Papers</a> <span>37</span> </li> <li> <a href="/books">Published Books</a> <span>2</span> </li> <li> <a href="/mentions">Press &amp; Mentions</a> <span>1067</span> </li> <li> <a href="/essays">Full Chronology</a> <span>766</span> </li>  </ul>  </aside> <main data-pagefind-body>   <article> <header style="border-bottom: 1px solid var(--rule); padding-bottom: 22px; margin-bottom: 28px;"> <div class="mono-meta">  <span>2020-08-24</span> <span>· MALWARE &amp; APTS</span>  <span>· 2,134 WORDS (10 MIN READ)</span> </div> <h1 style="font-size: 34px; font-weight: 600; line-height: 1.18; margin-bottom: 10px;"> How to Reverse Office Droppers: Personal Notes </h1>  </header>  <div class="prose"><p>According to the Yoroi annual cyber security report (available <a href="https://yoroi.company/downloads/">HERE</a>), to Cyber Threat Trends (available <a href="https://marcoramilli.com/cyber-threat-trends/">HERE</a>) and to many additional resources, Microsoft Office files (Word documents and Excel spreadsheet) are one of the most used malware loaders in the current era. Attackers lure victims, by seducing them to open a specially crafted Office document, which loads (sometime even drops from external resources) malicious contents and execute it on the landed host. Today, I decided to write some personal notes on how to deal with them. Following a list of reverse engineering and malware analysis techniques that could help you to analyze such a droppers.</p>
+<p>Many different file formats and methodologies plus a lot of  singular ways to hide malicious content have been developed in the past years, I decided to group the techniques by paragraphs in order to smooth the whole reading in a way you can jump directly to the interested section without need to read everything.</p>
+<p>Hope you  find it interesting and useful, <strong>if so please share it in a way many professionals/practitioners can use or improve this by sending me contents to be added</strong> !</p>
+<p>Thanks</p>
+<h4>Tool Chain</h4>
+<ul>
+<li><code>rtfdump.py</code> available <a href="https://github.com/DidierStevens/DidierStevensSuite/blob/master/rtfdump.py">HERE</a></li>
+<li><code>xorsearch</code> available <a href="https://blog.didierstevens.com/programs/xorsearch/">HERE</a></li>
+<li><code>scDBg</code> available <a href="https://sandsprite.com/blogs/index.php?uid=7&pid=152">HERE</a></li>
+<li><code>oleid.py</code> available <a href="https://www.decalage.info/en/python/oleid">HERE</a></li>
+<li><code>oletools</code> available <a href="https://www.decalage.info/python/oletools">HERE</a></li>
+<li><code>msoffcrypto-crack.py</code> available <a href="https://blog.didierstevens.com/2018/12/31/new-tool-msoffcrypto-crack-py/">HERE</a></li>
+<li><code>olevba</code> available <a href="https://www.aldeid.com/wiki/Python-oletools/olevba">HERE</a></li>
+<li><code>XLMDeobfuscator</code> available <a href="https://github.com/DissectMalware/XLMMacroDeobfuscator">HERE</a></li>
+</ul>
+<hr>
+<h3 id="rich-text-format-rtf">Rich Text Format (.RTF)</h3>
+<p>Rich Text Format are interesting documents since they can carry Objects.</p>
+<p><img loading="lazy" decoding="async" onerror="this.style.display='none'" src="https://marcoramilli.com/wp-content/uploads/2024/03/1-8.png" alt="">
+<em>Rich Text Format Data</em></p>
+<p>Didier Stevens built a great tool named <code>rtfdump.py</code> (available <a href="https://github.com/DidierStevens/DidierStevensSuite/blob/master/rtfdump.py">HERE</a>) which can be used to deal with RTF files. Indeed if you run it against an RTF file you will see its composition and the objects that are included and used once run. The following picture shows an example of such a run on a RTF document (<code>b98b7be0d7a4004a7e3f22e4061b35a56f825fdc3cba29248cf0500beca2523d</code>). Usually I suggest to investigate from the heavier one, in other words from the object with higher Bytes on it.</p>
+<p><img loading="lazy" decoding="async" onerror="this.style.display='none'" src="https://marcoramilli.com/wp-content/uploads/2024/03/2-3.png" alt="">
+<em>Check RTF Content</em></p>
+<p><code>rtfdump.py</code> offers the way to select specific sections (<code>-s</code>) and you might decide to show it or to dump it to a file for additional analyses. Selecting the section 2 and showing its content through the following command you might appreciate an interesting string.</p>
+<pre><code>python rtfdump.py -s 2 -H  mal1.doc 
+</code></pre>
+<p><img loading="lazy" decoding="async" onerror="this.style.display='none'" src="https://marcoramilli.com/wp-content/uploads/2024/03/3-3.png" alt="">
+<em>EquationEditor (CVE-2017-11882) ?</em></p>
+<p>EquationEditor is always a red flag in my personal experience. Indeed <a href="https://nvd.nist.gov/vuln/detail/CVE-2017-11882">CVE-2017-11882</a> is often abused from attacker in order to run specific shellCode. If you follow in checking in section 2&#39;s HexView you would probably see encoding patterns: recurring characters and symbols. This is a typical behavior in XOR/ROL/SHIFT encryption functions. Didier Stevens comes out with another interesting tool names xorsearch.</p>
+<p><img loading="lazy" decoding="async" onerror="this.style.display='none'" src="https://marcoramilli.com/wp-content/uploads/2024/03/4-3.png" alt="">
+<em>Dumping BinaryContent</em></p>
+<p>Before dealing with xorsearch (available <a href="https://blog.didierstevens.com/programs/xorsearch/">HERE</a>) we need to dump the equationeditor section into an external file. Once you have done such a dump you should move to Windows (we will need it later on) and run xorsearch.exe against the dumped binary.
+&quot;[..] XORSearch is a program to search for a given string in an XOR, ROL, ROT or SHIFT encoded binary file. An XOR encoded binary file is a file where some (or all) bytes have been XORed with a constant value (the key). A ROL (or ROR) encoded file has its bytes rotated by a certain number of bits (the key). A ROT encoded file has its alphabetic characters (A-Z and a-z) rotated by a certain number of positions. A SHIFT encoded file has its bytes shifted left by a certain number of bits (the key): all bits of the first byte shift left, the MSB of the second byte becomes the LSB of the first byte, all bits of the second byte shift left, … XOR and ROL/ROR encoding is used by malware programmers to obfuscate strings like URLs. [..] (from Didier Stevens&#39;Blog)</p>
+<p><img loading="lazy" decoding="async" onerror="this.style.display='none'" src="https://marcoramilli.com/wp-content/uploads/2024/03/5-2.png" alt="">
+<em>XORSSearch to find-out xored positions binary</em></p>
+<p>Once run xorsearch would give us offsets in where there is higher probability to find change of control. In other words where you might start your shellcode in order to run it without falling into unaligned instructions. From that point you might use another great and widly known software &quot;The ShellCode Debugger&quot;: <code>scDbg</code> (available <a href="https://sandsprite.com/blogs/index.php?uid=7&pid=152">HERE</a>). Once you run it (the following picture shows the GUI) you need to make emulator starting from the offset found in <code>xorsearch.exe</code> in my specifi case it was on <code>0x2c74c</code>. I suggest to check &quot;Unlimited steps&quot; so that the emulator would follow on shellcode without stopping it and check the Reporting Mode, so that you would have a summary view at the end of the execution.</p>
+<p><img loading="lazy" decoding="async" onerror="this.style.display='none'" src="https://marcoramilli.com/wp-content/uploads/2024/03/7-2.png" alt="">
+<em>scDbg on offset 0x2c74c</em></p>
+<p>Once run, here we go !  We do have our IoC out the shellcode.</p>
+<p><img loading="lazy" decoding="async" onerror="this.style.display='none'" src="https://marcoramilli.com/wp-content/uploads/2024/03/6-2.png" alt="">
+<em>Shellcode Excetution</em></p>
+<p>Sometimes the attacker uses a different syscall: <code>ExpandEnvironmentStringsW</code> which is not a hooked function by scDbg. In that case you might need to open up the &quot;just dumped file&quot; and patch the binary by replacing the string: <code>ExpandEnvironmentStringsW</code> with the string <code>ExpandEnvironmentStringsA</code>, Once you have done it, reload the patched version of your shellcode into scDbg and re-run it, you would obtain better results.</p>
+<h4>IoC:</h4>
+<ul>
+<li>b98b7be0d7a4004a7e3f22e4061b35a56f825fdc3cba29248cf0500beca2523d (mal1.doc downlaod <a href="https://yomi.yoroi.company/report/5efed7b02af7c988c96f32b6/5efed8d1b5b9ad1d886837b8/behavior">HERE</a>)</li>
+<li>eac70cabccac5b0bd493111ec238f287e129923c27d68e5bb126d2442a4bf8da (dumped binary)</li>
+<li>//yatesassociates[.co[.za/documentato/MLY.exe (download <a href="https://yomi.yoroi.company/report/5efed79e3cef2488de716269/5efedc40b5b9ad1d886837d6/overview">HERE</a>)</li>
+</ul>
+<hr>
+<h3 id="office-encrypted-contents">Office Encrypted Contents</h3>
+<p>Sometimes you might experience encrypted office content. Running <code>oleid</code> you would see <strong>Encrypted</strong> content set to <strong>True</strong>. Once you have an OLE file with encrypted VBA you cannot access them, and you might not be able to reverse/study/understand what they do. In such a case you need to figure out the encryption key and to decrypt the content.</p>
+<p><img loading="lazy" decoding="async" onerror="this.style.display='none'" src="https://marcoramilli.com/wp-content/uploads/2024/03/1-2-1.png" alt="">
+<em>OLEID shows Encrypted Content</em></p>
+<p>Fortunately even if you encrypt your MACROs, the running client needs to know how to decrypt them in order to run the MACRO code.</p>
+<p>This protection seem to be relatively stable at first sight, but a more detailed analysis revealed that it is not the password that is entered (or its hash) which is used to encrypt the document, but rather a fixed key stored in the MS Excel program code. This key is generated from the password ‘<strong>VelvetSweatshop</strong>’. What a nice joke by Microsoft! Try to protect a MS Excel document with this password (or to use this password to open a document). The most surprising thing is that no password is required to open a document.</p>
+<p>A great tool to check this issue is the <code>msoffcrypto-crack.py</code> (available <a href="https://blog.didierstevens.com/2018/12/31/new-tool-msoffcrypto-crack-py/">HERE</a>).</p>
+<p><img loading="lazy" decoding="async" onerror="this.style.display='none'" src="https://marcoramilli.com/wp-content/uploads/2024/03/2-1-1.png" alt="">
+<em>Finding the &quot;<a href="https://marcoramilli.com/2018/10/17/martymcfly-malware-targeting-naval-industry/">Secret</a>&quot; Microsoft Encrypting Password 😉</em></p>
+<p>Once you have found the &quot;Encryption Key&quot; you can just decrypt the file content (using the same msoff-crypto-crack.py) save it in &quot;clear text&quot; and run <code>oledump.py</code> over it. At this point you should see normal object contents. In this specific case one more Equation Editor is used. Let&#39;s dump it (<code>oledump.py</code>).</p>
+<p><img loading="lazy" decoding="async" onerror="this.style.display='none'" src="https://marcoramilli.com/wp-content/uploads/2024/03/4-1-1.png" alt="">
+<em>Equation Editor no VBA Macros</em></p>
+<pre><code>python3 oledump.py -s B2 -d cracked.xlsx &gt; out_b2.bin
+</code></pre>
+<p>Now let&#39;s check if common control flow patterns have found with xorsearch.exe ! In case of positives, please join the analysis using scDBG.exe (from the section above: Rich Text Format (.RTF) )</p>
+<p><img loading="lazy" decoding="async" onerror="this.style.display='none'" src="https://marcoramilli.com/wp-content/uploads/2024/03/5-1-1.png" alt="">
+<em>XORSearch embedded binary</em></p>
+<h4>IoC:</h4>
+<ul>
+<li>3f3c2a4cb476c76b8bf84d6d2b0ee1a0a589709ccc69e84ffe6b2afd2dadbb39 (XLS download from <a href="https://yomi.yoroi.company/report/5efee7843cef2488de71626d/5efee836b5b9ad1d8868383e/overview">HERE</a>)</li>
+<li>03u.ru (D&amp;C2)</li>
+</ul>
+<hr>
+<h3 id="office-with-vba-macro">Office With VBA Macro</h3>
+<p>Maybe one of the most classic scenario happens when you are facing a document with VBA Macro on it. By running <code>oledump.py</code> you would check various VBA contents (M tag where MACRO are in ) and focus on the most &quot;fat&quot; one. In other words I definitely suggest to start investigating where more content is (so where high number of Bytes are found, in the following picture A11) since there is high probability to find interesting IoC for blocking or detection purposes.</p>
+<p><img loading="lazy" decoding="async" onerror="this.style.display='none'" src="https://marcoramilli.com/wp-content/uploads/2024/03/1-3-1.png" alt="">
+<em>oledump shows VB Macros</em></p>
+<p>In that case <code>olevba</code> comes in helping us (available <a href="https://www.aldeid.com/wiki/Python-oletools/olevba">HERE</a>). It emulates VBA engine and runs the MACRO script like a charm without any big issue.  The execution will end  up like the following image.</p>
+<p><img loading="lazy" decoding="async" onerror="this.style.display='none'" src="https://marcoramilli.com/wp-content/uploads/2024/03/2-2-1.png" alt="">
+<em>VBA Emulator</em></p>
+<p>The emulator engine keeps going on until one known functions reaches the end. For example</p>
+<h4>IoC:</h4>
+<ul>
+<li>84a07333851ed300b34b34a026a58636844861e2d5265f2faabddddf05815f21 (direct.07.20.doc download <strong>HERE</strong>)</li>
+<li>detayworx[.com/_vsnpNgyXp84Os8Xh.php (Dropper)</li>
+</ul>
+<hr>
+<h3 id="office-excel-macro-4-0">Office Excel Macro 4.0</h3>
+<p>Sometime it happens you open a malicious Microsoft Excel but no MACROs are in there. This technique provides attackers a simple and reliable method to get a foothold on a target network, as it simply represents an abuse of a legitimate feature of Excel, and does not rely on any vulnerability or exploit. It is just an old feature (almost 30-year old Microsoft Excel feature) that has been exploited only from the past few years. One of the best content regarding this type of attack evasion is given by Lastline ([HERE](<a href="https://This">https://This</a> technique provides attackers a simple and reliable method to get a foothold on a target network, as it simply represents an abuse of a legitimate feature of Excel, and does not rely on any vulnerability or exploit.))</p>
+<p><img loading="lazy" decoding="async" onerror="this.style.display='none'" src="https://marcoramilli.com/wp-content/uploads/2024/03/1-4-1.png" alt="">
+<em>Excel with no MACRO !</em></p>
+<p>Once you run OLEVBA, you can check if it finds something interesting. In that run it suggests that XLM Excel 4 were used on such a document. In order to deobfuscate them and to analyze their contents there are many ways, from single &quot;find&quot; to more complex tool-sets. In this note I would add how I did in the past months. Today there is a script which works quite well, made by <code>DissectMalware</code> it&#39;s the<code>XLMDeobfuscator</code> (that you can find it <a href="https://github.com/DissectMalware/XLMMacroDeobfuscator">HERE</a>). But we will cover this tool later on the following notes.</p>
+<p>In order to un-hide the XLM Obfuscation MACRO what I&#39;ve successfully used the following technique.</p>
+<p><img loading="lazy" decoding="async" onerror="this.style.display='none'" src="https://marcoramilli.com/wp-content/uploads/2024/03/1-5-1.png" alt="">
+<em>OLEVBA.py finds MACRO 4.0</em></p>
+<p>Open the malicious file with no macro enabled, open the Macro editor,  copy the following <code>reveal script</code>, save it and re-open with macro enabled  (credit <a href="https://stackoverflow.com/questions/18500593/vba-well-hidden-macro">HERE</a> )</p>
+<pre><code>  Sub ShowAllSheets()
+    Dim sh As Worksheet
+    For Each sh In ActiveWorkbook.Sheets
+    sh.Visible = True
+    Next
+    End Sub
+</code></pre>
+<p>If you cant open the malicious file since the macro get executed and you have no control over the execution (since evasion) you might open another sheet, open the VBA editor and &quot;import&quot; the malicious document directly with VBA in the following way</p>
+<pre><code>Public Sub Convert_XML_To_Excel_From_Local_Path()
+    Dim xml_File_Path As String
+    Dim wb As Workbook
+    
+    &#39;Load XML Data into a New Workbook - Code from Officetricks.com
+    Application.DisplayAlerts = False
+     xml_File_Path = &quot;c:/FileToOpen.xlm&quot;
+     Set wb = Workbooks.OpenXML(Filename:=xml_File_Path)
+
+    &#39;Copy Content from New workbook to current active Worksheet
+     wb.Sheets(1).UsedRange.Copy ThisWorkbook.Sheets(Sheet2).Range(A1)
+     
+     &#39;Close New Workbook &amp; Enable Alerts
+     wb.Close False
+     Application.DisplayAlerts = True
+End Sub
+</code></pre>
+<p>Now you should see the hidden sheet or the hidden cells. One more TIP here, in order to quick find the cells with the content on it, you might search for <code>=</code>. The following images shows what I meant.</p>
+<p>Now, by checking the top-left box (in the following image <code>BG35344</code>) you can see where is the starting point. In this file <code>Auto_Open</code> is the first function that is called and you find its reference on there. Then you might see two main formats being used: <code>FORMULA</code> and <code>GOTO</code></p>
+<p><img loading="lazy" decoding="async" onerror="this.style.display='none'" src="https://marcoramilli.com/wp-content/uploads/2024/03/2-4.png" alt="">
+<em>Hidden Excel 4.0 Macro Revealed</em></p>
+<p>At this point you might decide to deobfuscate XLM by executing the MACRO 4 in a controlled way. In other word you might decide to delete the last <code>GOTO</code> in that way you will give no the control flow to the deobfuscated MACRO but you rather stop them (substituting the last <code>GOTO</code> with <code>HALT</code>)  and see the deobfuscated code on the sheet.</p>
+<h4>IoC:</h4>
+<ul>
+<li>d864b4da58253cba29a8106b0727e81852a181f3ac59ec7dfb9b9dee5931b7cc (W2_tax.xls download <a href="https://yomi.yoroi.company/report/5eff24af3cef2488de716277/5eff25bbb5b9ad1d88683a58/overview">HERE</a>)</li>
+<li>5.182.210.133/get.php (Dropper)</li>
+</ul>
+<hr>
+<h3 id="csv-interpreted-by-excel">.CSV Interpreted by Excel</h3>
+<p>Sometime you might find <code>.csv</code> files. They get imported into Microsoft Excel and become &quot;true&quot; Ole Files. Indeed running OleDump against a well-crafted csv you might discover interesting things such as that the CSV file holds VBA or Objects or. For example if you consider sha-256 : <code>d5db2034631e56d58dffd797d25d286469f56690a1b00d4e6a0a80c31dbf119e</code> you might find the following stuff in there (even if you open it with a common editor is normal text divided by commas). Running OleDump will shows a bunch of interesting sections.</p>
+<p><img loading="lazy" decoding="async" onerror="this.style.display='none'" src="https://marcoramilli.com/wp-content/uploads/2024/03/1-6-1.png" alt="">
+<em>OleDump Result</em></p>
+<p>Now you might decide if you prefer to dump the code and to manually analyze it or if you prefer running a code emulator. By running OleVBA against that CSV your would figure-out many interesting indicators (check the following image). For example the tool points out that AutoExec is called once you would open the document with Microsoft excel. Many suspicious calls would be performed, for example: <code>exec</code>, <code>run</code>, and some <code>hex</code> - <code>base64</code> string obfuscation techniques. On this run it was able to even decode such a strings and to recognize IoC such as URLs and file names.</p>
+<p><img loading="lazy" decoding="async" onerror="this.style.display='none'" src="https://marcoramilli.com/wp-content/uploads/2024/03/1-7-1.png" alt="">
+<em>oleVBA Analysis</em></p>
+<p>If the code emulator wont work you might decide to dump the entire code by using OleDump. Once you have dumped the code you might analyze it trough a debugger or just reading it if it&#39;s not obfuscated.</p>
+<p><img loading="lazy" decoding="async" onerror="this.style.display='none'" src="https://marcoramilli.com/wp-content/uploads/2024/03/1-8-1.png" alt="">
+<em>Extracted Component</em></p>
+<h3 id="ioc">IoC</h3>
+<ul>
+<li>d5db2034631e56d58dffd797d25d286469f56690a1b00d4e6a0a80c31dbf119e (invoice.csv)</li>
+<li>omamontaggi.[it/bels.exe (Droping WB)</li>
+</ul>
+<hr>
+<h2 id="xlmdeobfuscator">XLMDeobfuscator</h2>
+<p>XLMDeobfuscator (grab it <a href="https://github.com/DissectMalware/XLMMacroDeobfuscator">HERE</a>) is definitely a great tool developed by <a href="https://twitter.com/DissectMalware">@DissectMalware</a>. It can be used to decode obfuscated XLM macros (also known as Excel 4.0 macros). It utilizes an internal XLM emulator to interpret the macros, without fully performing the code. It supports both <code>xls</code>, <code>xlsm</code>, and <code>xlsb</code> formats.</p>
+<p><img loading="lazy" decoding="async" onerror="this.style.display='none'" src="https://marcoramilli.com/wp-content/uploads/2024/03/2-6-1024x638.png" alt="">
+<em>XLMDeobfuscator</em></p>
+<p>Before such a great tool the mythical OleDump plugin <code>plugin_biff</code>is able to overlook to every Microsoft Excel cell and to find functions and formulas. By using the <code>-x</code> plugin option you are able to show the hidden Macro XLM while using the <code>-f</code> plugin option the plugin tries to figure-out external links by interpreting encoding (such as hex and base64) and printing out strings.</p>
+<p><img loading="lazy" decoding="async" onerror="this.style.display='none'" src="https://marcoramilli.com/wp-content/uploads/2024/03/1-12-1024x829.png" alt="">
+<em><code>oledump.py -p plugin_biff --pluginoptions &quot;-x&quot;</code></em></p>
+<h3 id="ioc">IoC</h3>
+<ul>
+<li>1e194edbb1f28b9ecc4dc6a9a1e289d1c404470724f5fb14dd01312ed75bc298 (File_457366.xls)</li>
+<li>p://45[.11[.183[.78/6f04e0be46qb4Zc[.php (Dropper)</li>
+</ul>
+</div> <footer id="citation" style="margin-top: 44px; padding-top: 22px; border-top: 1px solid var(--rule);"> <div class="abstract-label">§ Citation &amp; Archival Provenance</div> <div class="bibtex-box">@misc{ramilli2020how,
+  title = {How to Reverse Office Droppers: Personal Notes},
+  author = {Marco Ramilli},
+  year = {2020},
+  howpublished = {\url{https://marcoramilli.com/essays/how-to-reverse-office-droppers-personal-notes}},
+  note = {The Living Codex — marcoramilli.com}
+}</div> <div style="margin-top: 14px; font-family: var(--mono); font-size: 11.5px;"> <a href="/essays">← Back to Essays &amp; Monographs</a> </div> </footer> </article>   </main> <aside class="margin-col" data-pagefind-ignore> <div class="preview-card subtle"> <span class="sidenote-num">§ CONTENTS</span> <ul style="list-style:none;font-size:13.5px;line-height:1.5;"> <li style="padding:3px 0;padding-left:12px;color:var(--muted);"> <a href="#rich-text-format-rtf">Rich Text Format (.RTF)</a> </li><li style="padding:3px 0;padding-left:12px;color:var(--muted);"> <a href="#office-encrypted-contents">Office Encrypted Contents</a> </li><li style="padding:3px 0;padding-left:12px;color:var(--muted);"> <a href="#office-with-vba-macro">Office With VBA Macro</a> </li><li style="padding:3px 0;padding-left:12px;color:var(--muted);"> <a href="#office-excel-macro-4-0">Office Excel Macro 4.0</a> </li><li style="padding:3px 0;padding-left:12px;color:var(--muted);"> <a href="#csv-interpreted-by-excel">.CSV Interpreted by Excel</a> </li><li style="padding:3px 0;padding-left:12px;color:var(--muted);"> <a href="#ioc">IoC</a> </li><li style="padding:3px 0;"> <a href="#xlmdeobfuscator">XLMDeobfuscator</a> </li><li style="padding:3px 0;padding-left:12px;color:var(--muted);"> <a href="#ioc">IoC</a> </li> </ul> </div><div class="sidenote"> <span class="sidenote-num">§ PROVENANCE</span>
+Authored by <strong>Marco Ramilli, Ph.D.</strong><br>
+Classification: Historical Field Note<br>
+Canonical URI: <code>/essays/how-to-reverse-office-droppers-personal-notes</code> </div>  </aside> </div> <footer class="codex-footer" data-pagefind-ignore> <div class="footer-colophon-left"> <a href="/" class="footer-colophon-seal" title="Marco Ramilli — MR Ex-Libris Colophon" aria-label="Marco Ramilli Home"> <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 135 143" width="15" height="15" aria-hidden="true"> <path d="M63.8869 21.4264C67.1083 14.3751 70.3248 7.32377 73.5462 0.272461C82.6621 0.380115 91.778 0.487768 100.899 0.600315C117.818 8.24372 129.108 24.6854 130.097 43.1235C131.057 61.0723 122.107 78.2088 106.793 87.7899C115.938 105.954 125.079 124.113 134.224 142.277H109.476C101.589 125.063 93.702 107.853 85.815 90.6379H60.8516L72.3566 68.29L95.8023 68.0747C105.466 64.4536 111.88 55.2981 111.865 45.2912C111.846 34.3301 104.115 24.5092 93.09 21.7494C83.3573 21.6417 73.6246 21.534 63.8918 21.4215L63.8869 21.4264Z" fill="currentColor"></path> <path d="M19.3586 141.849H0.460938V0.272461H19.3586C29.5784 20.9861 39.8029 41.6998 50.0227 62.4134C47.4593 69.7819 44.896 77.1456 42.3326 84.5141C34.6425 70.0998 26.9523 55.6855 19.2574 41.2711C19.2911 74.7954 19.3249 108.32 19.3586 141.849Z" fill="currentColor"></path> </svg> </a> <span class="footer-colophon-divider" aria-hidden="true"></span> <div> <span>© 2007–2027 MARCO RAMILLI, PH.D. · EDITION 7A (THE LIVING CODEX)</span> <span style="margin-left: 10px;">
+· <a href="/rss.xml">RSS 2.0</a> </span> </div> </div> <div class="footer-socials" aria-label="Verified Social Channels & Live Audience"> <a href="https://x.com/Marco_Ramilli" target="_blank" rel="noopener noreferrer" class="social-pill" id="footer-x-link" title="Follow Marco Ramilli on X"> <span>𝕏 @Marco_Ramilli</span> <span class="follower-count" id="footer-x-followers">4.43K FOLLOWERS</span> </a> <a href="https://www.linkedin.com/in/marcoramilli" target="_blank" rel="noopener noreferrer" class="social-pill" id="footer-li-link" title="Connect with Marco Ramilli on LinkedIn"> <span>IN /in/marcoramilli</span> <span class="follower-count" id="footer-li-followers">20.1K FOLLOWERS</span> </a> </div> </footer> </div> <!-- Cmd+K Instant Codex Search Modal (Pagefind + Live Dev Fallback) --> <div class="search-backdrop" id="search-backdrop" aria-hidden="true" data-pagefind-ignore> <div class="search-modal" role="dialog" aria-modal="true" aria-label="Search The Living Codex"> <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;"> <span class="abstract-label" style="margin-bottom:0;">§ Search Across 803 Essays &amp; Papers</span> <button type="button" id="close-search-btn" style="background:none;border:none;font-family:var(--mono);font-size:11px;cursor:pointer;color:var(--muted);">
+[ESC]
+</button> </div> <input type="search" id="codex-search-input" class="search-input" placeholder="Search titles, malware, ROP, HTTPS, provenance, philosophy…" autocomplete="off"> <div id="codex-search-results"> <p style="font-family:var(--mono);font-size:11.5px;color:var(--muted);">
+Type at least 2 characters to search 18+ years of writing and academic publications.
+</p> </div> </div> </div> <script>
+      (() => {
+        // Auto-refresh live X & LinkedIn follower counters from /data/socials.json
+        fetch('/data/socials.json', { cache: 'no-cache' })
+          .then((r) => (r.ok ? r.json() : null))
+          .then((d) => {
+            if (!d) return;
+            const xEl = document.getElementById('footer-x-followers');
+            const liEl = document.getElementById('footer-li-followers');
+            const topX = document.getElementById('top-x-followers');
+            const topLi = document.getElementById('top-li-followers');
+            if (xEl && d.x_followers) xEl.textContent = `${d.x_followers} FOLLOWERS`;
+            if (liEl && d.linkedin_followers) liEl.textContent = `${d.linkedin_followers} FOLLOWERS`;
+            if (topX && d.x_followers) topX.textContent = d.x_followers;
+            if (topLi && d.linkedin_followers) topLi.textContent = d.linkedin_followers;
+          })
+          .catch(() => {});
+
+        const backdrop = document.getElementById('search-backdrop');
+        const openBtn = document.getElementById('open-search-btn');
+        const closeBtn = document.getElementById('close-search-btn');
+        const input = document.getElementById('codex-search-input');
+        const resultsBox = document.getElementById('codex-search-results');
+
+        let pagefind = null;
+        let fallbackIndex = null;
+        let searchInitialized = false;
+
+        async function initSearchEngine() {
+          if (searchInitialized) return;
+          searchInitialized = true;
+          try {
+            const pfPath = '/pagefind/pagefind.js';
+            pagefind = await import(/* @vite-ignore */ pfPath);
+            await pagefind.init();
+          } catch {
+            try {
+              const res = await fetch('/api/search-index.json');
+              if (res.ok) fallbackIndex = await res.json();
+            } catch {
+              fallbackIndex = [];
+            }
+          }
+        }
+
+        function openModal() {
+          backdrop.classList.add('open');
+          backdrop.setAttribute('aria-hidden', 'false');
+          initSearchEngine();
+          setTimeout(() => input && input.focus(), 20);
+        }
+
+        function closeModal() {
+          backdrop.classList.remove('open');
+          backdrop.setAttribute('aria-hidden', 'true');
+        }
+
+        openBtn?.addEventListener('click', openModal);
+        closeBtn?.addEventListener('click', closeModal);
+        backdrop?.addEventListener('click', (e) => {
+          if (e.target === backdrop) closeModal();
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+            e.preventDefault();
+            if (backdrop.classList.contains('open')) closeModal();
+            else openModal();
+          } else if (e.key === 'Escape' && backdrop.classList.contains('open')) {
+            closeModal();
+          }
+        });
+
+        input?.addEventListener('input', async () => {
+          const q = input.value.trim();
+          if (q.length < 2) {
+            resultsBox.innerHTML =
+              '<p style="font-family:var(--mono);font-size:11.5px;color:var(--muted);">Type at least 2 characters to search.</p>';
+            return;
+          }
+          await initSearchEngine();
+
+          if (pagefind) {
+            const search = await pagefind.search(q);
+            const top = await Promise.all(search.results.slice(0, 14).map((r) => r.data()));
+            if (!top.length) {
+              resultsBox.innerHTML =
+                '<p style="font-family:var(--mono);font-size:11.5px;color:var(--muted);">No matching entries in corpus.</p>';
+              return;
+            }
+            resultsBox.innerHTML = top
+              .map(
+                (item) => `
+              <a class="search-hit" href="${item.url}">
+                <strong>${item.meta?.title || item.url}</strong>
+                <small>${item.excerpt || ''}</small>
+              </a>`
+              )
+              .join('');
+            return;
+          }
+
+          if (Array.isArray(fallbackIndex)) {
+            const terms = q.toLowerCase().split(/\s+/);
+            const hits = fallbackIndex
+              .filter((item) => {
+                const hay = `${item.title} ${item.meta} ${item.abstract}`.toLowerCase();
+                return terms.every((t) => hay.includes(t));
+              })
+              .slice(0, 16);
+
+            if (!hits.length) {
+              resultsBox.innerHTML =
+                '<p style="font-family:var(--mono);font-size:11.5px;color:var(--muted);">No matching entries in corpus.</p>';
+              return;
+            }
+            resultsBox.innerHTML = hits
+              .map(
+                (h) => `
+              <a class="search-hit" href="${h.url}">
+                <strong>${h.isDraft ? '[LOCAL DRAFT] ' : ''}${h.title}</strong>
+                <small>${h.meta} — ${h.abstract.slice(0, 145)}…</small>
+              </a>`
+              )
+              .join('');
+          }
+        });
+      })();
+    </script> </body> </html>
